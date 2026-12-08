@@ -28,3 +28,35 @@ function buscarDic(){
   const r=dicionario.filter(d=>d.termo.toLowerCase().includes(q));
   document.getElementById('outDic').innerHTML=r.map(d=>`<div class="card"><h3>${d.termo}</h3><p>${d.significado}</p></div>`).join('');
 }
+
+let currentVerseIndex = 0;
+let verses = []; // aqui vão os versículos do capítulo atual
+
+document.getElementById('navModeBtn').onclick = () => {
+  document.body.classList.toggle('nav-mode');
+  if (document.body.classList.contains('nav-mode')) {
+    // tenta girar para horizontal
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock('landscape').catch(()=>{});
+    }
+        verses = [...document.querySelectorAll('#biblia .card p')].map(p => p.textContent);
+    currentVerseIndex = 0;
+    showVerse(currentVerseIndex);
+  } else {
+    if (screen.orientation && screen.orientation.unlock) {
+      screen.orientation.unlock();
+    }
+  }
+};
+
+function showVerse(i) {
+  document.querySelector('#verseViewer .verse-text').textContent = verses[i];
+}
+document.getElementById('prevVerse').onclick = () => {
+  if (currentVerseIndex > 0) currentVerseIndex--;
+  showVerse(currentVerseIndex);
+};
+document.getElementById('nextVerse').onclick = () => {
+  if (currentVerseIndex < verses.length - 1) currentVerseIndex++;
+  showVerse(currentVerseIndex);
+};
