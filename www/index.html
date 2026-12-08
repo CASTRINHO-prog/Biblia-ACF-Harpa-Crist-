@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bíblia Harpa Dicionário</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>📖 Bíblia • 🎵 Harpa • 📚 Dicionário</h1><p>OFFLINE - ACF</p></header>
+<div id="biblia" class="page active">
+<h2>Bíblia ACF</h2>
+<select id="livro"></select>
+<select id="capitulo"><option>1</option><option>2</option><option>3</option></select>
+<button onclick="lerBiblia()">Ler</button>
+<input id="buscaBiblia" placeholder="Pesquisar...">
+<div id="outBiblia"></div>
+</div>
+<div id="harpa" class="page">
+<h2>Harpa Cristã</h2>
+<input id="buscaHarpa" placeholder="Nº ou título... ex: 212">
+<button onclick="buscarHarpa()">Pesquisar</button>
+<div id="outHarpa"></div>
+</div>
+<div id="dicionario" class="page">
+<h2>Dicionário Bíblico</h2>
+<input id="buscaDic" placeholder="Ex: Tabernáculo">
+<button onclick="buscarDic()">Pesquisar</button>
+<div id="outDic"></div>
+</div>
+<nav class="tabs">
+<button class="active" onclick="abrir('biblia',this)">📖 Bíblia</button>
+<button onclick="abrir('harpa',this)">🎵 Harpa</button>
+<button onclick="abrir('dicionario',this)">📚 Dicionário</button>
+</nav>
+<script src="app.js"></script>
+</body></html>
