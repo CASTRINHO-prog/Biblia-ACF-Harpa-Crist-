@@ -1,0 +1,9 @@
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f5f1e8;padding-bottom:80px}
+header{background:#1a3a2a;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+.page{display:none;padding:15px}.page.active{display:block}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{padding:11px 16px;background:#c9a227;border:0;border-radius:8px;font-weight:bold}
+.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ddd}
+.tabs button{flex:1;padding:14px;background:#fff}.tabs button.active{background:#1a3a2a;color:#fff}
