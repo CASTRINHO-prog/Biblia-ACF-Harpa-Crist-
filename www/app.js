@@ -6,6 +6,46 @@ async function carregar(){
   const livros=[...new Set(biblia.map(b=>b.livro))];
   document.getElementById('livro').innerHTML=livros.map(l=>`<option>${l}</option>`).join('');
 }
+let biblia=[], harpa=[], dicionario=[];
+
+const NOMES = {
+gn:"Génesis", ex:"Êxodo", lv:"Levítico", nm:"Números", dt:"Deuteronómio",
+js:"Josué", jz:"Juízes", rt:"Rute", "1sm":"1 Samuel", "2sm":"2 Samuel",
+"1rs":"1 Reis", "2rs":"2 Reis", "1cr":"1 Crónicas", "2cr":"2 Crónicas",
+ed:"Esdras", ne:"Neemias", et:"Ester", jo:"Jó", sl:"Salmos",
+pv:"Provérbios", ec:"Eclesiastes", ct:"Cântico dos Cânticos",
+is:"Isaías", jr:"Jeremias", lm:"Lamentações", ez:"Ezequiel", dn:"Daniel",
+os:"Oseias", jl:"Joel", am:"Amós", ob:"Obadias", jn:"Jonas",
+mq:"Miqueias", na:"Naum", hc:"Habacuque", sf:"Sofonias", ag:"Ageu",
+zc:"Zacarias", ml:"Malaquias", mt:"Mateus", mc:"Marcos", lc:"Lucas",
+jo2:"João", at:"Atos", rm:"Romanos", "1co":"1 Coríntios", "2co":"2 Coríntios",
+gl:"Gálatas", ef:"Efésios", fp:"Filipenses", cl:"Colossenses",
+"1ts":"1 Tessalonicenses", "2ts":"2 Tessalonicenses",
+"1tm":"1 Timóteo", "2tm":"2 Timóteo", tt:"Tito", fm:"Filemom",
+hb:"Hebreus", tg:"Tiago", "1pe":"1 Pedro", "2pe":"2 Pedro",
+"1jo":"1 João", "2jo":"2 João", "3jo":"3 João", jd:"Judas", ap:"Apocalipse"
+};
+
+async function carregar(){
+  let raw = await (await fetch('data/pt_aa (1).txt')).json();
+  biblia = [];
+  raw.forEach(livroObj => {
+    let nome = NOMES[livroObj.abbrev] || livroObj.abbrev;
+    // João aparece 2x: 'jo' é Jó, 'jo' no NT é João - corrigir
+    // No ficheiro, João evangelho vem como 'jo' também, então usamos a ordem:
+    // Se já temos Jó, o segundo 'jo' é João
+    if(livroObj.abbrev==="jo" && biblia.some(b=>b.livro==="Jó")) nome="João";
+    livroObj.chapters.forEach((cap, ci) => {
+      cap.forEach((texto, vi) => {
+        biblia.push({livro: nome, capitulo: ci+1, versiculo: vi+1, texto: texto});
+      });
+    });
+  });
+  harpa = await (await fetch('data/harpa.json')).json();
+  dicionario = await (await fetch('data/dicionario.json')).json();
+  const livros=[...new Set(biblia.map(b=>b.livro))];
+  document.getElementById('livro').innerHTML=livros.map(l=>`<option>${l}</option>`).join('');
+}
 carregar();
 function abrir(id,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
