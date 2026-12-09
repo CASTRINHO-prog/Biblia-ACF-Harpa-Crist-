@@ -3,6 +3,21 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bíblia Harpa Dicionário</title>
 <link rel="stylesheet" href="style.css">
+  <style>
+#navModeBtn{
+  position: fixed !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 9999 !important;
+  display: block !important;
+}
+body.nav-mode nav, body.nav-mode .tabs{
+  display: none !important;
+}
+body.nav-mode #navModeBtn{
+  display: block !important;
+}
+  </style>
 </head><body>
 <header><h1>📖 Bíblia • 🎵 Harpa • 📚 Dicionário</h1><p>OFFLINE - ACF</p></header>
   <button id="navModeBtn" title="Modo Navegação">⛶</button>
