@@ -4,7 +4,7 @@ const NOMES = { gn:"Génesis", ex:"Êxodo", lv:"Levítico", nm:"Números", dt:"D
 
 async function carregar(){
   try{
-    let raw = await (await fetch('data/biblia.json')).json();
+    let raw = await (await fetch('data/biblia-acf.json')).json();
     biblia = [];
     raw.forEach(livroObj=>{
       let nome = NOMES[livroObj.abbrev] || livroObj.abbrev;
