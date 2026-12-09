@@ -20,6 +20,8 @@ async function carregar(){
     document.getElementById('livro').innerHTML = livros.map(l=>`<option>${l}</option>`).join('');
     // Mostra logo Génesis 1 ao abrir
     lerBiblia();
+        buscarHarpa();
+    buscarDic();
   }catch(e){ console.log("Erro carregar", e); }
 }
 
