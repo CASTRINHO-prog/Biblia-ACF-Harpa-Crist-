@@ -1,57 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bíblia Harpa Dicionário</title>
-<link rel="stylesheet" href="style.css">
-  <style>
-#navModeBtn{
-  position: fixed !important;
-  top: 10px !important;
-  right: 10px !important;
-  z-index: 9999 !important;
-  display: block !important;
-}
-body.nav-mode nav, body.nav-mode .tabs{
-  display: none !important;
-}
-body.nav-mode #navModeBtn{
-  display: block !important;
-}
-  </style>
-</head><body>
-<header><h1>📖 Bíblia • 🎵 Harpa • 📚 Dicionário</h1><p>OFFLINE - ACF</p></header>
-  <button id="navModeBtn" title="Modo Navegação">⛶</button>
-<div id="biblia" class="page active">
-<h2>Bíblia ACF</h2>
-<select id="livro"></select>
-<select id="capitulo"><option>1</option><option>2</option><option>3</option></select>
-<button onclick="lerBiblia()">Ler</button>
-<input id="buscaBiblia" placeholder="Pesquisar...">
-<div id="outBiblia"></div>
-</div>
-<div id="harpa" class="page">
-<h2>Harpa Cristã</h2>
-<input id="buscaHarpa" placeholder="Nº ou título... ex: 212">
-<button onclick="buscarHarpa()">Pesquisar</button>
-<div id="outHarpa"></div>
-</div>
-<div id="dicionario" class="page">
-<h2>Dicionário Bíblico</h2>
-<input id="buscaDic" placeholder="Ex: Tabernáculo">
-<button onclick="buscarDic()">Pesquisar</button>
-<div id="outDic"></div>
-</div>
-<nav class="tabs">
-<button class="active" onclick="abrir('biblia',this)">📖 Bíblia</button>
-<button onclick="abrir('harpa',this)">🎵 Harpa</button>
-<button onclick="abrir('dicionario',this)">📚 Dicionário</button>
-</nav>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bíblia ACF</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f0e6;color:#222}
+header{background:#2e5a3b;color:white;padding:16px;text-align:center;position:sticky;top:0}
+header h1{margin:0;font-size:22px}
+#voltar{background:none;border:0;color:white;font-size:16px;float:left;cursor:pointer}
+#tela{padding:16px;max-width:600px;margin:auto}
+.card{background:white;border-radius:12px;padding:18px;margin-bottom:12px;box-shadow:0 2px 6px #0002;cursor:pointer}
+.card b{font-size:18px}
+.card span{color:#666;font-size:14px}
+.cap{display:inline-block;background:white;padding:12px 16px;margin:5px;border-radius:10px;cursor:pointer;font-weight:bold}
+.verso{margin-bottom:12px;line-height:1.6}
+.verso b{color:#2e5a3b;margin-right:6px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<header>
+<button id="voltar" onclick="voltar()">◀ Voltar</button>
+<h1 id="titulo">Bíblia ACF</h1>
+</header>
+<div id="tela"></div>
+
+<script src="dados/genesis.js"></script>
 <script src="app.js"></script>
-  <div id="verseViewer" style="display:none">
-  <div class="verse-text"></div>
-  <div class="nav-controls" style="display:none">
-    <button id="prevVerse">◀ ANTERIOR</button>
-    <button id="nextVerse">PRÓXIMO ▶</button>
-  </div>
-  </div>
-</body></html>
+</body>
+  </html>
