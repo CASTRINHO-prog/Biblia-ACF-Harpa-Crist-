@@ -73,4 +73,12 @@ function menuDicionario(){
 function pesqDic(v){ let f = dicionario.filter(x=>x.p.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.p}</b><br>${x.s}</div>`).join(""); }
 
 tela.innerHTML = `<div style="text-align:center;padding-top:120px;font-size:18px">Aguardando o conteúdo...<br><br><br><br><br><br><br><br><br><br>Powered by<br><b>Adelson De Castro</b></div>`;
-setTimeout(()=>{ inicio(); }, 2000);
+tela.innerHTML = `<style>@keyframes girar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.engrenagem{animation:girar 1.5s linear infinite}</style>
+<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">
+<div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div>
+<div class="engrenagem" style="font-size:45px;margin-top:20px">⚙️</div>
+</div>
+<div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div>
+</div>`;
+setTimeout(()=>{ inicio(); }, 6000);
