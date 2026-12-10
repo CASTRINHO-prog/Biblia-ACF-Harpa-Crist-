@@ -1,82 +1,72 @@
-let biblia=[], harpa=[], dicionario=[];
+let tela = document.getElementById("tela");
+let titulo = document.getElementById("titulo");
+let historico = [];
 
-const NOMES = { gn:"Génesis", ex:"Êxodo", lv:"Levítico", nm:"Números", dt:"Deuteronómio", js:"Josué", jz:"Juízes", rt:"Rute", "1sm":"1 Samuel", "2sm":"2 Samuel", "1rs":"1 Reis", "2rs":"2 Reis", "1cr":"1 Crónicas", "2cr":"2 Crónicas", ed:"Esdras", ne:"Neemias", et:"Ester", jo:"Jó", sl:"Salmos", pv:"Provérbios", ec:"Eclesiastes", ct:"Cântico dos Cânticos", is:"Isaías", jr:"Jeremias", lm:"Lamentações", ez:"Ezequiel", dn:"Daniel", os:"Oseias", jl:"Joel", am:"Amós", ob:"Obadias", jn:"Jonas", mq:"Miqueias", na:"Naum", hc:"Habacuque", sf:"Sofonias", ag:"Ageu", zc:"Zacarias", ml:"Malaquias", mt:"Mateus", mc:"Marcos", lc:"Lucas", jo2:"João", at:"Atos", rm:"Romanos", "1co":"1 Coríntios", "2co":"2 Coríntios", gl:"Gálatas", ef:"Efésios", fp:"Filipenses", cl:"Colossenses", "1ts":"1 Tessalonicenses", "2ts":"2 Tessalonicenses", "1tm":"1 Timóteo", "2tm":"2 Timóteo", tt:"Tito", fm:"Filemon", hb:"Hebreus", tg:"Tiago", "1pe":"1 Pedro", "2pe":"2 Pedro", "1jo":"1 João", "2jo":"2 João", "3jo":"3 João", jd:"Judas", ap:"Apocalipse" };
+let livrosAntigo = ["Génesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
+let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
-async function carregar(){
-  try{
-    let raw = await (await fetch('data/biblia-acf.json')).json();
-    biblia = [];
-    raw.forEach(livroObj=>{
-      let nome = NOMES[livroObj.abbrev] || livroObj.abbrev;
-      livroObj.chapters.forEach((cap, ci)=>{
-        cap.forEach((texto, vi)=>{
-          biblia.push({livro:nome, capitulo:ci+1, versiculo:vi+1, texto:texto});
-        });
-      });
-    });
-    harpa = await (await fetch('data/harpa.json')).json();
-    dicionario = await (await fetch('data/dicionario.json')).json();
-    const livros = [...new Set(biblia.map(b=>b.livro))];
-    document.getElementById('livro').innerHTML = livros.map(l=>`<option>${l}</option>`).join('');
-    // Mostra logo Génesis 1 ao abrir
-    lerBiblia();
-        buscarHarpa();
-    buscarDic();
-  }catch(e){ console.log("Erro carregar", e); }
+let harpa = [{n:1,t:"Chuvas de Bênçãos",l:"Chuvas de bênçãos teremos..."}, {n:2,t:"Grandioso És Tu",l:"Senhor meu Deus, quando eu maravilhado..."}];
+let dicionario = [{p:"Amém",s:"Assim seja. Expressão de concordância e certeza."},{p:"Aleluia",s:"Louvai ao Senhor."}];
+
+function mostrar(html, tit){ tela.innerHTML = html; titulo.innerText = tit; }
+function ir(fn){ historico.push(fn); fn(); }
+function voltar(){ historico.pop(); let f = historico.pop(); if(f) ir(f); else inicio(); }
+
+function inicio(){
+  historico = [];
+  mostrar(`
+    <div class="card" onclick="ir(menuBiblia)"><b>📖 1. BÍBLIA</b><br><span>Antigo e Novo Testamento</span></div>
+    <div class="card" onclick="ir(menuHarpa)"><b>🎵 2. HARPA CRISTÃ</b><br><span>200 hinos</span></div>
+    <div class="card" onclick="ir(menuDicionario)"><b>📚 3. DICIONÁRIO BÍBLICO</b><br><span>Palavras e significados</span></div>
+  `,"Bíblia ACF");
 }
 
-function abrir(id,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-  document.getElementById(id).classList.add('active'); btn.classList.add('active');
+function menuBiblia(){
+  mostrar(`
+    <div class="card" onclick="ir(()=>listaLivros('Antigo'))"><b>📖 ANTIGO TESTAMENTO</b><br><span>39 livros - Génesis a Malaquias</span></div>
+    <div class="card" onclick="ir(()=>listaLivros('Novo'))"><b>📖 NOVO TESTAMENTO</b><br><span>27 livros - Mateus a Apocalipse</span></div>
+  `,"BÍBLIA");
 }
 
-function lerBiblia(){
-  const livro = document.getElementById('livro').value;
-  const cap = document.getElementById('capitulo').value;
-  const aBiblia = biblia.filter(b=>b.livro==livro && b.capitulo==cap);
-  document.getElementById('outBiblia').innerHTML = aBiblia.map(v=>`<div class="card"><h3>${v.livro} ${v.capitulo}:${v.versiculo}</h3><p class="verse-text">${v.texto}</p></div>`).join('');
+function listaLivros(tipo){
+  let lista = tipo === 'Antigo' ? livrosAntigo : livrosNovo;
+  let h = lista.map(l=>`<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${l}</b></div>`).join("");
+  mostrar(h, tipo === 'Antigo' ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO");
 }
 
-function buscarHarpa(){
-  const q = document.getElementById('buscaHarpa').value.toLowerCase();
-  const lista = harpa.filter(h=> (h.titulo||'').toLowerCase().includes(q) || String(h.numero).includes(q) || (h.letra||'').toLowerCase().includes(q));
-  document.getElementById('outHarpa').innerHTML = lista.map(h=>`<div class="card"><h3>${h.numero} - ${h.titulo}</h3><p style="white-space:pre-line; text-align:left;">${h.letra}</p></div>`).join('');
-}
-
-function buscarDic(){
-  const q = document.getElementById('buscaDic').value.toLowerCase();
-  const lista = dicionario.filter(d=>{ const termo=(d.palavra||d.termo||'').toLowerCase(); const def=(d.definicao||d.significado||'').toLowerCase(); return termo.includes(q) || def.includes(q); });
-  document.getElementById('outDic').innerHTML = lista.map(d=>`<div class="card"><h3>${d.palavra||d.termo}</h3><p><b>${d.categoria||''}</b></p><p>${d.definicao||d.significado||''}</p><p><i>${d.versiculo||''}</i></p></div>`).join('');
-}
-
-let currentVerseIndex = 0;
-let verses = [];
-
-document.getElementById('navModeBtn').onclick = () => {
-  const isNav = document.body.classList.toggle('nav-mode');
-  const viewer = document.getElementById('verseViewer');
-  if(isNav){
-    verses = [...document.querySelectorAll('#outBiblia .card p')].map(p=>p.textContent);
-    if(verses.length==0) verses = ["Carrega em Ler na Bíblia primeiro para ver aqui."];
-    currentVerseIndex = 0;
-    viewer.style.display = 'flex';
-    showVerse(currentVerseIndex);
-  } else {
-    viewer.style.display = 'none';
+function listaCapitulos(livro){
+  if(livro !== "Génesis"){
+    mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`,""+livro);
+    return;
   }
-};
-
-function showVerse(i){
-  const el = document.querySelector('#verseViewer .verse-text');
-  if(el) el.textContent = verses[i] || '';
+  let total = Object.keys(GENESIS).length;
+  let h = `<p>Escolhe o capítulo:</p>`;
+  for(let i=1;i<=50;i++){
+    if(GENESIS[i]) h += `<span class="cap" onclick="ir(()=>mostraCapitulo(${i}))">${i}</span>`;
+    else h += `<span class="cap" style="opacity:0.4">${i}</span>`;
+  }
+  mostrar(h, "GÉNESIS");
 }
-document.getElementById('prevVerse').onclick = () => {
-  if(currentVerseIndex>0) currentVerseIndex--;
-  showVerse(currentVerseIndex);
-};
-document.getElementById('nextVerse').onclick = () => {
-  if(currentVerseIndex < verses.length-1) currentVerseIndex++;
-  showVerse(currentVerseIndex);
-};
-carregar();
+
+function mostraCapitulo(n){
+  let versos = GENESIS[n];
+  let h = `<h2>Génesis ${n}</h2>` + versos.map((v,i)=>`<div class="verso"><b>${i+1}</b> ${v}</div>`).join("");
+  h += `<br><button onclick="ir(()=>mostraCapitulo(${n-1}))">◀ Anterior</button> <button onclick="ir(()=>mostraCapitulo(${n+1}))">Próximo ▶</button>`;
+  if(!versos) h = "Capítulo ainda não disponível.";
+  mostrar(h, `Génesis ${n}`);
+}
+
+function menuHarpa(){
+  let h = `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
+  mostrar(h,"HARPA CRISTÃ");
+}
+function verHino(n){ let x = harpa.find(a=>a.n===n); mostrar(`<h2>${x.n}. ${x.t}</h2><p style="line-height:1.8">${x.l}</p>`,"Harpa "+n); }
+function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLowerCase())); document.getElementById("lh").innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
+
+function menuDicionario(){
+  let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.p}</b><br>${x.s}</div>`).join("") + `</div>`;
+  mostrar(h,"DICIONÁRIO BÍBLICO");
+}
+function pesqDic(v){ let f = dicionario.filter(x=>x.p.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.p}</b><br>${x.s}</div>`).join(""); }
+
+inicio();
