@@ -2,7 +2,7 @@ let tela = document.getElementById("tela");
 let titulo = document.getElementById("titulo");
 let historico = [];
 
-let livrosAntigo = ["Génesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
+let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
 let harpa = [];
@@ -139,7 +139,8 @@ function listaLivros(tipo){
 }
 
 function listaCapitulos(livro){
-  if(livro !== "Génesis"){
+  if(typeof GENESIS === "undefined"){ mostrar("<p>Erro: GENESIS não carregou. O ficheiro dados/genesis.js tem erro ou não foi encontrado.</p>"); return; }
+  if(livro !== "Gênesis"){
     mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`,""+livro);
     return;
   }
@@ -149,15 +150,15 @@ function listaCapitulos(livro){
     if(GENESIS[i]) h += `<span class="cap" onclick="ir(()=>mostraCapitulo(${i}))">${i}</span>`;
     else h += `<span class="cap" style="opacity:0.4">${i}</span>`;
   }
-  mostrar(h, "GÉNESIS");
+  mostrar(h, "GÊNESIS");
 }
 
 function mostraCapitulo(n){
   let versos = GENESIS[n];
-  let h = `<h2>Génesis ${n}</h2>` + versos.map((v,i)=>`<div class="verso"><b>${i+1}</b> ${v}</div>`).join("");
+  let h = `<h2>Gênesis ${n}</h2>` + versos.map((v,i)=>`<div class="verso"><b>${i+1}</b> ${v}</div>`).join("");
   h += `<br><button onclick="ir(()=>mostraCapitulo(${n-1}))">◀ Anterior</button> <button onclick="ir(()=>mostraCapitulo(${n+1}))">Próximo ▶</button>`;
   if(!versos) h = "Capítulo ainda não disponível.";
-  mostrar(h, `Génesis ${n}`);
+  mostrar(h, `Gênesis ${n}`);
 }
 
 function menuHarpa(){
