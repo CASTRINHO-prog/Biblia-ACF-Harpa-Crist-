@@ -1,4 +1,4 @@
-[
+const DICIONARIO_DATA = [
 {"palavra":"Abel","categoria":"Nomes Bíblicos","definicao":"Filho de Adão, tipo do verdadeiro adorador, que ofereceu sangue por revelação.","versiculo":"Génesis 4:4"},
 {"palavra":"Abraão","categoria":"Nomes Bíblicos","definicao":"Pai da fé, chamado para fora, que creu na promessa.","versiculo":"Génesis 12:1"},
 {"palavra":"Adonai","categoria":"Divindade","definicao":"Senhor, Mestre, Dono. Deus como Senhor de tudo.","versiculo":"Génesis 15:2"},
