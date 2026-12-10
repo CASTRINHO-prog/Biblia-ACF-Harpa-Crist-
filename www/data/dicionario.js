@@ -99,4 +99,4 @@ const DICIONARIO_DATA = [
 {"palavra":"Aliança","categoria":"Palavras Profundas","definicao":"Acordo de Deus com o Seu povo, selado com sangue.","versiculo":"Hebreus 9:15"},
 {"palavra":"Culto","categoria":"Palavras Profundas","definicao":"Encontro para adorar a Deus em espírito e em verdade.","versiculo":"João 4:24"},
 {"palavra":"Fidelidade","categoria":"Palavras Profundas","definicao":"Ser fiel a Deus em tudo, mesmo na prova.","versiculo":"Apocalipse 2:10"}
-]
+];
