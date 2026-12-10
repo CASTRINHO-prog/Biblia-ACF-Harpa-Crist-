@@ -72,4 +72,5 @@ function menuDicionario(){
 }
 function pesqDic(v){ let f = dicionario.filter(x=>x.p.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.p}</b><br>${x.s}</div>`).join(""); }
 
-inicio();
+tela.innerHTML = `<div style="text-align:center;padding-top:120px;font-size:18px">Aguardando o conteúdo...<br><br><br><br><br><br><br><br><br><br>Powered by<br><b>Adelson De Castro</b></div>`;
+setTimeout(()=>{ inicio(); }, 2000);
