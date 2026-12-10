@@ -6,9 +6,7 @@ let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
 let harpa = [];
-fetch("dados/harpa.json").then(r=>r.json()).then(d=>{
-  harpa = d.map(h=>({n:h.numero, t:h.titulo, l:h.letra}));
-});
+try{ harpa = HARPA_DATA.map(h=>({n:h.numero, t:h.titulo, l:h.letra})); }catch(e){}
 let dicionario = [
 {"palavra":"Abel","categoria":"Nomes Bíblicos","definicao":"Filho de Adão, tipo do verdadeiro adorador, que ofereceu sangue por revelação.","versiculo":"Génesis 4:4"},
 {"palavra":"Abraão","categoria":"Nomes Bíblicos","definicao":"Pai da fé, chamado para fora, que creu na promessa.","versiculo":"Génesis 12:1"},
