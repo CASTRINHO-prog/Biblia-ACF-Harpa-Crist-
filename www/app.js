@@ -5,7 +5,10 @@ let historico = [];
 let livrosAntigo = ["Génesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
-let harpa = [{n:1,t:"Chuvas de Bênçãos",l:"Chuvas de bênçãos teremos..."}, {n:2,t:"Grandioso És Tu",l:"Senhor meu Deus, quando eu maravilhado..."}];
+let harpa = [];
+fetch("dados/harpa.json").then(r=>r.json()).then(d=>{
+  harpa = d.map(h=>({n:h.numero, t:h.titulo, l:h.letra}));
+});
 let dicionario = [{p:"Amém",s:"Assim seja. Expressão de concordância e certeza."},{p:"Aleluia",s:"Louvai ao Senhor."}];
 
 function mostrar(html, tit){ tela.innerHTML = html; titulo.innerText = tit; }
@@ -60,7 +63,7 @@ function menuHarpa(){
   let h = `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
   mostrar(h,"HARPA CRISTÃ");
 }
-function verHino(n){ let x = harpa.find(a=>a.n===n); mostrar(`<h2>${x.n}. ${x.t}</h2><p style="line-height:1.8">${x.l}</p>`,"Harpa "+n); }
+function verHino(n){ let x = harpa.find(a=>a.n===n); mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${x.l}</p>`,"Harpa "+n); }
 function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLowerCase())); document.getElementById("lh").innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
 
 function menuDicionario(){
