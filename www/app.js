@@ -153,9 +153,8 @@ function listaCapitulos(livro){
 
 function mostraCapitulo(n){
   let versos = GENESIS[n];
-  let h = `<h2>Gênesis ${n}</h2>` + versos.map((v,i)=>`<div class="verso"><b>${i+1}</b> ${v}</div>`).join("");
-  h += `<br><button onclick="ir(()=>mostraCapitulo(${n-1}))">◀ Anterior</button> <button onclick="ir(()=>mostraCapitulo(${n+1}))">Próximo ▶</button>`;
-  if(!versos) h = "Capítulo ainda não disponível.";
+  if(!versos){ mostrar("Capítulo ainda não disponível.", `Gênesis ${n}`); return; }
+  let h = `<h2>Gênesis ${n}</h2>` + versos.map...
   mostrar(h, `Gênesis ${n}`);
 }
 
@@ -170,8 +169,7 @@ function menuDicionario(){
   let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br>${x.definicao}</div>`).join("") + `</div>`;
   mostrar(h,"DICIONÁRIO BÍBLICO");
 }
-function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br>${x.definicao}</div>`).join(""); }
-function pesqDic(v){ let f = dicionario.filter(x=>x.p.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.p}</b><br>${x.s}</div>`).join(""); }
+function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join(""); }
 
 tela.innerHTML = `<div style="text-align:center;padding-top:120px;font-size:18px">Aguardando o conteúdo...<br><br><br><br><br><br><br><br><br><br>Powered by<br><b>Adelson De Castro</b></div>`;
 tela.innerHTML = `<style>@keyframes girar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.engrenagem{animation:girar 1.5s linear infinite}</style>
