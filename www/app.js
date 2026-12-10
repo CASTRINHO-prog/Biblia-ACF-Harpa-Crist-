@@ -167,9 +167,10 @@ function verHino(n){ let x = harpa.find(a=>a.n===n); mostrar(`<h2>${x.n}. ${x.t}
 function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLowerCase())); document.getElementById("lh").innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
 
 function menuDicionario(){
-  let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.p}</b><br>${x.s}</div>`).join("") + `</div>`;
+  let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br>${x.definicao}</div>`).join("") + `</div>`;
   mostrar(h,"DICIONÁRIO BÍBLICO");
 }
+function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br>${x.definicao}</div>`).join(""); }
 function pesqDic(v){ let f = dicionario.filter(x=>x.p.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.p}</b><br>${x.s}</div>`).join(""); }
 
 tela.innerHTML = `<div style="text-align:center;padding-top:120px;font-size:18px">Aguardando o conteúdo...<br><br><br><br><br><br><br><br><br><br>Powered by<br><b>Adelson De Castro</b></div>`;
