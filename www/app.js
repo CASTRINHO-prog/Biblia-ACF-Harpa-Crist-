@@ -167,7 +167,7 @@ function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLo
 
 function menuDicionario(){
 let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
-mostrar("3. DICIONARIO BIBLICO", h);
+mostrar(h, "3. DICIONARIO BIBLICO");
 }
 function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join(""); }
 
