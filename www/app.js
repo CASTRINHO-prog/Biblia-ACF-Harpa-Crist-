@@ -154,7 +154,7 @@ function listaCapitulos(livro){
 function mostraCapitulo(n){
   let versos = GENESIS[n];
   if(!versos){ mostrar("Capítulo ainda não disponível.", `Gênesis ${n}`); return; }
-  let h = `<h2>Gênesis ${n}</h2>` + versos.map...
+    let h = `<h2>Gênesis ${n}</h2>` + versos.map((v,i)=>`<p><b>${i+1}.</b> ${v}</p>`).join("");
   mostrar(h, `Gênesis ${n}`);
 }
 
