@@ -1,5 +1,5 @@
-const GENESIS_DATA = [
-1: {
+const GENESIS_DATA = {
+1: [
 "No princípio criou Deus os céus e a terra.",
 "E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
 "E disse Deus: Haja luz; e houve luz.",
@@ -31,8 +31,8 @@ const GENESIS_DATA = [
 "E disse Deus: Eis que vos tenho dado toda a erva que dê semente, que está sobre a face de toda a terra; e toda a árvore, em que há fruto que dê semente, ser-vos-á para mantimento.",
 "E a todo o animal da terra, e a toda a ave dos céus, e a todo o réptil da terra, em que há alma vivente, toda a erva verde será para mantimento; e assim foi.",
 "E viu Deus tudo quanto tinha feito, e eis que era muito bom; e foi a tarde e a manhã, o dia sexto."
-},
-2: {
+],
+2: [
 "Assim os céus, a terra e todo o seu exército foram acabados.",
 "E havendo Deus acabado no dia sétimo a obra que fizera, descansou no sétimo dia de toda a sua obra, que tinha feito.",
 "E abençoou Deus o dia sétimo, e o santificou; porque nele descansou de toda a sua obra que Deus criara e fizera.",
@@ -58,8 +58,8 @@ const GENESIS_DATA = [
 "E disse Adão: Esta é agora osso dos meus ossos, e carne da minha carne; esta será chamada mulher, porquanto do homem foi tomada.",
 "Portanto deixará o homem o seu pai e a sua mãe, e apegar-se-á à sua mulher, e serão ambos uma carne.",
 "E ambos estavam nus, o homem e a sua mulher; e não se envergonhavam."
-},
-3: {
+],
+3: [
 "Ora, a serpente era mais astuta que todas as alimárias do campo que o Senhor Deus tinha feito. E esta disse à mulher: É assim que Deus disse: Não comereis de toda a árvore do jardim?",
 "E disse a mulher à serpente: Do fruto das árvores do jardim comeremos,",
 "Mas do fruto da árvore que está no meio do jardim, disse Deus: Não comereis dele, nem nele tocareis para que não morrais.",
@@ -84,8 +84,8 @@ const GENESIS_DATA = [
 "Então disse o Senhor Deus: Eis que o homem é como um de nós, sabendo o bem e o mal; ora, para que não estenda a sua mão, e tome também da árvore da vida, e coma e viva eternamente,",
 "O Senhor Deus, pois, o lançou fora do jardim do Éden, para lavrar a terra de que fora tomado.",
 "E havendo lançado fora o homem, pôs querubins ao oriente do jardim do Éden, e uma espada inflamada que andava ao redor, para guardar o caminho da árvore da vida."
-},
-4: {
+],
+4: [
 "E conheceu Adão a Eva, sua mulher, e ela concebeu e deu à luz a Caim, e disse: Alcancei do Senhor um homem.",
 "E deu à luz mais a seu irmão Abel; e Abel foi pastor de ovelhas, e Caim foi lavrador da terra.",
 "E aconteceu ao cabo de dias que Caim trouxe do fruto da terra uma oferta ao Senhor.",
@@ -112,8 +112,8 @@ const GENESIS_DATA = [
 "Porque sete vezes Caim será castigado; mas Lameque setenta vezes sete.",
 "E tornou Adão a conhecer a sua mulher; e ela deu à luz um filho, e chamou o seu nome Sete; porque, disse ela, Deus me deu outra semente em lugar de Abel; porquanto Caim o matou.",
 "E a Sete também nasceu um filho; e chamou o seu nome Enos; então se começou a invocar o nome do Senhor."
-},
-5: {
+],
+5: [
 "Este é o livro das gerações de Adão. No dia em que Deus criou o homem, à semelhança de Deus o fez.",
 "Macho e fêmea os criou; e os abençoou e chamou o seu nome Adão, no dia em que foram criados.",
 "E Adão viveu cento e trinta anos, e gerou um filho à sua semelhança, conforme a sua imagem, e pôs-lhe o nome de Sete.",
@@ -146,8 +146,8 @@ const GENESIS_DATA = [
 "E viveu Lameque, depois que gerou a Noé, quinhentos e noventa e cinco anos, e gerou filhos e filhas.",
 "E foram todos os dias de Lameque setecentos e setenta e sete anos, e morreu.",
 "E era Noé da idade de quinhentos anos, e gerou Noé a Sem, Cam e Jafé."
-},
-6: {
+],
+6: [
 "E aconteceu que, como os homens começaram a multiplicar-se sobre a face da terra, e lhes nasceram filhas,",
 "Viram os filhos de Deus que as filhas dos homens eram formosas; e tomaram para si mulheres de todas as que escolheram.",
 "Então disse o Senhor: Não contenderá o meu Espírito para sempre com o homem; porque ele também é carne; porém os seus dias serão cento e vinte anos.",
@@ -170,8 +170,8 @@ const GENESIS_DATA = [
 "Das aves conforme a sua espécie, e dos animais conforme a sua espécie, de todo o réptil da terra conforme a sua espécie, dois de cada espécie virão a ti, para os conservar em vida.",
 "E toma para ti de toda a comida que se come e ajunta-a para ti; e te será para mantimento, a ti e a eles.",
 "Assim fez Noé; conforme a tudo o que Deus lhe mandou, assim o fez."
-},
-7: {
+],
+7: [
 "Depois disse o Senhor a Noé: Entra tu e toda a tua casa na arca, porque tenho visto que és justo diante de mim nesta geração.",
 "De todos os animais limpos tomarás para ti sete e sete, o macho e sua fêmea; mas dos animais que não são limpos, dois, o macho e sua fêmea.",
 "Também das aves dos céus sete e sete, macho e fêmea, para conservar em vida a semente sobre a face de toda a terra.",
@@ -196,8 +196,8 @@ const GENESIS_DATA = [
 "Tudo o que tinha fôlego de espírito de vida em suas narinas, tudo o que havia em terra seca, morreu.",
 "Assim foi desfeita toda a substância que havia sobre a face da terra, desde o homem até ao animal, até ao réptil, e até à ave dos céus; e foram extintos da terra; e ficou somente Noé, e os que com ele estavam na arca.",
 "E prevaleceram as águas sobre a terra cento e cinquenta dias."
-},
-8: {
+],
+8: [
 "E lembrou-se Deus de Noé, e de todos os animais, e de todo o gado que estavam com ele na arca; e Deus fez passar um vento sobre a terra, e aquietaram-se as águas.",
 "Cerraram-se também as fontes do abismo e as janelas dos céus, e a chuva dos céus deteve-se.",
 "E as águas iam-se escoando continuamente de sobre a terra, e ao fim de cento e cinquenta dias minguaram.",
@@ -220,8 +220,8 @@ const GENESIS_DATA = [
 "E edificou Noé um altar ao Senhor; e tomou de todo o animal limpo e de toda a ave limpa, e ofereceu holocausto sobre o altar.",
 "E o Senhor sentiu o suave cheiro, e o Senhor disse em seu coração: Não tornarei mais a amaldiçoar a terra por causa do homem; porque a imaginação do coração do homem é má desde a sua meninice, nem tornarei mais a ferir todo o vivente, como fiz.",
 "Enquanto a terra durar, sementeira e sega, e frio e calor, e verão e inverno, e dia e noite, não cessarão."
-},
-9: {
+],
+9: [
 "E abençoou Deus a Noé e a seus filhos, e disse-lhes: Frutificai e multiplicai-vos e enchei a terra.",
 "E o temor de vós e o pavor de vós virão sobre todo o animal da terra, e sobre toda a ave dos céus; tudo o que se move sobre a terra, e todos os peixes do mar, nas vossas mãos são entregues.",
 "Tudo quanto se move, que é vivente, será para vosso mantimento; tudo vos tenho dado como a erva verde.",
@@ -251,8 +251,8 @@ const GENESIS_DATA = [
 "Alargue Deus a Jafé, e habite nas tendas de Sem; e seja-lhe Canaã por servo.",
 "E viveu Noé, depois do dilúvio, trezentos e cinquenta anos.",
 "E foram todos os dias de Noé novecentos e cinquenta anos, e morreu."
-},
-10: {
+],
+10: [
 "Estas, pois, são as gerações dos filhos de Noé: Sem, Cam e Jafé; e nasceram-lhes filhos depois do dilúvio.",
 "Os filhos de Jafé são: Gomer, Magogue, Madai, Javã, Tubal, Meseque e Tiras.",
 "E os filhos de Gomer são: Asquenaz, Rifate e Togarma.",
@@ -285,8 +285,8 @@ const GENESIS_DATA = [
 "E foi a sua habitação desde Messa, indo para Sefar, montanha do oriente.",
 "Estes são os filhos de Sem, segundo as suas famílias, segundo as suas línguas, nas suas terras, segundo as suas nações.",
 "Estas são as famílias dos filhos de Noé segundo as suas gerações, em suas nações; e destes foram divididas as nações na terra depois do dilúvio."
-},
-11: {
+],
+11: [
 "E era toda a terra de uma mesma língua e de uma mesma fala.",
 "E aconteceu que, partindo eles do oriente, acharam um vale na terra de Sinar; e habitaram ali.",
 "E disseram uns aos outros: Eia, façamos tijolos e queimemo-los bem. E foi-lhes o tijolo por pedra, e o betume por cal.",
@@ -319,8 +319,8 @@ const GENESIS_DATA = [
 "E Sarai foi estéril, e não tinha filhos.",
 "E tomou Terá a Abrão seu filho, e a Ló, filho de Harã, filho de seu filho, e a Sarai sua nora, mulher de seu filho Abrão, e saiu com eles de Ur dos caldeus, para ir à terra de Canaã; e vieram até Harã, e habitaram ali.",
 "E foram os dias de Terá duzentos e cinco anos, e morreu Terá em Harã."
-},
-12: {
+],
+12: [
 "Ora, o Senhor disse a Abrão: Sai-te da tua terra, e da tua parentela e da casa de teu pai, para a terra que eu te mostrarei.",
 "E far-te-ei uma grande nação, e abençoar-te-ei e engrandecerei o teu nome; e tu serás uma bênção.",
 "E abençoarei os que te abençoarem, e amaldiçoarei os que te amaldiçoarem; e em ti serão benditas todas as famílias da terra.",
@@ -341,8 +341,8 @@ const GENESIS_DATA = [
 "Então chamou Faraó a Abrão, e disse: Que é isto que me fizeste? Por que não me disseste que ela era tua mulher?",
 "Por que disseste: É minha irmã? De maneira que a tomei por minha mulher; agora, pois, eis aqui tua mulher; toma-a e vai-te.",
 "E Faraó deu ordens aos seus homens a respeito dele; e acompanharam-no a ele, e a sua mulher, e a tudo o que tinha."
-},
-13: {
+],
+13: [
 "E subiu Abrão do Egito para o lado do sul, ele e sua mulher, e tudo o que tinha, e com ele Ló.",
 "E era Abrão muito rico em gado, em prata e em ouro.",
 "E fez as suas jornadas desde o sul até Betel, até ao lugar onde a princípio estivera a sua tenda, entre Betel e Ai;",
@@ -361,8 +361,8 @@ const GENESIS_DATA = [
 "E farei a tua descendência como o pó da terra; de maneira que se alguém puder contar o pó da terra, também a tua descendência será contada.",
 "Levanta-te, percorre essa terra, no seu comprimento e na sua largura; porque a ti a darei.",
 "E Abrão mudou as suas tendas, e veio, e habitou nos carvalhais de Manre, que estão junto a Hebrom; e edificou ali um altar ao Senhor."
-},
-14: {
+],
+14: [
 "E aconteceu nos dias de Anrafel, rei de Sinar, Arioque, rei de Elasar, Quedorlaomer, rei de Elão, e Tidal, rei de Goim,",
 "Que estes fizeram guerra a Bera, rei de Sodoma, a Birsa, rei de Gomorra, a Sinabe, rei de Admá, a Semeber, rei de Zeboim, e ao rei de Belá (que é Zoar).",
 "Todos estes se ajuntaram no vale de Sidim (que é o Mar Salgado).",
@@ -387,8 +387,8 @@ const GENESIS_DATA = [
 "Abrão, porém, disse ao rei de Sodoma: Levantei minha mão ao Senhor, o Deus Altíssimo, o Possuidor dos céus e da terra,",
 "Jurado que desde um fio até à correia de um sapato, não tomarei coisa alguma de tudo o que é teu; para que não digas: Eu enriqueci a Abrão;",
 "Salvo tão somente o que os jovens comeram, e a parte dos homens que comigo foram, Aner, Escol e Manre; estes que tomem a sua parte."
-},
-15: {
+],
+15: [
 "Depois destas coisas veio a palavra do Senhor a Abrão em visão, dizendo: Não temas, Abrão, eu sou o teu escudo, o teu galardão será muito grande.",
 "Então disse Abrão: Senhor Deus, que me hás de dar, pois ando sem filhos, e o mordomo da minha casa é o damasceno Eliézer?",
 "Disse mais Abrão: Eis que não me tens dado filhos, e eis que um nascido na minha casa será o meu herdeiro.",
@@ -410,8 +410,8 @@ const GENESIS_DATA = [
 "E o queneu, e o quenezeu, e o cadmoneu,",
 "E o heteu, e o perizeu, e os refains,",
 "E o amorreu, e o cananeu, e o girgaseu, e o jebuseu."
-},
-16: {
+],
+16: [
 "Ora Sarai, mulher de Abrão, não lhe dava filhos, e ele tinha uma serva egípcia, cujo nome era Agar.",
 "E disse Sarai a Abrão: Eis que o Senhor me tem impedido de dar à luz; entra pois à minha serva; porventura terei filhos dela. E ouviu Abrão a voz de Sarai.",
 "Assim tomou Sarai, mulher de Abrão, a Agar egípcia, sua serva, e deu-a por mulher a Abrão seu marido, ao fim de dez anos que Abrão habitara na terra de Canaã.",
@@ -428,8 +428,8 @@ const GENESIS_DATA = [
 "Por isso se chama aquele poço Beer-Laai-Roi; eis que está entre Cades e Berede.",
 "E Agar deu à luz um filho a Abrão; e Abrão chamou o nome do seu filho, que Agar tivera, Ismael.",
 "E era Abrão da idade de oitenta e seis anos, quando Agar deu à luz Ismael."
-},
-17: {
+],
+17: [
 "Sendo, pois, Abrão da idade de noventa e nove anos, apareceu o Senhor a Abrão, e disse-lhe: Eu sou o Deus Todo-Poderoso, anda em minha presença e sê perfeito.",
 "E porei a minha aliança entre mim e ti, e te multiplicarei grandissimamente.",
 "Então caiu Abrão sobre o seu rosto, e falou Deus com ele, dizendo:",
@@ -457,8 +457,8 @@ const GENESIS_DATA = [
 "E Ismael, seu filho, era da idade de treze anos, quando lhe foi circuncidada a carne do seu prepúcio.",
 "No mesmo dia foram circuncidados Abraão e Ismael seu filho,",
 "E todos os homens da sua casa, os nascidos em casa, e os comprados por dinheiro ao estrangeiro, foram circuncidados com ele."
-},
-18: {
+],
+18: [
 "E apareceu-lhe o Senhor nos carvalhais de Manre, estando ele assentado à porta da tenda, no calor do dia.",
 "E levantou os seus olhos, e olhou, e eis três homens em pé junto a ele. E vendo-os, correu da porta da tenda ao seu encontro e inclinou-se à terra,",
 "E disse: Meu Senhor, se agora tenho achado graça aos teus olhos, rogo-te que não passes de teu servo.",
@@ -492,8 +492,8 @@ const GENESIS_DATA = [
 "E disse: Eis que agora me atrevi a falar ao Senhor: Se porventura se acharem ali vinte? E disse: Não a destruirei por amor dos vinte.",
 "Disse mais: Ora, não se ire o Senhor, que ainda só mais esta vez falo: Se porventura se acharem ali dez? E disse: Não a destruirei por amor dos dez.",
 "E foi-se o Senhor, quando acabou de falar a Abraão; e Abraão tornou-se ao seu lugar."
-},
-19: {
+],
+19: [
 "E vieram os dois anjos a Sodoma à tarde, e estava Ló assentado à porta de Sodoma; e vendo-os Ló, levantou-se ao seu encontro e inclinou-se com o rosto à terra;",
 "E disse: Eis agora, meus senhores, entrai, peço-vos, em casa de vosso servo, e passai nela a noite, e lavai os vossos pés; e de madrugada vos levantareis e ireis vosso caminho. E eles disseram: Não, antes na rua passaremos a noite.",
 "E porfiou com eles muito, e vieram com ele, e entraram em sua casa; e fez-lhes banquete, e cozeu bolos sem levedura, e comeram.",
@@ -532,8 +532,8 @@ const GENESIS_DATA = [
 "E conceberam as duas filhas de Ló de seu pai." ,
 "E deu à luz a primogénita um filho, e chamou o seu nome Moabe; este é o pai dos moabitas, até ao dia de hoje." ,
 "E a menor também deu à luz um filho, e chamou o seu nome Ben-Ami; este é o pai dos filhos de Amom, até o dia de hoje."
-},
-20 : {
+],
+20 : [
 "E partiu Abraão dali para a terra do sul, e habitou entre Cades e Sul; e peregrinou em Gerar." ,
 "E havendo Abraão dito de Sara, sua mulher: É minha irmã; invejoso Abimeleque, rei de Gerar, e tomar a Sara." ,
 "Deus, porém, veio a Abimeleque em sonhos de noite, e disse-lhe: Eis que morto será por causa da mulher que tomaste; porque ela tem marido." ,
@@ -552,8 +552,8 @@ const GENESIS_DATA = [
 "E a Sara disse: Eis que tenho dado ao teu irmão mil moedas de prata; eis que ele seja para ti véu dos olhos, para com todos os que contigo estão, e para com todos; e tu serás repreendida.",
 "E orou Abraão a Deus, e sarou Deus a Abimeleque, e à sua mulher, e às suas servas, de maneira que tiveram filhos;",
 "Porque o Senhor havia fechado totalmente todas as madres da casa de Abimeleque, por causa de Sara, mulher de Abraão."
-},
-21: {
+],
+21: [
 "E o Senhor visitou a Sara, como tinha dito; e fez o Senhor a Sara como tinha prometido.",
 "E concebeu Sara, e deu a Abraão um filho na sua velhice, ao tempo determinado, que Deus lhe tinha falado.",
 "E Abraão pôs no filho que lhe nascera, que Sara lhe dera, o nome de Isaque.",
@@ -588,5 +588,5 @@ const GENESIS_DATA = [
 "Assim fizeram aliança em Berseba. Depois se levantou Abimeleque e Ficol, príncipe do seu exército, e tornaram-se para a terra dos filisteus.",
 "E plantou Abraão um bosque em Berseba, e invocou lá o nome do Senhor, Deus Eterno.",
 "E peregrinou Abraão na terra dos filisteus muitos dias."
-}
-];
+]
+};
