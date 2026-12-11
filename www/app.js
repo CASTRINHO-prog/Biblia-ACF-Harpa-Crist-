@@ -120,6 +120,7 @@ function inicio(){
     <div class="card" onclick="ir(menuBiblia)"><b>📖 1. BÍBLIA</b><br><span>Antigo e Novo Testamento</span></div>
     <div class="card" onclick="ir(menuHarpa)"><b>🎵 2. HARPA CRISTÃ</b><br><span>200 hinos</span></div>
     <div class="card" onclick="ir(menuDicionario)"><b>📚 3. DICIONÁRIO BÍBLICO</b><br><span>Palavras e significados</span></div>
+    <div class="card" onclick="ir(menuFavoritos)"><b>⭐ 4. FAVORITOS</b><br><span>Os teus versículos guardados</span></div>
   `,"Bíblia ACF");
 }
 
@@ -165,22 +166,64 @@ function mostraCapitulo(n){
   mostrar(h, `Gênesis ${n}`);
 }
 
+let cores = ["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
+let marcacoes = JSON.parse(localStorage.getItem("marcacoes") || "{}");
+let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
+
+function chaveVersiculo(){ return `Gênesis ${capAtual}:${versoAtual}`; }
+
 function mostrarUmVersiculo(){
   let total = versosAtual.length;
   let texto = versosAtual[versoAtual-1];
+  let chave = chaveVersiculo();
+  let corAtual = marcacoes[chave] || "#ffffff";
+  let ehFav = favoritos.includes(chave) ? "★" : "☆";
+  let botoesCores = cores.map(c=>`<span onclick="marcarVersiculo('${c}')" style="display:inline-block;width:30px;height:30px;border-radius:50%;background:${c};margin:3px;border:2px solid ${corAtual===c ? '#000' : '#ccc'};cursor:pointer"></span>`).join("");
   mostrar(`
   <div style="aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:70vh">
-    <div style="font-size:26px;line-height:1.6;padding:20px"><b>${capAtual}:${versoAtual}</b><br><br>${texto}</div>
-    <div style="display:flex;justify-content:space-between;width:100%;margin-top:30px">
+    <div style="font-size:26px;line-height:1.6;padding:20px;background:${corAtual};border-radius:12px"><b>${chave}</b><br><br>${texto}</div>
+    <div style="margin-top:15px">${botoesCores}</div>
+    <div style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap;justify-content:center">
+      <button onclick="copiarVersiculo()" style="padding:12px 16px;font-size:16px;border-radius:10px">📋 Copiar</button>
+      <button onclick="partilharVersiculo()" style="padding:12px 16px;font-size:16px;border-radius:10px">↗ Partilhar</button>
+      <button onclick="alternarFavorito()" style="padding:12px 16px;font-size:16px;border-radius:10px">${ehFav} Favorito</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;width:100%;margin-top:20px">
       <button onclick="versoAnterior()" style="padding:14px 20px;font-size:18px;border-radius:10px">◀ ANTERIOR</button>
       <span style="font-size:16px;padding-top:14px">${versoAtual} / ${total}</span>
       <button onclick="versoProximo()" style="padding:14px 20px;font-size:18px;border-radius:10px">PRÓXIMO ▶</button>
     </div>
-    <button onclick="sairZoom()" style="margin-top:20px;padding:10px 16px">✕ Sair</button>
+    <button onclick="sairZoom()" style="margin-top:15px;padding:10px 16px">✕ Sair</button>
   </div>
-  `, `Gênesis ${capAtual}:${versoAtual}`);
+  `, chave);
 }
 
+function copiarVersiculo(){
+  let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1];
+  navigator.clipboard.writeText(t).then(()=>alert("Copiado!"));
+}
+
+function partilharVersiculo(){
+  let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1];
+  if(navigator.share){ navigator.share({text:t}); }
+  else { navigator.clipboard.writeText(t).then(()=>alert("Copiado para partilhar!")); }
+}
+
+function marcarVersiculo(cor){
+  let chave = chaveVersiculo();
+  if(marcacoes[chave] === cor) delete marcacoes[chave];
+  else marcacoes[chave] = cor;
+  localStorage.setItem("marcacoes", JSON.stringify(marcacoes));
+  mostrarUmVersiculo();
+}
+
+function alternarFavorito(){
+  let chave = chaveVersiculo();
+  if(favoritos.includes(chave)) favoritos = favoritos.filter(f=>f!==chave);
+  else favoritos.push(chave);
+  localStorage.setItem("favoritos", JSON.stringify(favoritos));
+  mostrarUmVersiculo();
+    }
 function modoZoom(){
   if(!versosAtual.length){ alert("Abre primeiro um capítulo de Génesis"); return; }
   try{ document.documentElement.requestFullscreen(); }catch(e){}
@@ -223,4 +266,9 @@ tela.innerHTML = `<style>@keyframes girar{from{transform:rotate(0deg)}to{transfo
 </div>
 <div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div>
 </div>`;
+function menuFavoritos(){
+  if(favoritos.length === 0){ mostrar("<p>Ainda não tens favoritos. Abre um versículo e carrega em ☆ Favorito.</p>", "FAVORITOS"); return; }
+  let h = favoritos.map(f=>`<div class="card"><b>${f}</b><br><span>${marcacoes[f] ? 'Marcado' : ''}</span></div>`).join("");
+  mostrar(h, "FAVORITOS");
+}
 setTimeout(()=>{ inicio(); }, 6000);
