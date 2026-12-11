@@ -151,13 +151,56 @@ function listaCapitulos(livro){
   mostrar(h, "GÊNESIS");
 }
 
+let versosAtual = [];
+let capAtual = 1;
+let versoAtual = 1;
+
 function mostraCapitulo(n){
   let versos = GENESIS[n];
   if(!versos){ mostrar("Capítulo ainda não disponível.", `Gênesis ${n}`); return; }
-    let h = `<h2>Gênesis ${n}</h2>` + versos.map((v,i)=>`<p><b>${i+1}.</b> ${v}</p>`).join("");
+  versosAtual = versos;
+  capAtual = n;
+  versoAtual = 1;
+  let h = `<h2>Gênesis ${n}</h2>` + versos.map((v,i)=>`<p><b>${i+1}.</b> ${v}</p>`).join("");
   mostrar(h, `Gênesis ${n}`);
 }
 
+function mostrarUmVersiculo(){
+  let total = versosAtual.length;
+  let texto = versosAtual[versoAtual-1];
+  mostrar(`
+  <div style="aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:70vh">
+    <div style="font-size:26px;line-height:1.6;padding:20px"><b>${capAtual}:${versoAtual}</b><br><br>${texto}</div>
+    <div style="display:flex;justify-content:space-between;width:100%;margin-top:30px">
+      <button onclick="versoAnterior()" style="padding:14px 20px;font-size:18px;border-radius:10px">◀ ANTERIOR</button>
+      <span style="font-size:16px;padding-top:14px">${versoAtual} / ${total}</span>
+      <button onclick="versoProximo()" style="padding:14px 20px;font-size:18px;border-radius:10px">PRÓXIMO ▶</button>
+    </div>
+    <button onclick="sairZoom()" style="margin-top:20px;padding:10px 16px">✕ Sair</button>
+  </div>
+  `, `Gênesis ${capAtual}:${versoAtual}`);
+}
+
+function modoZoom(){
+  if(!versosAtual.length){ alert("Abre primeiro um capítulo de Génesis"); return; }
+  try{ document.documentElement.requestFullscreen(); }catch(e){}
+  try{ screen.orientation.lock("landscape"); }catch(e){}
+  mostrarUmVersiculo();
+}
+
+function versoProximo(){
+  if(versoAtual < versosAtual.length){ versoAtual++; mostrarUmVersiculo(); }
+}
+
+function versoAnterior(){
+  if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); }
+}
+
+function sairZoom(){
+  try{ document.exitFullscreen(); }catch(e){}
+  try{ screen.orientation.unlock(); }catch(e){}
+  mostraCapitulo(capAtual);
+  }
 function menuHarpa(){
   let h = `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
   mostrar(h,"HARPA CRISTÃ");
