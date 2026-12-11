@@ -125,12 +125,44 @@ function inicio(){
 }
 
 function menuBiblia(){
+  let todos = [...livrosAntigo, ...livrosNovo];
+  let opLivros = todos.map(l=>`<option value="${l}">${l}</option>`).join("");
+  let opCaps = "";
+  for(let i=1;i<=50;i++) opCaps += `<option value="${i}">${i}</option>`;
   mostrar(`
+    <h3>Bíblia ACF</h3>
+    <select id="selLivro" onchange="atualizarCaps()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opLivros}</select>
+    <select id="selCap" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opCaps}</select>
+    <button onclick="lerSelecionado()" style="padding:12px 22px;background:#d4a017;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:10px">Ler</button>
+    <input placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
+    <div id="resPesq"></div>
     <div class="card" onclick="ir(()=>listaLivros('Antigo'))"><b>📖 ANTIGO TESTAMENTO</b><br><span>39 livros - Génesis a Malaquias</span></div>
     <div class="card" onclick="ir(()=>listaLivros('Novo'))"><b>📖 NOVO TESTAMENTO</b><br><span>27 livros - Mateus a Apocalipse</span></div>
   `,"BÍBLIA");
 }
 
+function atualizarCaps(){
+  // Por agora todos os livros têm 1 a 50, depois ajustamos por livro
+}
+
+function lerSelecionado(){
+  let livro = document.getElementById("selLivro").value;
+  let cap = parseInt(document.getElementById("selCap").value);
+  if(livro !== "Gênesis"){ mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`, livro); return; }
+  ir(()=>mostraCapitulo(cap));
+}
+
+function pesqBiblia(v){
+  if(!v || v.length < 3){ document.getElementById("resPesq").innerHTML = ""; return; }
+  // Só pesquisa em Génesis por agora, porque é o único livro carregado
+  let achados = [];
+  for(let c in GENESIS){
+    GENESIS[c].forEach((verso, i)=>{
+      if(verso.toLowerCase().includes(v.toLowerCase())) achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo(${c}))"><b>Gênesis ${c}:${i+1}</b><br>${verso}</div>`);
+    });
+  }
+  document.getElementById("resPesq").innerHTML = achados.length ? achados.join("") : "<p>Nenhum resultado em Génesis.</p>";
+}
 function listaLivros(tipo){
   let lista = tipo === 'Antigo' ? livrosAntigo : livrosNovo;
   let h = lista.map(l=>`<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${l}</b></div>`).join("");
