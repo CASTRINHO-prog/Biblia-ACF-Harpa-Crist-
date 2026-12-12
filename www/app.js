@@ -347,11 +347,14 @@ function menuFavoritos(){
 }
 tela.innerHTML = `<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div><div style="font-size:45px;margin-top:20px">⚙️</div></div><div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div></div>`;
 setTimeout(()=>{ inicio(); }, 6000);
-// --- ZOOM / ECRÃ CHEIO ---
 function modoZoom(){
-  if(!document.fullscreenElement){
-    if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
-  } else {
-    if(document.exitFullscreen) document.exitFullscreen();
-  }
-                                                                                                                                             }
+  const el = document.getElementById('leituraTexto');
+  if(!el) return;
+  const atual = parseInt(getComputedStyle(el).fontSize) || 18;
+  const novo = atual >= 28 ? 18 : atual + 4;
+  el.style.fontSize = novo + 'px';
+}
+
+</script>
+</body>
+</html>
