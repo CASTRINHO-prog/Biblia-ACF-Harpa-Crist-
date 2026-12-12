@@ -6,7 +6,13 @@ let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
 let harpa = [];
-try{ harpa = HARPA_DATA.map(h=>({n:h.numero, t:h.titulo, l:h.letra})); }catch(e){}
+try{
+  let bruto = [];
+  if(typeof HARPA_DATA !== "undefined") bruto = HARPA_DATA;
+  else if(typeof HARPA !== "undefined") bruto = HARPA;
+  else if(typeof HINOS !== "undefined") bruto = HINOS;
+  harpa = bruto.map(h=>({n:h.numero||h.n||h.id, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
+}catch(e){ harpa = []; }
 
 // --- LIGAÇÃO DOS LIVROS - AQUI ESTAVA O ERRO ---
 function pegar(nome, variavel){
@@ -15,6 +21,11 @@ function pegar(nome, variavel){
 }
 function getLivro(nome){
   let d = null;
+  if(nome==="Gênesis"){
+  if(typeof GENESIS!=="undefined") d = GENESIS;
+  else if(typeof GENESIS_BIBLIA!=="undefined") d = GENESIS_BIBLIA;
+  else if(typeof GENESIS_DATA!=="undefined") d = GENESIS_DATA;
+  }
   if(nome==="Gênesis") d = (typeof GENESIS!=="undefined"?GENESIS:null);
   if(nome==="Malaquias") d = (typeof MALAQUIAS!=="undefined"?MALAQUIAS:null);
   if(nome==="Mateus") d = (typeof MATEUS!=="undefined"?MATEUS:null);
