@@ -21,6 +21,13 @@
   #bottomNav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #eee;z-index:99}
   #bottomNav button{flex:1;border:0;background:white;padding:14px 2px;font-size:14px;font-weight:bold;color:#333}
   #bottomNav button.ativo{background:#0f3d2e;color:white;border-radius:12px 12px 0 0}
+ /* ANTERIOR / PRÓXIMO nunca mais escondidos */
+.botoes-nav{position:sticky;bottom:75px;background:#fdf6e9;padding:12px 0;z-index:50}
+@media (orientation: landscape){
+  body{padding-bottom:0}
+  #bottomNav{position:relative}
+  .botoes-nav{bottom:10px}
+ }
 </style>
 </head>
 <body>
