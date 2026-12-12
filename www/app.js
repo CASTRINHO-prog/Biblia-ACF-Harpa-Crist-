@@ -7,6 +7,44 @@ let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Corínti
 
 let harpa = [];
 try{ harpa = HARPA_DATA.map(h=>({n:h.numero, t:h.titulo, l:h.letra})); }catch(e){}
+
+// --- LIGAÇÃO DOS LIVROS - AQUI ESTAVA O ERRO ---
+function pegar(nome, variavel){
+  try{ if(typeof variavel !== "undefined" && variavel) return variavel; }catch(e){}
+  return null;
+}
+function getLivro(nome){
+  let d = null;
+  if(nome==="Gênesis") d = (typeof GENESIS!=="undefined"?GENESIS:null);
+  if(nome==="Malaquias") d = (typeof MALAQUIAS!=="undefined"?MALAQUIAS:null);
+  if(nome==="Mateus") d = (typeof MATEUS!=="undefined"?MATEUS:null);
+  if(nome==="Marcos") d = (typeof MARCOS!=="undefined"?MARCOS:null);
+  if(nome==="Lucas") d = (typeof LUCAS!=="undefined"?LUCAS:null);
+  if(nome==="João") d = (typeof JOAO!=="undefined"?JOAO:(typeof JOÃO!=="undefined"?JOÃO:null));
+  if(nome==="Atos") d = (typeof ATOS!=="undefined"?ATOS:null);
+  if(nome==="Romanos") d = (typeof ROMANOS!=="undefined"?ROMANOS:null);
+  if(nome==="Hebreus") d = (typeof HEBREUS!=="undefined"?HEBREUS:null);
+  if(nome==="Tiago") d = (typeof TIAGO!=="undefined"?TIAGO:null);
+  if(nome==="1 Pedro") d = (typeof PEDRO1!=="undefined"?PEDRO1:(typeof P1PEDRO!=="undefined"?P1PEDRO:null));
+  if(nome==="2 Pedro") d = (typeof PEDRO2!=="undefined"?PEDRO2:null);
+  if(nome==="1 João") d = (typeof JOAO1!=="undefined"?JOAO1:null);
+  if(nome==="2 João") d = (typeof JOAO2!=="undefined"?JOAO2:null);
+  if(nome==="3 João") d = (typeof JOAO3!=="undefined"?JOAO3:null);
+  if(nome==="Judas") d = (typeof JUDAS!=="undefined"?JUDAS:null);
+  if(nome==="Apocalipse") d = (typeof APOCALIPSE!=="undefined"?APOCALIPSE:null);
+  if(!d) return null;
+  // Normaliza: formato novo {capitulos:{1:{versos:[]}}} ou formato velho {1:[]}
+  if(d.capitulos) return d;
+  let caps = {};
+  for(let k in d){ if(!isNaN(k)){ caps[k] = {versos: Array.isArray(d[k]) ? d[k] : (d[k].versos||[]), cabecalhos: d[k].cabecalhos||[]}; } }
+  return {nome: d.nome||nome, prefacio: d.prefacio||"", capitulos: caps};
+}
+function getVersos(nome, cap){
+  let l = getLivro(nome);
+  if(!l || !l.capitulos || !l.capitulos[cap]) return null;
+  return l.capitulos[cap].versos || null;
+}
+
 let dicionario = [
 {"palavra":"Abel","categoria":"Nomes Bíblicos","definicao":"Filho de Adão, tipo do verdadeiro adorador, que ofereceu sangue por revelação.","versiculo":"Génesis 4:4"},
 {"palavra":"Abraão","categoria":"Nomes Bíblicos","definicao":"Pai da fé, chamado para fora, que creu na promessa.","versiculo":"Génesis 12:1"},
@@ -131,7 +169,7 @@ function menuBiblia(){
   for(let i=1;i<=50;i++) opCaps += `<option value="${i}">${i}</option>`;
   mostrar(`
     <h3>Bíblia ACF</h3>
-    <select id="selLivro" onchange="atualizarCaps()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opLivros}</select>
+    <select id="selLivro" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opLivros}</select>
     <select id="selCap" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opCaps}</select>
     <button onclick="lerSelecionado()" style="padding:12px 22px;background:#d4a017;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:10px">Ler</button>
     <input placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
@@ -141,67 +179,74 @@ function menuBiblia(){
   `,"BÍBLIA");
 }
 
-function atualizarCaps(){
-  // Por agora todos os livros têm 1 a 50, depois ajustamos por livro
-}
-
 function lerSelecionado(){
   let livro = document.getElementById("selLivro").value;
   let cap = parseInt(document.getElementById("selCap").value);
-  if(livro !== "Gênesis"){ mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`, livro); return; }
-  ir(()=>mostraCapitulo(cap));
+  let l = getLivro(livro);
+  if(!l){ mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`, livro); return; }
+  ir(()=>mostraCapitulo(livro, cap));
 }
 
 function pesqBiblia(v){
   if(!v || v.length < 3){ document.getElementById("resPesq").innerHTML = ""; return; }
-  // Só pesquisa em Génesis por agora, porque é o único livro carregado
   let achados = [];
-  for(let c in GENESIS){
-    GENESIS[c].forEach((verso, i)=>{
-      if(verso.toLowerCase().includes(v.toLowerCase())) achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo(${c}))"><b>Gênesis ${c}:${i+1}</b><br>${verso}</div>`);
-    });
-  }
-  document.getElementById("resPesq").innerHTML = achados.length ? achados.join("") : "<p>Nenhum resultado em Génesis.</p>";
+  [...livrosAntigo, ...livrosNovo].forEach(nome=>{
+    let l = getLivro(nome);
+    if(!l) return;
+    for(let c in l.capitulos){
+      (l.capitulos[c].versos||[]).forEach((verso,i)=>{
+        if(verso.toLowerCase().includes(v.toLowerCase())) achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo('${nome}',${c}))"><b>${nome} ${c}:${i+1}</b><br>${verso}</div>`);
+      });
+    }
+  });
+  document.getElementById("resPesq").innerHTML = achados.length ? achados.join("") : "<p>Nenhum resultado.</p>";
 }
+
 function listaLivros(tipo){
   let lista = tipo === 'Antigo' ? livrosAntigo : livrosNovo;
-  let h = lista.map(l=>`<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${l}</b></div>`).join("");
+  let h = lista.map(l=>{
+    let ok = getLivro(l) ? "✅" : "⏳";
+    return `<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${ok} ${l}</b></div>`;
+  }).join("");
   mostrar(h, tipo === 'Antigo' ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO");
 }
 
 function listaCapitulos(livro){
-  if(typeof GENESIS === "undefined"){ mostrar("<p>Erro: GENESIS não carregou. O ficheiro dados/genesis.js tem erro ou não foi encontrado.</p>"); return; }
+  let l = getLivro(livro);
+  if(!l){ mostrar(`<p>Erro: ${livro} não carregou. Verifica se o ficheiro data/${livro.toLowerCase()}.js existe e se a primeira linha é const ${livro.toUpperCase()} = {</p>`, livro); return; }
+  let h = `<p>${l.prefacio||""}</p><p>Escolhe o capítulo:</p>`;
+  let total = Object.keys(l.capitulos).length;
+  for(let i=1;i<=Math.max(total,1);i++){
+    if(l.capitulos[i]) h += `<span class="cap" onclick="ir(()=>mostraCapitulo('${livro}',${i}))">${i}</span>`;
   }
-  let total = Object.keys(GENESIS).length;
-  let h = `<p>Escolhe o capítulo:</p>`;
-  for(let i=1;i<=50;i++){
-    if(GENESIS[i]) h += `<span class="cap" onclick="ir(()=>mostraCapitulo(${i}))">${i}</span>`;
-    else h += `<span class="cap" style="opacity:0.4">${i}</span>`;
-  }
-  mostrar(h, "GÊNESIS");
+  if(total===0) h += "<p>Ainda sem capítulos.</p>";
+  mostrar(h, livro.toUpperCase());
 }
 
 let versosAtual = [];
 let capAtual = 1;
+let livroAtual = "Gênesis";
 let versoAtual = 1;
 
-function mostraCapitulo(n){
-  let versos = GENESIS[n];
-  if(!versos){ mostrar("Capítulo ainda não disponível.", `Gênesis ${n}`); return; }
-  versosAtual = versos;
-  capAtual = n;
-  versoAtual = 1;
-  let h = `<h2>Gênesis ${n}</h2>` + versos.map((v,i)=>`<p><b>${i+1}.</b> ${v}</p>`).join("");
-  mostrar(h, `Gênesis ${n}`);
+function mostraCapitulo(livro, n){
+  let versos = getVersos(livro, n);
+  if(!versos){ mostrar("Capítulo ainda não disponível.", `${livro} ${n}`); return; }
+  versosAtual = versos; capAtual = n; livroAtual = livro; versoAtual = 1;
+  let l = getLivro(livro);
+  let cab = "";
+  if(l.capitulos[n] && l.capitulos[n].cabecalhos){
+    cab = l.capitulos[n].cabecalhos.map(c=>`<h3>${c.titulo}</h3>`).join("");
+  }
+  let h = `<h2>${livro} ${n}</h2>${cab}` + versos.map((v,i)=>`<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("");
+  mostrar(h, `${livro} ${n}`);
 }
 
 let cores = ["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
 let marcacoes = JSON.parse(localStorage.getItem("marcacoes") || "{}");
 let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
-
-function chaveVersiculo(){ return `Gênesis ${capAtual}:${versoAtual}`; }
-
-function mostrarUmVersiculo(){
+function chaveVersiculo(){ return `${livroAtual} ${capAtual}:${versoAtual}`; }
+function mostrarUmVersiculo(num){
+  if(num) versoAtual = num;
   let total = versosAtual.length;
   let texto = versosAtual[versoAtual-1];
   let chave = chaveVersiculo();
@@ -209,7 +254,7 @@ function mostrarUmVersiculo(){
   let ehFav = favoritos.includes(chave) ? "★" : "☆";
   let botoesCores = cores.map(c=>`<span onclick="marcarVersiculo('${c}')" style="display:inline-block;width:30px;height:30px;border-radius:50%;background:${c};margin:3px;border:2px solid ${corAtual===c ? '#000' : '#ccc'};cursor:pointer"></span>`).join("");
   mostrar(`
-  <div style="aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:70vh">
+  <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:70vh">
     <div style="font-size:26px;line-height:1.6;padding:20px;background:${corAtual};border-radius:12px"><b>${chave}</b><br><br>${texto}</div>
     <div style="margin-top:15px">${botoesCores}</div>
     <div style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap;justify-content:center">
@@ -226,78 +271,28 @@ function mostrarUmVersiculo(){
   </div>
   `, chave);
 }
-
-function copiarVersiculo(){
-  let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1];
-  navigator.clipboard.writeText(t).then(()=>alert("Copiado!"));
-}
-
-function partilharVersiculo(){
-  let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1];
-  if(navigator.share){ navigator.share({text:t}); }
-  else { navigator.clipboard.writeText(t).then(()=>alert("Copiado para partilhar!")); }
-}
-
-function marcarVersiculo(cor){
-  let chave = chaveVersiculo();
-  if(marcacoes[chave] === cor) delete marcacoes[chave];
-  else marcacoes[chave] = cor;
-  localStorage.setItem("marcacoes", JSON.stringify(marcacoes));
-  mostrarUmVersiculo();
-}
-
-function alternarFavorito(){
-  let chave = chaveVersiculo();
-  if(favoritos.includes(chave)) favoritos = favoritos.filter(f=>f!==chave);
-  else favoritos.push(chave);
-  localStorage.setItem("favoritos", JSON.stringify(favoritos));
-  mostrarUmVersiculo();
-    }
-function modoZoom(){
-  if(!versosAtual.length){ alert("Abre primeiro um capítulo de Génesis"); return; }
-  try{ document.documentElement.requestFullscreen(); }catch(e){}
-  try{ screen.orientation.lock("landscape"); }catch(e){}
-  mostrarUmVersiculo();
-}
-
-function versoProximo(){
-  if(versoAtual < versosAtual.length){ versoAtual++; mostrarUmVersiculo(); }
-}
-
-function versoAnterior(){
-  if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); }
-}
-
-function sairZoom(){
-  try{ document.exitFullscreen(); }catch(e){}
-  try{ screen.orientation.unlock(); }catch(e){}
-  mostraCapitulo(capAtual);
-  }
+function copiarVersiculo(){ let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1]; navigator.clipboard.writeText(t).then(()=>alert("Copiado!")); }
+function partilharVersiculo(){ let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1]; if(navigator.share){ navigator.share({text:t}); } else { navigator.clipboard.writeText(t).then(()=>alert("Copiado para partilhar!")); } }
+function marcarVersiculo(cor){ let chave = chaveVersiculo(); if(marcacoes[chave] === cor) delete marcacoes[chave]; else marcacoes[chave] = cor; localStorage.setItem("marcacoes", JSON.stringify(marcacoes)); mostrarUmVersiculo(); }
+function alternarFavorito(){ let chave = chaveVersiculo(); if(favoritos.includes(chave)) favoritos = favoritos.filter(f=>f!==chave); else favoritos.push(chave); localStorage.setItem("favoritos", JSON.stringify(favoritos)); mostrarUmVersiculo(); }
+function versoProximo(){ if(versoAtual < versosAtual.length){ versoAtual++; mostrarUmVersiculo(); } }
+function versoAnterior(){ if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); } }
+function sairZoom(){ mostraCapitulo(livroAtual, capAtual); }
 function menuHarpa(){
   let h = `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
   mostrar(h,"HARPA CRISTÃ");
 }
 function verHino(n){ let x = harpa.find(a=>a.n===n); mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${x.l}</p>`,"Harpa "+n); }
 function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLowerCase())); document.getElementById("lh").innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
-
 function menuDicionario(){
-let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
-mostrar(h, "3. DICIONARIO BIBLICO");
+  let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
+  mostrar(h, "3. DICIONARIO BIBLICO");
 }
 function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join(""); }
-
-tela.innerHTML = `<div style="text-align:center;padding-top:120px;font-size:18px">Aguardando o conteúdo...<br><br><br><br><br><br><br><br><br><br>Powered by<br><b>Adelson De Castro</b></div>`;
-tela.innerHTML = `<style>@keyframes girar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.engrenagem{animation:girar 1.5s linear infinite}</style>
-<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center">
-<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">
-<div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div>
-<div class="engrenagem" style="font-size:45px;margin-top:20px">⚙️</div>
-</div>
-<div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div>
-</div>`;
 function menuFavoritos(){
-  if(favoritos.length === 0){ mostrar("<p>Ainda não tens favoritos. Abre um versículo e carrega em ☆ Favorito.</p>", "FAVORITOS"); return; }
-  let h = favoritos.map(f=>`<div class="card"><b>${f}</b><br><span>${marcacoes[f] ? 'Marcado' : ''}</span></div>`).join("");
+  if(favoritos.length === 0){ mostrar("<p>Ainda não tens favoritos.</p>", "FAVORITOS"); return; }
+  let h = favoritos.map(f=>`<div class="card"><b>${f}</b></div>`).join("");
   mostrar(h, "FAVORITOS");
 }
-setTimeout(()=>{ inicio(); }, 6000);
+tela.innerHTML = `<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div><div style="font-size:45px;margin-top:20px">⚙️</div></div><div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div></div>`;
+setTimeout(()=>{ inicio(); }, 1000);
