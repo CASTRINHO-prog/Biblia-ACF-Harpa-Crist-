@@ -321,6 +321,15 @@ function versoProximo(){ if(versoAtual < versosAtual.length){ versoAtual++; most
 function versoAnterior(){ if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); } }
 function sairZoom(){ mostraCapitulo(livroAtual, capAtual); }
 function menuHarpa(){
+  function menuHarpa(){
+  let prefacioHarpa = `<div style="background:#fdf6e9;border:1px solid #e8dcc0;border-radius:12px;padding:14px;margin-bottom:12px;line-height:1.6">
+    <b>📖 Sobre esta Harpa</b><br>
+    Estes 200 hinos são da <b>versão mais antiga da Harpa Cristã</b>, preservada como era cantada nas primeiras igrejas.<br>
+    Por isso, alguns hinos podem ter letra ou numeração diferente das edições mais recentes.
+  </div>`;
+  let h = prefacioHarpa + `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
+  mostrar(h,"HARPA CRISTÃ");
+  }
   let h = `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
   mostrar(h,"HARPA CRISTÃ");
 }
