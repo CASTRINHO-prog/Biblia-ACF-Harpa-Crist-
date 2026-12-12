@@ -259,6 +259,32 @@ function mostraCapitulo(livro, n){
 let cores = ["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
 let marcacoes = JSON.parse(localStorage.getItem("marcacoes") || "{}");
 let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
+// --- OPÇÕES DE LEITURA ---
+let configLeitura = JSON.parse(localStorage.getItem("configLeitura") || '{"fonte":"Arial","tamanho":20,"dark":false,"corTexto":"#000000","corFundo":"#ffffff"}');
+let fontes = ["Arial","Georgia","Times New Roman","Verdana","Courier New","Tahoma","Trebuchet MS","Palatino","Comic Sans MS","Impact"];
+let coresTexto = ["#000000","#0f3d2e","#1a237e","#4a148c","#b71c1c","#e65100","#33691e","#5d4037","#37474f","#6a1b9a"];
+let coresFundo = ["#ffffff","#fdf6e9","#fff9c4","#e8f5e9","#e3f2fd"];
+
+function salvarConfig(){ localStorage.setItem("configLeitura", JSON.stringify(configLeitura)); }
+function mudarFonte(f){ configLeitura.fonte=f; salvarConfig(); mostrarUmVersiculo(); }
+function mudarTamanho(v){ configLeitura.tamanho=parseInt(v); salvarConfig(); mostrarUmVersiculo(); }
+function mudarCorTexto(c){ configLeitura.corTexto=c; salvarConfig(); mostrarUmVersiculo(); }
+function mudarCorFundo(c){ configLeitura.corFundo=c; salvarConfig(); mostrarUmVersiculo(); }
+function toggleDark(){ configLeitura.dark=!configLeitura.dark; document.body.classList.toggle("dark", configLeitura.dark); salvarConfig(); mostrarUmVersiculo(); }
+function painelOpcoes(){
+  let f = fontes.map(x=>`<button onclick="mudarFonte('${x}')" style="font-family:${x}">${x}</button>`).join("");
+  let ct = coresTexto.map(c=>`<button onclick="mudarCorTexto('${c}')" style="background:${c};width:30px;height:30px"></button>`).join("");
+  let cf = coresFundo.map(c=>`<button onclick="mudarCorFundo('${c}')" style="background:${c};width:30px;height:30px"></button>`).join("");
+  return `<div class="painel-opcoes">
+    <b>⚙️ Opções</b><br>
+    <small>Fonte:</small><br>${f}<br>
+    <small>Tamanho: ${configLeitura.tamanho}px</small><br>
+    <input type="range" min="14" max="30" value="${configLeitura.tamanho}" oninput="mudarTamanho(this.value)" style="width:100%"><br>
+    <small>Cor do texto:</small><br>${ct}<br>
+    <small>Cor do fundo:</small><br>${cf}<br>
+    <button onclick="toggleDark()">🌙 Dark / ☀️ Light</button>
+  </div>`;
+}
 function chaveVersiculo(){ return `${livroAtual} ${capAtual}:${versoAtual}`; }
 function mostrarUmVersiculo(num){
   if(num) versoAtual = num;
