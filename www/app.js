@@ -152,14 +152,17 @@ function mostrar(html, tit){ tela.innerHTML = html; titulo.innerText = tit; }
 function ir(fn){ historico.push(fn); fn(); }
 function voltar(){ historico.pop(); let f = historico.pop(); if(f) ir(f); else inicio(); }
 
+// --- ABAS INFERIORES ---
+function setAba(aba){
+  document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.remove('ativo'));
+  if(aba==='biblia'){ document.getElementById('abaBiblia').classList.add('ativo'); historico=[]; menuBiblia(); }
+  if(aba==='harpa'){ document.getElementById('abaHarpa').classList.add('ativo'); historico=[]; menuHarpa(); }
+  if(aba==='dicionario'){ document.getElementById('abaDicionario').classList.add('ativo'); historico=[]; menuDicionario(); }
+  if(aba==='favoritos'){ document.getElementById('abaFavoritos').classList.add('ativo'); historico=[]; menuFavoritos(); }
+}
+
 function inicio(){
-  historico = [];
-  mostrar(`
-    <div class="card" onclick="ir(menuBiblia)"><b>📖 1. BÍBLIA</b><br><span>Antigo e Novo Testamento</span></div>
-    <div class="card" onclick="ir(menuHarpa)"><b>🎵 2. HARPA CRISTÃ</b><br><span>200 hinos</span></div>
-    <div class="card" onclick="ir(menuDicionario)"><b>📚 3. DICIONÁRIO BÍBLICO</b><br><span>Palavras e significados</span></div>
-    <div class="card" onclick="ir(menuFavoritos)"><b>⭐ 4. FAVORITOS</b><br><span>Os teus versículos guardados</span></div>
-  `,"Bíblia ACF");
+  setAba('biblia');
 }
 
 function menuBiblia(){
@@ -295,4 +298,4 @@ function menuFavoritos(){
   mostrar(h, "FAVORITOS");
 }
 tela.innerHTML = `<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div><div style="font-size:45px;margin-top:20px">⚙️</div></div><div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div></div>`;
-setTimeout(()=>{ inicio(); }, 1000);
+setTimeout(()=>{ inicio(); }, 6000);
