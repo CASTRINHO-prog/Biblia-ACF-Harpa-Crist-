@@ -1702,7 +1702,7 @@ versos: [
 cabecalhos: [
 {titulo:"O Copo de José e a Intercessão de Judá", ref:"-", ate:34}
 ]
-}
+},
 45: {
 versos: [
 "Então, José não se podia conter diante de todos os que estavam com ele; e clamou: Fazei sair daqui a todo varão; e ninguém ficou com ele, quando José se deu a conhecer a seus irmãos.",
