@@ -251,6 +251,7 @@ function mostraCapitulo(livro, n){
   if(l.capitulos[n] && l.capitulos[n].cabecalhos){
     cab = l.capitulos[n].cabecalhos.map(c=>`<h3>${c.titulo}</h3>`).join("");
   }
+  let botaoUmPorUm = `<button onclick="mostrarUmVersiculo(1)" style="width:100%;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-weight:bold;font-size:16px;margin-bottom:12px">👁️ Ver 1 versículo de cada vez</button>`;
   let h = `<h2>${livro} ${n}</h2>${cab}` + versos.map((v,i)=>`<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("");
   mostrar(h, `${livro} ${n}`);
 }
