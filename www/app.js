@@ -159,13 +159,18 @@ let dicionario = [
 {"palavra":"Fidelidade","categoria":"Palavras Profundas","definicao":"Ser fiel a Deus em tudo, mesmo na prova.","versiculo":"Apocalipse 2:10"}
 ];
 
-function mostrar(html, tit){ tela.innerHTML = html; titulo.innerText = tit; }
+function mostrar(html, tit){
+  let btnVoltar = historico.length > 0 ? `<button onclick="voltar()" style="padding:10px 16px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold;margin-bottom:12px">◀ Voltar</button>` : ``;
+  tela.innerHTML = btnVoltar + html;
+  titulo.innerText = tit;
+ }
 function ir(fn){ historico.push(fn); fn(); }
 function voltar(){ historico.pop(); let f = historico.pop(); if(f) ir(f); else inicio(); }
 
 // --- ABAS INFERIORES ---
 function setAba(aba){
   document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.remove('ativo'));
+  document.getElementById('bottomNav').style.display = 'flex';
   if(aba==='biblia'){ document.getElementById('abaBiblia').classList.add('ativo'); historico=[]; menuBiblia(); }
   if(aba==='harpa'){ document.getElementById('abaHarpa').classList.add('ativo'); historico=[]; menuHarpa(); }
   if(aba==='dicionario'){ document.getElementById('abaDicionario').classList.add('ativo'); historico=[]; menuDicionario(); }
