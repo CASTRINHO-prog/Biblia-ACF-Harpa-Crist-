@@ -171,9 +171,6 @@ function listaLivros(tipo){
 
 function listaCapitulos(livro){
   if(typeof GENESIS === "undefined"){ mostrar("<p>Erro: GENESIS não carregou. O ficheiro dados/genesis.js tem erro ou não foi encontrado.</p>"); return; }
-  if(livro !== "Gênesis"){
-    mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`,""+livro);
-    return;
   }
   let total = Object.keys(GENESIS).length;
   let h = `<p>Escolhe o capítulo:</p>`;
