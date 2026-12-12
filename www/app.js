@@ -252,6 +252,7 @@ function mostraCapitulo(livro, n){
     cab = l.capitulos[n].cabecalhos.map(c=>`<h3>${c.titulo}</h3>`).join("");
   }
   let botaoUmPorUm = `<button onclick="mostrarUmVersiculo(1)" style="width:100%;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-weight:bold;font-size:16px;margin-bottom:12px">👁️ Ver 1 versículo de cada vez</button>`;
+  let botaoOpcoes = `<button onclick="document.getElementById('painelOpcoes').style.display = document.getElementById('painelOpcoes').style.display==='none'?'block':'none'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#e8e8e8;color:#0f3d2e;font-weight:bold;font-size:16px;margin-bottom:12px">⚙️ Opções</button><div id="painelOpcoes" style="display:none">${painelOpcoes()}</div>`;
   let h = `<h2>${livro} ${n}</h2>${cab}` + versos.map((v,i)=>`<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("");
   mostrar(h, `${livro} ${n}`);
 }
