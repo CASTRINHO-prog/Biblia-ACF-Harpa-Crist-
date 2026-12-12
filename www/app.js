@@ -178,8 +178,10 @@ function setAba(aba){
 }
 
 function inicio(){
+  const nav = document.getElementById('bottomNav');
+  if(nav) nav.style.display = 'flex';
   setAba('biblia');
-}
+                        }
 
 function menuBiblia(){
   let todos = [...livrosAntigo, ...livrosNovo];
