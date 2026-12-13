@@ -1,3 +1,11 @@
+.engrenagem{
+  display:inline-block;
+  animation:girar 1.2s linear infinite;
+}
+@keyframes girar{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
 *{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#f5f1e8;padding-bottom:80px}
 header{background:#1a3a2a;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
