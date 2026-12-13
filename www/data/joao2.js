@@ -1,4 +1,4 @@
-const JOAO2 = {
+const SEGUNDO_JOAO = {
 nome: "2 João",
 prefacio: "João alerta a senhora eleita e seus filhos a andarem na verdade e no amor, e a não receberem quem não traz a doutrina de Cristo. Quem permanece na doutrina tem o Pai e o Filho.",
 capitulos: {
