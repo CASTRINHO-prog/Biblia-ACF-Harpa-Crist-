@@ -1,4 +1,4 @@
-const TESSALONICENSES1 = {
+const PRIMEIRO_TESSALONICENSES = {
 nome: "1 Tessalonicenses",
 prefacio: "Paulo escreve à igreja de Tessalônica, que ele amava muito, para agradecer pela fé firme deles mesmo em perseguição. Ele lembra como viveu entre eles, ensina sobre a volta de Jesus e a ressurreição dos mortos, e exorta a viver em santidade, amor e vigilância, esperando o Senhor.",
 capitulos: {
