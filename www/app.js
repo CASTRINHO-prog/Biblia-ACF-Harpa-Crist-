@@ -11,7 +11,9 @@ try{
   if(typeof HARPA_DATA !== "undefined") bruto = HARPA_DATA;
   else if(typeof HARPA !== "undefined") bruto = HARPA;
   else if(typeof HINOS !== "undefined") bruto = HINOS;
-  harpa = bruto.map(h=>({n:h.numero||h.n||h.id, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
+  if(Array.isArray(bruto)){
+    harpa = bruto.map(h=>({n:h.numero||h.n||h.id, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
+  }
 }catch(e){ harpa = []; }
 
 function getLivro(nome){
@@ -50,7 +52,14 @@ function getLivro(nome){
   if(!d) return null;
   if(d.capitulos) return d;
   let caps = {};
-  for(let k in d){ if(!isNaN(k)){ caps[k] = {versos: Array.isArray(d[k]) ? d[k] : (d[k].versos||[]), cabecalhos: d[k].cabecalhos||[]}; } }
+  for(let k in d){
+    if(!isNaN(k)){
+      let item = d[k];
+      if(Array.isArray(item)) caps[k] = {versos: item, cabecalhos: []};
+      else if(item && typeof item === "object") caps[k] = {versos: item.versos||[], cabecalhos: item.cabecalhos||[]};
+      else caps[k] = {versos: [], cabecalhos: []};
+    }
+  }
   return {nome: d.nome||nome, prefacio: d.prefacio||"", capitulos: caps};
 }
 
@@ -190,9 +199,10 @@ let capsPorLivro = {"Gênesis":50,"Êxodo":40,"Levítico":27,"Números":36,"Deut
 function atualizarCaps(){
   let livro = document.getElementById("selLivro").value;
   let sel = document.getElementById("selCap");
+  if(!sel) return;
   let total = capsPorLivro[livro] || 50;
   let l = getLivro(livro);
-  if(l && l.capitulos) total = Object.keys(l.capitulos).length;
+  if(l && l.capitulos && Object.keys(l.capitulos).length > 0) total = Object.keys(l.capitulos).length;
   let h = "";
   for(let i=1;i<=total;i++) h += `<option value="${i}">${i}</option>`;
   sel.innerHTML = h;
@@ -212,7 +222,7 @@ function menuBiblia(){
     <div class="card" onclick="ir(()=>listaLivros('Novo'))"><b>📖 NOVO TESTAMENTO</b><br><span>27 livros - Mateus a Apocalipse</span></div>
   `,"BÍBLIA");
   atualizarCaps();
- }
+}
 
 function lerSelecionado(){
   let livro = document.getElementById("selLivro").value;
@@ -223,18 +233,19 @@ function lerSelecionado(){
 }
 
 function pesqBiblia(v){
-  if(!v || v.length < 3){ document.getElementById("resPesq").innerHTML = ""; return; }
+  if(!v || v.length < 3){ let el=document.getElementById("resPesq"); if(el) el.innerHTML=""; return; }
   let achados = [];
   [...livrosAntigo, ...livrosNovo].forEach(nome=>{
     let l = getLivro(nome);
     if(!l) return;
     for(let c in l.capitulos){
       (l.capitulos[c].versos||[]).forEach((verso,i)=>{
-        if(verso.toLowerCase().includes(v.toLowerCase())) achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo('${nome}',${c}))"><b>${nome} ${c}:${i+1}</b><br>${verso}</div>`);
+        let txt = String(verso||"");
+        if(txt.toLowerCase().includes(v.toLowerCase())) achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo('${nome}',${c}))"><b>${nome} ${c}:${i+1}</b><br>${txt}</div>`);
       });
     }
   });
-  document.getElementById("resPesq").innerHTML = achados.length ? achados.join("") : "<p>Nenhum resultado.</p>";
+  let el=document.getElementById("resPesq"); if(el) el.innerHTML = achados.length ? achados.join("") : "<p>Nenhum resultado.</p>";
 }
 
 function listaLivros(tipo){
@@ -310,7 +321,7 @@ function chaveVersiculo(){ return `${livroAtual} ${capAtual}:${versoAtual}`; }
 function mostrarUmVersiculo(num){
   if(num) versoAtual = num;
   let total = versosAtual.length;
-  let texto = versosAtual[versoAtual-1];
+  let texto = versosAtual[versoAtual-1] || "";
   let chave = chaveVersiculo();
   let corAtual = marcacoes[chave] || "#ffffff";
   let ehFav = favoritos.includes(chave) ? "★" : "☆";
@@ -333,8 +344,8 @@ function mostrarUmVersiculo(num){
   </div>
   `, chave);
 }
-function copiarVersiculo(){ let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1]; navigator.clipboard.writeText(t).then(()=>alert("Copiado!")); }
-function partilharVersiculo(){ let t = chaveVersiculo() + " - " + versosAtual[versoAtual-1]; if(navigator.share){ navigator.share({text:t}); } else { navigator.clipboard.writeText(t).then(()=>alert("Copiado para partilhar!")); } }
+function copiarVersiculo(){ let t = chaveVersiculo() + " - " + (versosAtual[versoAtual-1]||""); navigator.clipboard.writeText(t).then(()=>alert("Copiado!")); }
+function partilharVersiculo(){ let t = chaveVersiculo() + " - " + (versosAtual[versoAtual-1]||""); if(navigator.share){ navigator.share({text:t}); } else { navigator.clipboard.writeText(t).then(()=>alert("Copiado para partilhar!")); } }
 function marcarVersiculo(cor){ let chave = chaveVersiculo(); if(marcacoes[chave] === cor) delete marcacoes[chave]; else marcacoes[chave] = cor; localStorage.setItem("marcacoes", JSON.stringify(marcacoes)); mostrarUmVersiculo(); }
 function alternarFavorito(){ let chave = chaveVersiculo(); if(favoritos.includes(chave)) favoritos = favoritos.filter(f=>f!==chave); else favoritos.push(chave); localStorage.setItem("favoritos", JSON.stringify(favoritos)); mostrarUmVersiculo(); }
 function versoProximo(){ if(versoAtual < versosAtual.length){ versoAtual++; mostrarUmVersiculo(); } }
@@ -350,14 +361,27 @@ function menuHarpa(){
   let h = prefacioHarpa + `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
   mostrar(h,"HARPA CRISTÃ");
 }
+
 function formatarHino(texto){
-  let partes = texto.split(/\n\s*\n/);
-  let coroIndex = partes.findIndex(p => /^\s*(CORO|Coro|REFRÃO|Refrão)/i.test(p));
-  if(coroIndex === -1) return texto;
-  let coro = partes.splice(coroIndex, 1)[0];
-  // mete o coro depois da 1ª estrofe (partes[0])
-  partes.splice(1, 0, coro);
-  return partes.join("\n\n");
+  if(!texto) return "";
+  let linhas = String(texto).split(/\n/);
+  let inicioCoro = linhas.findIndex(l => /^\s*(CORO|Coro|REFRÃO|Refrão|Côro)\b/i.test(l));
+  if(inicioCoro === -1) return texto;
+  // acha onde o coro acaba: linha vazia + próxima estrofe numerada, ou fim
+  let fimCoro = inicioCoro + 1;
+  while(fimCoro < linhas.length){
+    let l = linhas[fimCoro];
+    if(l.trim() === "" ) break;
+    if(/^\s*\d+\./.test(l)) break;
+    fimCoro++;
+  }
+  let coro = linhas.slice(inicioCoro, fimCoro).join("\n");
+  let resto = linhas.slice(0, inicioCoro).concat(linhas.slice(fimCoro));
+  // acha fim da 1ª estrofe no resto: primeira linha vazia
+  let fimPrimeira = resto.findIndex(l => l.trim() === "");
+  if(fimPrimeira === -1) fimPrimeira = resto.length;
+  resto.splice(fimPrimeira + 1, 0, "", coro);
+  return resto.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
 function verHino(n){
@@ -366,12 +390,12 @@ function verHino(n){
   let letraFormatada = formatarHino(x.l);
   mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${letraFormatada}</p>`,"Harpa "+n);
 }
-function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLowerCase())); document.getElementById("lh").innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
+function pesqHarpa(v){ let f = harpa.filter(x=>(x.t||"").toLowerCase().includes(v.toLowerCase())); let el=document.getElementById("lh"); if(el) el.innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
 function menuDicionario(){
   let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
   mostrar(h, "3. DICIONARIO BIBLICO");
 }
-function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); document.getElementById("ld").innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join(""); }
+function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); let el=document.getElementById("ld"); if(el) el.innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join(""); }
 function menuFavoritos(){
   if(favoritos.length === 0){ mostrar("<p>Ainda não tens favoritos.</p>", "FAVORITOS"); return; }
   let h = favoritos.map(f=>`<div class="card"><b>${f}</b></div>`).join("");
@@ -385,5 +409,5 @@ function modoZoom(){
   el.style.fontSize = novo + 'px';
 }
 
-<div class="engrenagem" style="font-size:45px;margin-top:20px">⚙️</div>
+tela.innerHTML = `<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div><div class="engrenagem" style="font-size:45px;margin-top:20px">⚙️</div></div><div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div></div>`;
 setTimeout(()=>{ inicio(); }, 6000);
