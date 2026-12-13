@@ -21,35 +21,43 @@ function pegar(nome, variavel){
 }
 function getLivro(nome){
   let d = null;
-  if(nome==="Gênesis"){
-  if(typeof GENESIS!=="undefined") d = GENESIS;
-  else if(typeof GENESIS_BIBLIA!=="undefined") d = GENESIS_BIBLIA;
-  else if(typeof GENESIS_DATA!=="undefined") d = GENESIS_DATA;
-  }
   if(nome==="Gênesis") d = (typeof GENESIS!=="undefined"?GENESIS:null);
+  if(nome==="Salmos") d = (typeof SALMOS!=="undefined"?SALMOS:null);
+  if(nome==="Provérbios") d = (typeof PROVERBIOS!=="undefined"?PROVERBIOS:null);
   if(nome==="Malaquias") d = (typeof MALAQUIAS!=="undefined"?MALAQUIAS:null);
   if(nome==="Mateus") d = (typeof MATEUS!=="undefined"?MATEUS:null);
   if(nome==="Marcos") d = (typeof MARCOS!=="undefined"?MARCOS:null);
   if(nome==="Lucas") d = (typeof LUCAS!=="undefined"?LUCAS:null);
-  if(nome==="João") d = (typeof JOAO!=="undefined"?JOAO:(typeof JOÃO!=="undefined"?JOÃO:null));
+  if(nome==="João") d = (typeof JOAO!=="undefined"?JOAO:null);
   if(nome==="Atos") d = (typeof ATOS!=="undefined"?ATOS:null);
   if(nome==="Romanos") d = (typeof ROMANOS!=="undefined"?ROMANOS:null);
+  if(nome==="1 Coríntios") d = (typeof PRIMEIRO_CORINTIOS!=="undefined"?PRIMEIRO_CORINTIOS:null);
+  if(nome==="2 Coríntios") d = (typeof SEGUNDO_CORINTIOS!=="undefined"?SEGUNDO_CORINTIOS:null);
+  if(nome==="Gálatas") d = (typeof GALATAS!=="undefined"?GALATAS:null);
+  if(nome==="Efésios") d = (typeof EFESIOS!=="undefined"?EFESIOS:null);
+  if(nome==="Filipenses") d = (typeof FILIPENSES!=="undefined"?FILIPENSES:null);
+  if(nome==="Colossenses") d = (typeof COLOSSENSES!=="undefined"?COLOSSENSES:null);
+  if(nome==="1 Tessalonicenses") d = (typeof PRIMEIRO_TESSALONICENSES!=="undefined"?PRIMEIRO_TESSALONICENSES:null);
+  if(nome==="2 Tessalonicenses") d = (typeof SEGUNDO_TESSALONICENSES!=="undefined"?SEGUNDO_TESSALONICENSES:null);
+  if(nome==="1 Timóteo") d = (typeof PRIMEIRO_TIMOTEO!=="undefined"?PRIMEIRO_TIMOTEO:null);
+  if(nome==="2 Timóteo") d = (typeof SEGUNDO_TIMOTEO!=="undefined"?SEGUNDO_TIMOTEO:null);
+  if(nome==="Tito") d = (typeof TITO!=="undefined"?TITO:null);
+  if(nome==="Filemom") d = (typeof FILEMON!=="undefined"?FILEMON:null);
   if(nome==="Hebreus") d = (typeof HEBREUS!=="undefined"?HEBREUS:null);
   if(nome==="Tiago") d = (typeof TIAGO!=="undefined"?TIAGO:null);
-  if(nome==="1 Pedro") d = (typeof PEDRO1!=="undefined"?PEDRO1:(typeof P1PEDRO!=="undefined"?P1PEDRO:null));
-  if(nome==="2 Pedro") d = (typeof PEDRO2!=="undefined"?PEDRO2:null);
-  if(nome==="1 João") d = (typeof JOAO1!=="undefined"?JOAO1:null);
-  if(nome==="2 João") d = (typeof JOAO2!=="undefined"?JOAO2:null);
-  if(nome==="3 João") d = (typeof JOAO3!=="undefined"?JOAO3:null);
+  if(nome==="1 Pedro") d = (typeof PRIMEIRO_PEDRO!=="undefined"?PRIMEIRO_PEDRO:null);
+  if(nome==="2 Pedro") d = (typeof SEGUNDO_PEDRO!=="undefined"?SEGUNDO_PEDRO:null);
+  if(nome==="1 João") d = (typeof PRIMEIRO_JOAO!=="undefined"?PRIMEIRO_JOAO:null);
+  if(nome==="2 João") d = (typeof SEGUNDO_JOAO!=="undefined"?SEGUNDO_JOAO:null);
+  if(nome==="3 João") d = (typeof TERCEIRO_JOAO!=="undefined"?TERCEIRO_JOAO:null);
   if(nome==="Judas") d = (typeof JUDAS!=="undefined"?JUDAS:null);
   if(nome==="Apocalipse") d = (typeof APOCALIPSE!=="undefined"?APOCALIPSE:null);
   if(!d) return null;
-  // Normaliza: formato novo {capitulos:{1:{versos:[]}}} ou formato velho {1:[]}
   if(d.capitulos) return d;
   let caps = {};
   for(let k in d){ if(!isNaN(k)){ caps[k] = {versos: Array.isArray(d[k]) ? d[k] : (d[k].versos||[]), cabecalhos: d[k].cabecalhos||[]}; } }
   return {nome: d.nome||nome, prefacio: d.prefacio||"", capitulos: caps};
-}
+                    }
 function getVersos(nome, cap){
   let l = getLivro(nome);
   if(!l || !l.capitulos || !l.capitulos[cap]) return null;
