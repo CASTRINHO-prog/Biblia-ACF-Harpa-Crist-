@@ -1,4 +1,4 @@
-const JOAO3 = {
+const TERCEIRO_JOAO = {
 nome: "3 João",
 prefacio: "João elogia Gaio pela sua fidelidade e hospitalidade, repreende Diótrefes que ama ter a primazia e não recebe os irmãos, e recomenda Demétrio, de quem todos dão bom testemunho. A verdade deve ser praticada com amor.",
 capitulos: {
