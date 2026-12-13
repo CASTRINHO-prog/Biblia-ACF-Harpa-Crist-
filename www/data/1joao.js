@@ -1,4 +1,4 @@
-const JOAO1 = {
+const PRIMEIRO_JOAO = {
 nome: "1 João",
 prefacio: "João escreve para que tenhamos certeza da vida eterna. Deus é luz, Deus é amor, e quem nasceu de Deus anda na luz, ama os irmãos e vence o mundo pela fé em Jesus, o Filho de Deus. Quem diz que ama a Deus mas odeia seu irmão, mente.",
 capitulos: {
