@@ -731,7 +731,7 @@ versos: [
 "O rei sábio dissipa os ímpios e faz passar sobre eles a roda.",
 "A alma do homem é a lâmpada do Senhor, que esquadrinha todo o interior até o mais íntimo do ventre.",
 "Benignidade e verdade guardam o rei, e com benignidade sustém ele o seu trono.",
-"A glória do jovem é a sua força; e a beleza dos velhos são as cãs."
+"A glória do jovem é a sua força; e a beleza dos velhos são as cãs.",
 "Os vergões das feridas são a purificação dos maus, como também as pancadas que penetram até o mais íntimo do ventre."
 ],
 cabecalhos: [
