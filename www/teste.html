@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>
+<h2>TESTE</h2><div id="res">A carregar...</div>
+<script>
+window.addEventListener('error', function(e){
+  document.getElementById('res').innerHTML = "ERRO NA LINHA: " + e.lineno + "<br>" + e.message;
+});
+</script>
+<script src="data/proverbios.js"></script>
+<script>
+setTimeout(function(){
+  if(typeof PROVERBIOS !== "undefined"){
+    document.getElementById('res').innerHTML = "OK! Capítulos: " + Object.keys(PROVERBIOS.capitulos).length;
+  } else {
+    document.getElementById('res').innerHTML += "<br>PROVERBIOS undefined = ficheiro não encontrado";
+  }
+}, 500);
+</script></body></html>
