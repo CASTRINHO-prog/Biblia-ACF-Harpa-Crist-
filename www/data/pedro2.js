@@ -1,4 +1,4 @@
-const PEDRO2 = {
+const SEGUNDO_PEDRO = {
 nome: "2 Pedro",
 prefacio: "Pedro, já perto da morte, alerta contra falsos mestres e lembra que a fé deve crescer em virtude, conhecimento e amor. Ensina que o Senhor não retarda a sua promessa, mas é longânimo, e que devemos esperar novos céus e nova terra, onde habita a justiça, vivendo em santidade.",
 capitulos: {
