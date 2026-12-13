@@ -1,4 +1,4 @@
-const TESSALONICENSES2 = {
+const SEGUNDO_TESSALONICENSES = {
 nome: "2 Tessalonicenses",
 prefacio: "Paulo escreve de novo aos tessalonicenses para corrigir um engano: alguns pensavam que o dia do Senhor já tinha chegado. Paulo explica que antes virá a apostasia e a manifestação do homem do pecado, e exorta a igreja a ficar firme na verdade, a trabalhar com as próprias mãos e a não se cansar de fazer o bem.",
 capitulos: {
