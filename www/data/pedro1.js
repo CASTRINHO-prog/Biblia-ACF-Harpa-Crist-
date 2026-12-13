@@ -1,4 +1,4 @@
-const PEDRO1 = {
+const PRIMEIRO_PEDRO = {
 nome: "1 Pedro",
 prefacio: "Pedro escreve a cristãos que sofrem perseguição, lembrando que são povo eleito, geração santa e peregrinos nesta terra. Mostra que o sofrimento prova a fé, que Cristo é a pedra viva rejeitada pelos homens mas eleita por Deus, e que devemos viver em santidade, submissão e amor, seguindo o exemplo de Jesus que sofreu por nós.",
 capitulos: {
