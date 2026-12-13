@@ -163,7 +163,7 @@ let dicionario = [
 
 function mostrar(html, tit){
   let btnVoltar = historico.length > 0 ? `<button onclick="voltar()" style="padding:10px 16px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold;margin-bottom:12px">◀ Voltar</button>` : ``;
-  tela.innerHTML = btnVoltar + html;
+  tela.innerHTML = btnVoltar + html + `<div style="height:2cm"></div>`;
   titulo.innerText = tit;
 }
 function ir(fn){ historico.push(fn); fn(); }
@@ -185,22 +185,34 @@ function inicio(){
   setAba('biblia');
 }
 
+let capsPorLivro = {"Gênesis":50,"Êxodo":40,"Levítico":27,"Números":36,"Deuteronómio":34,"Josué":24,"Juízes":21,"Rute":4,"1 Samuel":31,"2 Samuel":24,"1 Reis":22,"2 Reis":25,"1 Crónicas":29,"2 Crónicas":36,"Esdras":10,"Neemias":13,"Ester":10,"Jó":42,"Salmos":150,"Provérbios":31,"Eclesiastes":12,"Cânticos":8,"Isaías":66,"Jeremias":52,"Lamentações":5,"Ezequiel":48,"Daniel":12,"Oseias":14,"Joel":3,"Amós":9,"Obadias":1,"Jonas":4,"Miqueias":7,"Naum":3,"Habacuque":3,"Sofonias":3,"Ageu":2,"Zacarias":14,"Malaquias":4,"Mateus":28,"Marcos":16,"Lucas":24,"João":21,"Atos":28,"Romanos":16,"1 Coríntios":16,"2 Coríntios":13,"Gálatas":6,"Efésios":6,"Filipenses":4,"Colossenses":4,"1 Tessalonicenses":5,"2 Tessalonicenses":3,"1 Timóteo":6,"2 Timóteo":4,"Tito":3,"Filemom":1,"Hebreus":13,"Tiago":5,"1 Pedro":5,"2 Pedro":3,"1 João":5,"2 João":1,"3 João":1,"Judas":1,"Apocalipse":22};
+
+function atualizarCaps(){
+  let livro = document.getElementById("selLivro").value;
+  let sel = document.getElementById("selCap");
+  let total = capsPorLivro[livro] || 50;
+  let l = getLivro(livro);
+  if(l && l.capitulos) total = Object.keys(l.capitulos).length;
+  let h = "";
+  for(let i=1;i<=total;i++) h += `<option value="${i}">${i}</option>`;
+  sel.innerHTML = h;
+}
+
 function menuBiblia(){
   let todos = [...livrosAntigo, ...livrosNovo];
   let opLivros = todos.map(l=>`<option value="${l}">${l}</option>`).join("");
-  let opCaps = "";
-  for(let i=1;i<=50;i++) opCaps += `<option value="${i}">${i}</option>`;
   mostrar(`
     <h3>Bíblia ACF</h3>
-    <select id="selLivro" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opLivros}</select>
-    <select id="selCap" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opCaps}</select>
+    <select id="selLivro" onchange="atualizarCaps()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opLivros}</select>
+    <select id="selCap" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
     <button onclick="lerSelecionado()" style="padding:12px 22px;background:#d4a017;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:10px">Ler</button>
     <input placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
     <div id="resPesq"></div>
     <div class="card" onclick="ir(()=>listaLivros('Antigo'))"><b>📖 ANTIGO TESTAMENTO</b><br><span>39 livros - Génesis a Malaquias</span></div>
     <div class="card" onclick="ir(()=>listaLivros('Novo'))"><b>📖 NOVO TESTAMENTO</b><br><span>27 livros - Mateus a Apocalipse</span></div>
   `,"BÍBLIA");
-}
+  atualizarCaps();
+ }
 
 function lerSelecionado(){
   let livro = document.getElementById("selLivro").value;
@@ -338,7 +350,22 @@ function menuHarpa(){
   let h = prefacioHarpa + `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
   mostrar(h,"HARPA CRISTÃ");
 }
-function verHino(n){ let x = harpa.find(a=>a.n===n); if(!x){ mostrar("<p>Hino não encontrado.</p>","Harpa"); return; } mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${x.l}</p>`,"Harpa "+n); }
+function formatarHino(texto){
+  let partes = texto.split(/\n\s*\n/);
+  let coroIndex = partes.findIndex(p => /^\s*(CORO|Coro|REFRÃO|Refrão)/i.test(p));
+  if(coroIndex === -1) return texto;
+  let coro = partes.splice(coroIndex, 1)[0];
+  // mete o coro depois da 1ª estrofe (partes[0])
+  partes.splice(1, 0, coro);
+  return partes.join("\n\n");
+}
+
+function verHino(n){
+  let x = harpa.find(a=>a.n===n);
+  if(!x){ mostrar("<p>Hino não encontrado.</p>","Harpa"); return; }
+  let letraFormatada = formatarHino(x.l);
+  mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${letraFormatada}</p>`,"Harpa "+n);
+}
 function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLowerCase())); document.getElementById("lh").innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
 function menuDicionario(){
   let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
@@ -358,5 +385,5 @@ function modoZoom(){
   el.style.fontSize = novo + 'px';
 }
 
-tela.innerHTML = `<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div><div style="font-size:45px;margin-top:20px">⚙️</div></div><div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div></div>`;
+<div class="engrenagem" style="font-size:45px;margin-top:20px">⚙️</div>
 setTimeout(()=>{ inicio(); }, 6000);
