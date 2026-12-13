@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bíblia ACF</title>
 <style>
+#tela{
+  padding-left: 5mm;
+  padding-right: 5mm;
+  padding-bottom: 2cm;
+  box-sizing: border-box;
+}
+.engrenagem{
+  display:inline-block;
+  animation:girar 2s linear infinite;
+}
+@keyframes girar{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
 body{font-family:Arial;margin:0;background:#fff;color:#000}
 header{background:#0f3d2e;color:#fff;padding:12px;text-align:center}
 #tela{padding:14px;padding-bottom:90px}
@@ -42,9 +56,6 @@ window.addEventListener('error', function(e){
   document.getElementById('tela').innerHTML = "<h2>ERRO ACHADO:</h2><p>" + e.message + "</p><p>" + e.filename + "</p>";
 });
 </script>
-  <script>
-document.getElementById('tela').innerHTML = "TESTE: index carregou";
-  </script>
 <script src="data/genesis.js"></script>
 <script src="data/salmos.js"></script>
 <script src="data/proverbios.js"></script>
