@@ -14,11 +14,6 @@ try{
   harpa = bruto.map(h=>({n:h.numero||h.n||h.id, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
 }catch(e){ harpa = []; }
 
-// --- LIGAÇÃO DOS LIVROS - AQUI ESTAVA O ERRO ---
-function pegar(nome, variavel){
-  try{ if(typeof variavel !== "undefined" && variavel) return variavel; }catch(e){}
-  return null;
-}
 function getLivro(nome){
   let d = null;
   if(nome==="Gênesis") d = (typeof GENESIS!=="undefined"?GENESIS:null);
@@ -57,7 +52,8 @@ function getLivro(nome){
   let caps = {};
   for(let k in d){ if(!isNaN(k)){ caps[k] = {versos: Array.isArray(d[k]) ? d[k] : (d[k].versos||[]), cabecalhos: d[k].cabecalhos||[]}; } }
   return {nome: d.nome||nome, prefacio: d.prefacio||"", capitulos: caps};
-                    }
+}
+
 function getVersos(nome, cap){
   let l = getLivro(nome);
   if(!l || !l.capitulos || !l.capitulos[cap]) return null;
@@ -125,8 +121,6 @@ let dicionario = [
 {"palavra":"Justificação","categoria":"Palavras Profundas","definicao":"Ser declarado justo pela fé, como se nunca tivesse pecado.","versiculo":"Romanos 5:1"},
 {"palavra":"Laodiceia","categoria":"Palavras Profundas","definicao":"Última era, morna, rica e cega, mas Cristo está à porta.","versiculo":"Apocalipse 3:14"},
 {"palavra":"Lázaro","categoria":"Nomes Bíblicos","definicao":"Amigo de Jesus, ressuscitado por Ele depois de 4 dias morto.","versiculo":"João 11:43"},
-{"palavra":"Cordeiro","categoria":"Nomes Bíblicos","definicao":"Jesus, o Cordeiro de Deus que tira o pecado do mundo.","versiculo":"João 1:29"},
-{"palavra":"Espírito Santo","categoria":"Divindade","definicao":"Terceira Pessoa da Trindade, que habita e guia o crente.","versiculo":"João 14:26"},
 {"palavra":"Maná","categoria":"Palavras Profundas","definicao":"Pão do céu que Deus deu a Israel no deserto.","versiculo":"Êxodo 16:15"},
 {"palavra":"Milagre","categoria":"Palavras Profundas","definicao":"Obra sobrenatural de Deus que mostra o Seu poder.","versiculo":"João 2:11"},
 {"palavra":"Parábola","categoria":"Palavras Profundas","definicao":"História contada por Jesus para ensinar uma verdade espiritual.","versiculo":"Mateus 13:3"},
@@ -171,18 +165,18 @@ function mostrar(html, tit){
   let btnVoltar = historico.length > 0 ? `<button onclick="voltar()" style="padding:10px 16px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold;margin-bottom:12px">◀ Voltar</button>` : ``;
   tela.innerHTML = btnVoltar + html;
   titulo.innerText = tit;
- }
+}
 function ir(fn){ historico.push(fn); fn(); }
 function voltar(){ historico.pop(); let f = historico.pop(); if(f) ir(f); else inicio(); }
 
-// --- ABAS INFERIORES ---
 function setAba(aba){
+  let nav = document.getElementById('bottomNav');
+  if(nav) nav.style.display = 'flex';
   document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.remove('ativo'));
-  document.getElementById('bottomNav').style.display = 'flex';
-  if(aba==='biblia'){ document.getElementById('abaBiblia').classList.add('ativo'); historico=[]; menuBiblia(); }
-  if(aba==='harpa'){ document.getElementById('abaHarpa').classList.add('ativo'); historico=[]; menuHarpa(); }
-  if(aba==='dicionario'){ document.getElementById('abaDicionario').classList.add('ativo'); historico=[]; menuDicionario(); }
-  if(aba==='favoritos'){ document.getElementById('abaFavoritos').classList.add('ativo'); historico=[]; menuFavoritos(); }
+  if(aba==='biblia'){ let b=document.getElementById('abaBiblia'); if(b) b.classList.add('ativo'); historico=[]; menuBiblia(); }
+  if(aba==='harpa'){ let b=document.getElementById('abaHarpa'); if(b) b.classList.add('ativo'); historico=[]; menuHarpa(); }
+  if(aba==='dicionario'){ let b=document.getElementById('abaDicionario'); if(b) b.classList.add('ativo'); historico=[]; menuDicionario(); }
+  if(aba==='favoritos'){ let b=document.getElementById('abaFavoritos'); if(b) b.classList.add('ativo'); historico=[]; menuFavoritos(); }
 }
 
 function inicio(){
@@ -242,7 +236,7 @@ function listaLivros(tipo){
 
 function listaCapitulos(livro){
   let l = getLivro(livro);
-  if(!l){ mostrar(`<p>Erro: ${livro} não carregou. Verifica se o ficheiro data/${livro.toLowerCase()}.js existe e se a primeira linha é const ${livro.toUpperCase()} = {</p>`, livro); return; }
+  if(!l){ mostrar(`<p>Erro: ${livro} não carregou.</p>`, livro); return; }
   let h = `<p>${l.prefacio||""}</p><p>Escolhe o capítulo:</p>`;
   let total = Object.keys(l.capitulos).length;
   for(let i=1;i<=Math.max(total,1);i++){
@@ -268,14 +262,13 @@ function mostraCapitulo(livro, n){
   }
   let botaoUmPorUm = `<button onclick="mostrarUmVersiculo(1)" style="width:100%;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-weight:bold;font-size:16px;margin-bottom:12px">👁️ Ver 1 versículo de cada vez</button>`;
   let botaoOpcoes = `<button onclick="document.getElementById('painelOpcoes').style.display = document.getElementById('painelOpcoes').style.display==='none'?'block':'none'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#e8e8e8;color:#0f3d2e;font-weight:bold;font-size:16px;margin-bottom:12px">⚙️ Opções</button><div id="painelOpcoes" style="display:none">${painelOpcoes()}</div>`;
-  let h = `<h2>${livro} ${n}</h2>${cab}` + versos.map((v,i)=>`<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("");
+  let h = `<h2>${livro} ${n}</h2>${botaoUmPorUm}${botaoOpcoes}${cab}` + versos.map((v,i)=>`<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("");
   mostrar(h, `${livro} ${n}`);
 }
 
 let cores = ["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
 let marcacoes = JSON.parse(localStorage.getItem("marcacoes") || "{}");
 let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
-// --- OPÇÕES DE LEITURA ---
 let configLeitura = JSON.parse(localStorage.getItem("configLeitura") || '{"fonte":"Arial","tamanho":20,"dark":false,"corTexto":"#000000","corFundo":"#ffffff"}');
 let fontes = ["Arial","Georgia","Times New Roman","Verdana","Courier New","Tahoma","Trebuchet MS","Palatino","Comic Sans MS","Impact"];
 let coresTexto = ["#000000","#0f3d2e","#1a237e","#4a148c","#b71c1c","#e65100","#33691e","#5d4037","#37474f","#6a1b9a"];
@@ -335,8 +328,8 @@ function alternarFavorito(){ let chave = chaveVersiculo(); if(favoritos.includes
 function versoProximo(){ if(versoAtual < versosAtual.length){ versoAtual++; mostrarUmVersiculo(); } }
 function versoAnterior(){ if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); } }
 function sairZoom(){ mostraCapitulo(livroAtual, capAtual); }
+
 function menuHarpa(){
-  function menuHarpa(){
   let prefacioHarpa = `<div style="background:#fdf6e9;border:1px solid #e8dcc0;border-radius:12px;padding:14px;margin-bottom:12px;line-height:1.6">
     <b>📖 Sobre esta Harpa</b><br>
     Estes 200 hinos são da <b>versão mais antiga da Harpa Cristã</b>, preservada como era cantada nas primeiras igrejas.<br>
@@ -344,11 +337,8 @@ function menuHarpa(){
   </div>`;
   let h = prefacioHarpa + `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
   mostrar(h,"HARPA CRISTÃ");
-  }
-  let h = `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
-  mostrar(h,"HARPA CRISTÃ");
 }
-function verHino(n){ let x = harpa.find(a=>a.n===n); mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${x.l}</p>`,"Harpa "+n); }
+function verHino(n){ let x = harpa.find(a=>a.n===n); if(!x){ mostrar("<p>Hino não encontrado.</p>","Harpa"); return; } mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${x.l}</p>`,"Harpa "+n); }
 function pesqHarpa(v){ let f = harpa.filter(x=>x.t.toLowerCase().includes(v.toLowerCase())); document.getElementById("lh").innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
 function menuDicionario(){
   let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
@@ -360,8 +350,6 @@ function menuFavoritos(){
   let h = favoritos.map(f=>`<div class="card"><b>${f}</b></div>`).join("");
   mostrar(h, "FAVORITOS");
 }
-tela.innerHTML = `<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div><div style="font-size:45px;margin-top:20px">⚙️</div></div><div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div></div>`;
-setTimeout(()=>{ inicio(); }, 6000);
 function modoZoom(){
   const el = document.getElementById('leituraTexto');
   if(!el) return;
@@ -370,6 +358,5 @@ function modoZoom(){
   el.style.fontSize = novo + 'px';
 }
 
-</script>
-</body>
-</html>
+tela.innerHTML = `<div style="height:92vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:20px;color:#777;font-weight:bold">Aguardando o conteúdo...</div><div style="font-size:45px;margin-top:20px">⚙️</div></div><div style="font-size:19px;font-weight:bold;padding-bottom:10px">Powered by<br>Adelson De Castro</div></div>`;
+setTimeout(()=>{ inicio(); }, 6000);
