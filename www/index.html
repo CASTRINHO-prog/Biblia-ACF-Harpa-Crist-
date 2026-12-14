@@ -112,6 +112,14 @@ window.addEventListener('error', function(e){
 <script src="data/dicionario.js"></script>
 <script src="data/harpa.js"></script>
 <script src="data/hinario.js"></script>
+<script>
+function togglePainelOpcoes() {
+  const painel = document.getElementById('painelOpcoes');
+  if (painel) {
+    painel.style.display = (painel.style.display === 'none' || painel.style.display === '') ? 'block' : 'none';
+  }
+}
+</script>
 <script src="app.js"></script>
 </body>
   </html>
