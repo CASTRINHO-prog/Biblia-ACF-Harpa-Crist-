@@ -287,18 +287,26 @@ let versoAtual = 1;
 function mostraCapitulo(livro, n){
   let versos = getVersos(livro, n);
   if(!versos){ mostrar("Capítulo ainda não disponível.", `${livro} ${n}`); return; }
-  versosAtual = versos; capAtual = n; livroAtual = livro; versoAtual = 1;
+  versosAtual = versos; capAtual = n; livroAtual = livro;
+  // NÃO zerar o verso aqui, senão o painel volta sempre ao início
+  if(!versoAtual || versoAtual > versos.length) versoAtual = 1;
   let l = getLivro(livro);
   let cab = "";
   if(l.capitulos[n] && l.capitulos[n].cabecalhos){
     cab = l.capitulos[n].cabecalhos.map(c=>`<h3>${c.titulo}</h3>`).join("");
   }
-  let botaoUmPorUm = `<button onclick="mostrarUmVersiculo(1)" style="width:100%;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-weight:bold;font-size:16px;margin-bottom:12px">👁️ Ver 1 versículo de cada vez</button>`;
-  let botaoOpcoes = `<button onclick="document.getElementById('painelOpcoes').style.display = document.getElementById('painelOpcoes').style.display==='none'?'block':'none'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#e8e8e8;color:#0f3d2e;font-weight:bold;font-size:16px;margin-bottom:12px">⚙️ Opções</button><div id="painelOpcoes" style="display:none">${painelOpcoes()}</div>`;
-  let h = `<h2>${livro} ${n}</h2>${botaoUmPorUm}${botaoOpcoes}${cab}` + versos.map((v,i)=>`<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("");
+  // TOPO - SO ICONES, SEM ESCRITA
+  let topoIcones = `
+    <div style="display:flex;gap:10px;margin-bottom:12px">
+      <button onclick="mostrarUmVersiculo(1)" title="Ver 1 versiculo" style="flex:1;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-size:20px">👁️</button>
+      <button onclick="togglePainelOpcoes()" title="Opcoes" style="flex:1;padding:14px;border:0;border-radius:12px;background:#e8e8e8;color:#0f3d2e;font-size:20px">⚙️</button>
+    </div>
+    <div id="painelOpcoes" style="display:none">${painelOpcoes()}</div>`;
+  // AQUI ESTAVA O ERRO: agora aplica fonte / tamanho / cores
+  let estiloLeitura = `font-family:${configLeitura.fonte};font-size:${configLeitura.tamanho}px;color:${configLeitura.corTexto};background:${configLeitura.corFundo}`;
+  let h = `<h2>${livro} ${n}</h2>${topoIcones}${cab}<div style="${estiloLeitura};padding:6px;border-radius:10px">` + versos.map((v,i)=>`<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("") + `</div>`;
   mostrar(h, `${livro} ${n}`);
 }
-
 let cores = ["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
 let marcacoes = JSON.parse(localStorage.getItem("marcacoes") || "{}");
 let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
