@@ -344,9 +344,10 @@ function mostrarUmVersiculo(num){
   let corAtual = marcacoes[chave] || "#ffffff";
   let ehFav = favoritos.includes(chave) ? "★" : "☆";
   let botoesCores = cores.map(c=>`<span onclick="marcarVersiculo('${c}')" style="display:inline-block;width:30px;height:30px;border-radius:50%;background:${c};margin:3px;border:2px solid ${corAtual===c ? '#000' : '#ccc'};cursor:pointer"></span>`).join("");
+  let estiloLeitura = `font-family:${configLeitura.fonte};font-size:${configLeitura.tamanho + 6}px;color:${configLeitura.corTexto};background:${corAtual === "#ffffff" ? configLeitura.corFundo : corAtual}`;
   mostrar(`
   <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:70vh">
-    <div style="font-size:26px;line-height:1.6;padding:20px;background:${corAtual};border-radius:12px"><b>${chave}</b><br><br>${texto}</div>
+    <div style="${estiloLeitura};line-height:1.6;padding:20px;border-radius:12px"><b>${chave}</b><br><br>${texto}</div>
     <div style="margin-top:15px">${botoesCores}</div>
     <div style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap;justify-content:center">
       <button onclick="copiarVersiculo()" style="padding:12px 16px;font-size:16px;border-radius:10px">📋 Copiar</button>
