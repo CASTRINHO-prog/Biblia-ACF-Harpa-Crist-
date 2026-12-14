@@ -5,16 +5,26 @@ let historico = [];
 let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
-let harpa = [];
+// HINARIO - O CANTICO DA NOIVA
+let hinario = [];
 try{
   let bruto = [];
-  if(typeof HARPA_DATA !== "undefined") bruto = HARPA_DATA;
+  if(typeof HINARIO_DATA !== "undefined") bruto = HINARIO_DATA;
+  else if(typeof HINARIO !== "undefined") bruto = HINARIO;
+  else if(typeof HARPA_DATA !== "undefined") bruto = HARPA_DATA;
   else if(typeof HARPA !== "undefined") bruto = HARPA;
   else if(typeof HINOS !== "undefined") bruto = HINOS;
   if(Array.isArray(bruto)){
-    harpa = bruto.map(h=>({n:h.numero||h.n||h.id, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
+    hinario = bruto.map(h=>({n:h.numero||h.n||h.id, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
   }
-}catch(e){ harpa = []; }
+}catch(e){ hinario = []; }
+
+// Exemplo no modelo novo - DOCE CARRUAGEM
+if(hinario.length === 0){
+  hinario = [{n:1, t:"DOCE CARRUAGEM", l:"Além do Jordão está o meu Lar\nVem, logo, me buscar\nAli, com os Anjos, quero morar\nVem me levar ao Lar\n\nRefrão\nVem, logo, doce Carruagem\nVem me levar ao Lar\nVem, logo, doce Carruagem\nVem me levar ao Lar\n\nOh, meus irmãos, estais vós prontos,\nPra serdes levados ao Lar?\nPois Cristo vem logo, com Seus Anjos\nVêm nos levar ao Lar"}];
+}
+// Compatibilidade com codigo antigo
+let harpa = hinario;
 
 function getLivro(nome){
   let d = null;
@@ -352,45 +362,81 @@ function versoProximo(){ if(versoAtual < versosAtual.length){ versoAtual++; most
 function versoAnterior(){ if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); } }
 function sairZoom(){ mostraCapitulo(livroAtual, capAtual); }
 
+// MENU 1 - LISTA DE HINOS - HINARIO O CANTICO DA NOIVA
 function menuHarpa(){
-  let prefacioHarpa = `<div style="background:#fdf6e9;border:1px solid #e8dcc0;border-radius:12px;padding:14px;margin-bottom:12px;line-height:1.6">
-    <b>📖 Sobre esta Harpa</b><br>
-    Estes 200 hinos são da <b>versão mais antiga da Harpa Cristã</b>, preservada como era cantada nas primeiras igrejas.<br>
-    Por isso, alguns hinos podem ter letra ou numeração diferente das edições mais recentes.
-  </div>`;
-  let h = prefacioHarpa + `<input placeholder="Pesquisar hino..." oninput="pesqHarpa(this.value)"> <div id="lh">` + harpa.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join("") + `</div>`;
-  mostrar(h,"HARPA CRISTÃ");
+  mostrarListaHinos();
 }
+function mostrarListaHinos(){
+  let ordenados = [...hinario].sort((a,b)=> (a.t||"").localeCompare(b.t||"", "pt"));
+  let lista = ordenados.map(x=>`<div class="hino-item" onclick="ir(()=>mostrarLetraHino(${x.n}))">${x.t}</div>`).join("");
+  let html = `
+    <div class="hinario-titulo">HINÁRIO <b>O CÂNTICO DA NOIVA</b></div>
+    <div class="hinario-versiculo">"Regozijemo-nos, e alegremo-nos, e demos-lhe glória; porque vindas são as bodas do Cordeiro, e já a sua esposa se aprontou."<br><b>Apocalipse 19:7</b></div>
+    <div class="hinario-card">
+      <b>Sobre este Hinário</b><br><br>
+      Este hinário é uma seleção de hinos de diversos hinários brasileiros, para o uso nas igrejas, no louvor e adoração a Deus, destinado (com destaque) <b>ao povo que crê na Mensagem do sétimo Anjo</b>.<br><br>
+      <b>Adicional:</b> Os hinos estão organizados na ordem alfabética.
+    </div>
+    <div class="hinario-card">
+      <b>32</b> <i>I like old-fashioned, heartfelt, Pentecostal singing with the hands in the air if you couldn’t carry a tune in a coal bucket, I think it’s really Heavenly. Singing in your heart, making melodies unto the Lord, that’s the kind that God wants, from your heart. If you can’t sing, make a joyful noise to the Lord, the Scripture said so.</i><br><br>
+      [58-0330E] - <i>Christ Knocking At The Door</i><br>
+      Rev. <b>William Marrion Branham</b><br><br>
+      <b>32</b> <i>Eu gosto do cântico à moda antiga, sincero, pentecostal, com as mãos no ar, mesmo que você não possa afinar a voz nem num balde de carvão, eu acho que isso é realmente celestial. Cantando em seu coração, fazendo melodias para o Senhor, esse é o tipo de cântico que Deus quer, do seu coração. Se não puder cantar, faça um barulho alegre ao Senhor, a Escritura diz assim.</i><br><br>
+      [58-0330E] - <i>Cristo Batendo Na Porta</i><br>
+      Rev. <b>William Marrion Branham</b>
+    </div>
+    <div class="hinario-label">Escolha um hino:</div>
+    <input id="pesquisaHino" placeholder="🔍 Pesquisar Hino..." oninput="filtrarHinos(this.value)">
+    <div id="listaHinos" style="margin-top:12px">${lista}</div>
+  `;
+  mostrar(html, "HINÁRIO");
+}
+function filtrarHinos(v){
+  let f = [...hinario].sort((a,b)=> (a.t||"").localeCompare(b.t||"", "pt")).filter(x=>(x.t||"").toLowerCase().includes(v.toLowerCase()));
+  let el = document.getElementById("listaHinos");
+  if(el) el.innerHTML = f.map(x=>`<div class="hino-item" onclick="ir(()=>mostrarLetraHino(${x.n}))">${x.t}</div>`).join("");
+}
+function pesqHarpa(v){ filtrarHinos(v); }
 
-function formatarHino(texto){
+// MENU 2 - LETRA DO HINO
+// Regra: Titulo em Bold, palavra Refrao em Bold, conteudo do Refrao em Italico
+// Sem numeracao, estrofes coladas, 1 linha vazia a separar, manter maiusculas
+function formatarLetraHinario(texto){
   if(!texto) return "";
-  let linhas = String(texto).split(/\n/);
-  let inicioCoro = linhas.findIndex(l => /^\s*(CORO|Coro|REFRÃO|Refrão|Côro)\b/i.test(l));
-  if(inicioCoro === -1) return texto;
-  // acha onde o coro acaba: linha vazia + próxima estrofe numerada, ou fim
-  let fimCoro = inicioCoro + 1;
-  while(fimCoro < linhas.length){
-    let l = linhas[fimCoro];
-    if(l.trim() === "" ) break;
-    if(/^\s*\d+\./.test(l)) break;
-    fimCoro++;
-  }
-  let coro = linhas.slice(inicioCoro, fimCoro).join("\n");
-  let resto = linhas.slice(0, inicioCoro).concat(linhas.slice(fimCoro));
-  // acha fim da 1ª estrofe no resto: primeira linha vazia
-  let fimPrimeira = resto.findIndex(l => l.trim() === "");
-  if(fimPrimeira === -1) fimPrimeira = resto.length;
-  resto.splice(fimPrimeira + 1, 0, "", coro);
-  return resto.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  let linhas = String(texto).split("\n");
+  let html = "";
+  let noRefrao = false;
+  linhas.forEach(l=>{
+    let t = l.trim();
+    if(t === ""){ html += "\n"; noRefrao = false; return; }
+    // Remove numeracao de estrofe se vier no dado, ex: 1. ou 1)
+    t = t.replace(/^\d+[\.\)]\s*/, "");
+    // Converte palavra coro para Refrao
+    if(/^coro[:\s]*$/i.test(t) || /^refr[aã]o[:\s]*$/i.test(t)){
+      html += `<span class="palavra-refrao">Refrão</span>\n`;
+      noRefrao = true;
+      return;
+    }
+    if(noRefrao){
+      html += `<span class="linha-refrao">${t}</span>\n`;
+    } else {
+      html += t + "\n";
+    }
+  });
+  return html.trim();
 }
+function mostrarLetraHino(n){
+  let x = hinario.find(a=>a.n===n);
+  if(!x){ mostrar("<p>Hino não encontrado.</p>","Hinário"); return; }
+  let letra = formatarLetraHinario(x.l);
+  let html = `
+    <div class="letra-hino"><span class="titulo-hino">${x.t}</span>\n\n${letra}</div>
+  `;
+  mostrar(html, x.t);
+}
+function verHino(n){ mostrarLetraHino(n); }
+function formatarHino(texto){ return formatarLetraHinario(texto); }
 
-function verHino(n){
-  let x = harpa.find(a=>a.n===n);
-  if(!x){ mostrar("<p>Hino não encontrado.</p>","Harpa"); return; }
-  let letraFormatada = formatarHino(x.l);
-  mostrar(`<h2>${x.n}. ${x.t}</h2><p style="white-space:pre-line;line-height:1.8">${letraFormatada}</p>`,"Harpa "+n);
-}
-function pesqHarpa(v){ let f = harpa.filter(x=>(x.t||"").toLowerCase().includes(v.toLowerCase())); let el=document.getElementById("lh"); if(el) el.innerHTML = f.map(x=>`<div class="card" onclick="ir(()=>verHino(${x.n}))"><b>${x.n}. ${x.t}</b></div>`).join(""); }
 function menuDicionario(){
   let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
   mostrar(h, "3. DICIONARIO BIBLICO");
