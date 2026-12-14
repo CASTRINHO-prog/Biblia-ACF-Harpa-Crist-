@@ -267,14 +267,103 @@ function listaLivros(tipo){
   mostrar(h, tipo === 'Antigo' ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO");
 }
 
-function listaCapitulos(livro){
-  let l = getLivro(livro);
-  if(!l){ mostrar(`<p>Erro: ${livro} não carregou.</p>`, livro); return; }
-  let h = `<p>${l.prefacio||""}</p><p>Escolhe o capítulo:</p>`;
-  let total = Object.keys(l.capitulos).length;
-  for(let i=1;i<=Math.max(total,1);i++){
-    if(l.capitulos[i]) h += `<span class="cap" onclick="ir(()=>mostraCapitulo('${livro}',${i}))">${i}</span>`;
+function togglePainelOpcoes() {
+  const painel = document.getElementById('painelOpcoes');
+  if (painel) {
+    painel.style.display = (painel.style.display === 'none' || painel.style.display === '') ? 'block' : 'none';
   }
+}
+
+function mostraCapitulo(livro, n){
+  let versos = getVersos(livro, n);
+  if(!versos){ mostrar("Capítulo ainda não disponível.", `${livro} ${n}`); return; }
+  versosAtual = versos; capAtual = n; livroAtual = livro;
+  if(!versoAtual || versoAtual > versos.length) versoAtual = 1;
+  let l = getLivro(livro);
+
+  // Cabeçalhos: mapa verso -> titulo
+  let mapaCab = {};
+  let listaCab = (l.capitulos[n] && l.capitulos[n].cabecalhos) ? l.capitulos[n].cabecalhos : [];
+  listaCab.forEach((c, idx) => {
+    let tituloTxt = c.titulo || c.texto || c.nome || c;
+    // tenta achar em que verso começa: verso / versiculo / inicio / de / pos / num
+    let pos = c.verso || c.versiculo || c.inicio || c.de || c.pos || c.num || c.verse;
+    pos = parseInt(pos);
+    if(!pos || isNaN(pos)){
+      // se o ficheiro não tem posição, distribui: 1º no verso 1, 2º a meio, etc.
+      pos = Math.floor(idx * versos.length / listaCab.length) + 1;
+      // caso especial Apocalipse 19: 2º cabeçalho é no verso 11
+      if(livro === "Apocalipse" && n === 19 && idx === 1) pos = 11;
+    }
+    mapaCab[pos] = tituloTxt;
+  });
+
+  let topoIcones = `
+    <div style="display:flex;gap:10px;margin-bottom:12px">
+      <button onclick="mostrarUmVersiculo(1)" title="Ver 1 versiculo" style="flex:1;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-size:20px">👁️</button>
+      <button onclick="togglePainelOpcoes()" title="Opcoes" style="flex:1;padding:14px;border:0;border-radius:12px;background:#e8e8e8;color:#0f3d2e;font-size:20px">⚙️</button>
+    </div>
+    <div id="painelOpcoes" style="display:none">${painelOpcoes()}</div>`;
+
+  let estiloLeitura = `font-family:${configLeitura.fonte};font-size:${configLeitura.tamanho}px;color:${configLeitura.corTexto};background:${configLeitura.corFundo}`;
+
+  let corpo = versos.map((v,i)=>{
+    let num = i+1;
+    let cabHtml = mapaCab[num] ? `<h3 style="margin:18px 0 8px 0;color:#0f3d2e">${mapaCab[num]}</h3>` : ``;
+    return `${cabHtml}<p onclick="ir(()=>mostrarUmVersiculo(${num}))" style="cursor:pointer"><b>${num}.</b> ${v}</p>`;
+  }).join("");
+
+  let h = `<h2>${livro} ${n}</h2>${topoIcones}<div style="${estiloLeitura};padding:6px;border-radius:10px">${corpo}</div>`;
+  mostrar(h, `${livro} ${n}`);
+      }function togglePainelOpcoes() {
+  const painel = document.getElementById('painelOpcoes');
+  if (painel) {
+    painel.style.display = (painel.style.display === 'none' || painel.style.display === '') ? 'block' : 'none';
+  }
+}
+
+function mostraCapitulo(livro, n){
+  let versos = getVersos(livro, n);
+  if(!versos){ mostrar("Capítulo ainda não disponível.", `${livro} ${n}`); return; }
+  versosAtual = versos; capAtual = n; livroAtual = livro;
+  if(!versoAtual || versoAtual > versos.length) versoAtual = 1;
+  let l = getLivro(livro);
+
+  // Cabeçalhos: mapa verso -> titulo
+  let mapaCab = {};
+  let listaCab = (l.capitulos[n] && l.capitulos[n].cabecalhos) ? l.capitulos[n].cabecalhos : [];
+  listaCab.forEach((c, idx) => {
+    let tituloTxt = c.titulo || c.texto || c.nome || c;
+    // tenta achar em que verso começa: verso / versiculo / inicio / de / pos / num
+    let pos = c.verso || c.versiculo || c.inicio || c.de || c.pos || c.num || c.verse;
+    pos = parseInt(pos);
+    if(!pos || isNaN(pos)){
+      // se o ficheiro não tem posição, distribui: 1º no verso 1, 2º a meio, etc.
+      pos = Math.floor(idx * versos.length / listaCab.length) + 1;
+      // caso especial Apocalipse 19: 2º cabeçalho é no verso 11
+      if(livro === "Apocalipse" && n === 19 && idx === 1) pos = 11;
+    }
+    mapaCab[pos] = tituloTxt;
+  });
+
+  let topoIcones = `
+    <div style="display:flex;gap:10px;margin-bottom:12px">
+      <button onclick="mostrarUmVersiculo(1)" title="Ver 1 versiculo" style="flex:1;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-size:20px">👁️</button>
+      <button onclick="togglePainelOpcoes()" title="Opcoes" style="flex:1;padding:14px;border:0;border-radius:12px;background:#e8e8e8;color:#0f3d2e;font-size:20px">⚙️</button>
+    </div>
+    <div id="painelOpcoes" style="display:none">${painelOpcoes()}</div>`;
+
+  let estiloLeitura = `font-family:${configLeitura.fonte};font-size:${configLeitura.tamanho}px;color:${configLeitura.corTexto};background:${configLeitura.corFundo}`;
+
+  let corpo = versos.map((v,i)=>{
+    let num = i+1;
+    let cabHtml = mapaCab[num] ? `<h3 style="margin:18px 0 8px 0;color:#0f3d2e">${mapaCab[num]}</h3>` : ``;
+    return `${cabHtml}<p onclick="ir(()=>mostrarUmVersiculo(${num}))" style="cursor:pointer"><b>${num}.</b> ${v}</p>`;
+  }).join("");
+
+  let h = `<h2>${livro} ${n}</h2>${topoIcones}<div style="${estiloLeitura};padding:6px;border-radius:10px">${corpo}</div>`;
+  mostrar(h, `${livro} ${n}`);
+          }
   if(total===0) h += "<p>Ainda sem capítulos.</p>";
   mostrar(h, livro.toUpperCase());
 }
