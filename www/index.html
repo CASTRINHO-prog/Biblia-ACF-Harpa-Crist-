@@ -29,6 +29,25 @@ button{cursor:pointer}
 #bottomNav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0f3d2e}
 #bottomNav button{flex:1;padding:14px 4px;border:0;background:transparent;color:#fff;font-size:13px;font-weight:bold}
 #bottomNav button.ativo{background:#d4a017;color:#000}
+
+/* HINARIO - HINARIO O CANTICO DA NOIVA */
+.hinario-titulo{font-size:20px;font-weight:normal;color:#0f3d2e;text-align:center;margin-bottom:6px}
+.hinario-titulo b{font-weight:bold}
+.hinario-versiculo{font-size:14px;font-style:italic;text-align:center;color:#555;margin-bottom:14px}
+.hinario-card{background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:10px}
+.hinario-card b{color:#000}
+.hinario-label{font-size:16px;font-weight:bold;margin:14px 0 8px 0}
+.hino-item{background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer;font-weight:bold}
+.hino-item small{font-weight:normal;color:#777}
+
+/* MENU 2 - LETRA DO HINO */
+/* Regra final: Titulo em Bold, palavra Refrao em Bold, conteudo do Refrao em Italico */
+.letra-topo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.btn-voltar{background:#0f3d2e;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:bold}
+.letra-hino{font-size:17px;line-height:1.45;white-space:pre-line}
+.letra-hino .titulo-hino{font-weight:bold;font-size:19px;color:#0f3d2e}
+.letra-hino .palavra-refrao{font-weight:bold}
+.letra-hino .linha-refrao{font-style:italic}
 </style>
 </head>
 <body>
@@ -47,7 +66,7 @@ button{cursor:pointer}
 
 <div id="bottomNav" style="display:none">
   <button id="abaBiblia" onclick="setAba('biblia')">📖 Bíblia</button>
-  <button id="abaHarpa" onclick="setAba('harpa')">🎵 Harpa</button>
+  <button id="abaHarpa" onclick="setAba('harpa')">🎵 Hinário</button>
   <button id="abaDicionario" onclick="setAba('dicionario')">📚 Dicionário</button>
   <button id="abaFavoritos" onclick="setAba('favoritos')">⭐ Favoritos</button>
 </div>
@@ -90,6 +109,7 @@ window.addEventListener('error', function(e){
 <script src="data/apocalipse.js"></script>
 <script src="data/dicionario.js"></script>
 <script src="data/harpa.js"></script>
+<script src="data/hinario.js"></script>
 <script src="app.js"></script>
 </body>
-</html>
+  </html>
