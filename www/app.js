@@ -37,6 +37,12 @@ function getLivro(nome){
   if(nome==="Gênesis") d = seh ? pegarVar("GENESIS_SEH") : pegarVar("GENESIS");
   if(nome==="Salmos") d = seh ? pegarVar("SALMOS_SEH") : pegarVar("SALMOS");
   if(nome==="Provérbios") d = seh ? pegarVar("PROVERBIOS_SEH") : pegarVar("PROVERBIOS");
+  if(nome==="Joel") d = seh ? (typeof JOEL_SEH!=="undefined"?JOEL_SEH:null) : (typeof JOEL!=="undefined"?JOEL:null);
+  if(nome==="Naum") d = seh ? (typeof NAUM_SEH!=="undefined"?NAUM_SEH:null) : (typeof NAUM!=="undefined"?NAUM:null);
+  if(nome==="Jonas") d = seh ? (typeof JONAS_SEH!=="undefined"?JONAS_SEH:null) : (typeof JONAS!=="undefined"?JONAS:null);
+  if(nome==="Daniel") d = seh ? (typeof DANIEL_SEH!=="undefined"?DANIEL_SEH:null) : (typeof DANIEL!=="undefined"?DANIEL:null);
+  if(nome==="Obadias") d = seh ? (typeof OBADIAS_SEH!=="undefined"?OBADIAS_SEH:null) : (typeof OBADIAS!=="undefined"?OBADIAS:null);
+  if(nome==="Ageu") d = seh ? (typeof AGEU_SEH!=="undefined"?AGEU_SEH:null) : (typeof AGEU!=="undefined"?AGEU:null);
   if(nome==="Malaquias") d = seh ? pegarVar("MALAQUIAS_SEH") : pegarVar("MALAQUIAS");
   if(nome==="Mateus") d = seh ? pegarVar("MATEUS_SEH") : pegarVar("MATEUS");
   if(nome==="Marcos") d = seh ? pegarVar("MARCOS_SEH") : pegarVar("MARCOS");
