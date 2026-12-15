@@ -501,12 +501,11 @@ function pesqHarpa(v){ filtrarHinos(v); }
 // Sem numeracao, estrofes coladas, 1 linha vazia a separar, manter maiusculas
 function formatarLetraHinario(texto, tituloHino){
   if(!texto) return "";
-  let linhas = String(texto).split("\n");
-  let html = "";
-  let noRefrao = false;
+  let titulo = (tituloHino||"").toUpperCase();
 
-  // Regra especial TERRA FELIZ: estrofes 2, 4, 6 em itálico
-  if((tituloHino||"").toUpperCase() === "TERRA FELIZ"){
+  // Regra especial: TERRA FELIZ e QUANDO EU CHEGAR
+  // Estrofes 1, 3, 5 normal / 2, 4, 6 itálico, sem palavra Refrão
+  if(titulo === "TERRA FELIZ" || titulo === "QUANDO EU CHEGAR"){
     let blocos = String(texto).split("\n\n");
     return blocos.map((bloco, idx)=>{
       let linhasBloco = bloco.split("\n").map(l=>l.trim()).filter(l=>l!=="").join("\n");
@@ -519,6 +518,9 @@ function formatarLetraHinario(texto, tituloHino){
     }).join("\n\n");
   }
 
+  let linhas = String(texto).split("\n");
+  let html = "";
+  let noRefrao = false;
   linhas.forEach(l=>{
     let t = l.trim();
     if(t === ""){ html += "\n"; noRefrao = false; return; }
