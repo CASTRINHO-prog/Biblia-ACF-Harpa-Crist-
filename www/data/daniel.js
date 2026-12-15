@@ -1,4 +1,4 @@
-let DANIEL = {
+const DANIEL = {
   nome: "Daniel",
   prefacio: "Daniel, cativo em Babilónia, permanece fiel a Deus. Interpreta sonhos, é lançado na cova dos leões e Deus o livra. Recebe visões dos reinos e do fim dos tempos, até que o Messias reine para sempre."
   capitulos: {
