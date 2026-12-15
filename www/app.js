@@ -6,6 +6,50 @@ let versaoAtual = localStorage.getItem("versaoAtual") || "POR";
 let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
+let nomesSEH = {
+  "Gênesis":"GENESESI",
+  "Salmos":"MASALIMO",
+  "Provérbios":"MISANGANI",
+  "Obadias":"OBADIYA",
+  "Ageu":"AJEWU",
+  "Joel":"YOWELI",
+  "Naum":"NAUMI",
+  "Jonas":"YONA",
+  "Daniel":"DANYELI",
+  "Malaquias":"MALAKIYA",
+  "Mateus":"MATEWU",
+  "Marcos":"MARKU",
+  "Lucas":"LUKA",
+  "João":"JUWAU",
+  "Atos":"MACITIRO",
+  "Romanos":"AROMA",
+  "1 Coríntios":"1 AKORINTO",
+  "2 Coríntios":"2 AKORINTO",
+  "Gálatas":"AGALATIYA",
+  "Efésios":"AEFEZO",
+  "Filipenses":"AFILIPI",
+  "Colossenses":"AKOLOSI",
+  "1 Tessalonicenses":"1 ATESALONIKA",
+  "2 Tessalonicenses":"2 ATESALONIKA",
+  "1 Timóteo":"1 TIMOTI",
+  "2 Timóteo":"2 TIMOTI",
+  "Tito":"TITU",
+  "Filemom":"FILEMONI",
+  "Hebreus":"AHEBERE",
+  "Tiago":"TIYAGO",
+  "1 Pedro":"1 PEDRU",
+  "2 Pedro":"2 PEDRU",
+  "1 João":"1 JUWAU",
+  "2 João":"2 JUWAU",
+  "3 João":"3 JUWAU",
+  "Judas":"YUDA",
+  "Apocalipse":"APOKALIPSI"
+};
+function nomeExibir(nome){
+  if(versaoAtual === "SEH" && nomesSEH[nome]) return nomesSEH[nome];
+  return nome;
+}
+
 let hinario = [];
 try{
   let bruto = [];
@@ -227,7 +271,7 @@ function atualizarCaps(){
 }
 function menuBiblia(){
   let todos = [...livrosAntigo, ...livrosNovo];
-  let opLivros = todos.map(l=>`<option value="${l}">${l}</option>`).join("");
+  let opLivros = todos.map(l=>`<option value="${l}">${nomeExibir(l)}</option>`).join("");
   mostrar(`
     <h3>Bíblia ACF</h3>
     <select id="selLivro" onchange="atualizarCaps()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opLivros}</select>
@@ -248,7 +292,7 @@ function lerSelecionado(){
   let livro = document.getElementById("selLivro").value;
   let cap = parseInt(document.getElementById("selCap").value);
   let l = getLivro(livro);
-  if(!l){ mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`, livro); return; }
+  if(!l){ mostrar(`<p>O livro de ${nomeExibir(livro)} ainda está a ser digitado. Volta em breve.</p>`, nomeExibir(livro)); return; }
   ir(()=>mostraCapitulo(livro, cap));
 }
 function pesqBiblia(v){
@@ -260,7 +304,7 @@ function pesqBiblia(v){
     for(let c in l.capitulos){
       (l.capitulos[c].versos||[]).forEach((verso,i)=>{
         let txt = String(verso||"");
-        if(txt.toLowerCase().includes(v.toLowerCase())) achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo('${nome}',${c}))"><b>${nome} ${c}:${i+1}</b><br>${txt}</div>`);
+        if(txt.toLowerCase().includes(v.toLowerCase())) achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo('${nome}',${c}))"><b>${nomeExibir(nome)} ${c}:${i+1}</b><br>${txt}</div>`);
       });
     }
   });
@@ -270,20 +314,20 @@ function listaLivros(tipo){
   let lista = tipo === 'Antigo' ? livrosAntigo : livrosNovo;
   let h = lista.map(l=>{
     let ok = getLivro(l) ? "✅" : "⏳";
-    return `<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${ok} ${l}</b></div>`;
+    return `<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${ok} ${nomeExibir(l)}</b></div>`;
   }).join("");
   mostrar(h, tipo === 'Antigo' ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO");
 }
 function listaCapitulos(livro){
   let l = getLivro(livro);
-  if(!l){ mostrar(`<p>Erro: ${livro} não carregou.</p>`, livro); return; }
+  if(!l){ mostrar(`<p>Erro: ${nomeExibir(livro)} não carregou.</p>`, nomeExibir(livro)); return; }
   let h = `<p>${l.prefacio||""}</p><p>Escolhe o capítulo:</p>`;
   let total = Object.keys(l.capitulos).length;
   for(let i=1;i<=Math.max(total,1);i++){
     if(l.capitulos[i]) h += `<span class="cap" onclick="ir(()=>mostraCapitulo('${livro}',${i}))">${i}</span>`;
   }
   if(total===0) h += "<p>Ainda sem capítulos.</p>";
-  mostrar(h, livro.toUpperCase());
+  mostrar(h, nomeExibir(livro).toUpperCase());
 }
 let versosAtual = [];
 let capAtual = 1;
@@ -297,7 +341,7 @@ function togglePainelOpcoes() {
 }
 function mostraCapitulo(livro, n){
   let versos = getVersos(livro, n);
-  if(!versos){ mostrar("Capítulo ainda não disponível.", `${livro} ${n}`); return; }
+  if(!versos){ mostrar("Capítulo ainda não disponível.", `${nomeExibir(livro)} ${n}`); return; }
   versosAtual = versos; capAtual = n; livroAtual = livro;
   if(!versoAtual || versoAtual > versos.length) versoAtual = 1;
   let l = getLivro(livro);
@@ -325,8 +369,8 @@ function mostraCapitulo(livro, n){
     let cabHtml = mapaCab[num] ? `<h3 style="margin:18px 0 8px 0;color:#0f3d2e">${mapaCab[num]}</h3>` : ``;
     return `${cabHtml}<p onclick="ir(()=>mostrarUmVersiculo(${num}))" style="cursor:pointer"><b>${num}.</b> ${v}</p>`;
   }).join("");
-  let h = `<h2>${livro} ${n}</h2>${topoIcones}<div style="${estiloLeitura};padding:6px;border-radius:10px">${corpo}</div>`;
-  mostrar(h, `${livro} ${n}`);
+  let h = `<h2>${nomeExibir(livro)} ${n}</h2>${topoIcones}<div style="${estiloLeitura};padding:6px;border-radius:10px">${corpo}</div>`;
+  mostrar(h, `${nomeExibir(livro)} ${n}`);
 }
 let cores = ["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
 let marcacoes = JSON.parse(localStorage.getItem("marcacoes") || "{}");
@@ -355,7 +399,7 @@ function painelOpcoes(){
     <button onclick="toggleDark()">🌙 Dark / ☀️ Light</button>
   </div>`;
 }
-function chaveVersiculo(){ return `${livroAtual} ${capAtual}:${versoAtual}`; }
+function chaveVersiculo(){ return `${nomeExibir(livroAtual)} ${capAtual}:${versoAtual}`; }
 function mostrarUmVersiculo(num){
   if(num) versoAtual = num;
   let total = versosAtual.length;
@@ -499,7 +543,7 @@ function trocarVersao(v){
   if(livroAtual && capAtual){
     let versos = getVersos(livroAtual, capAtual);
     if(!versos){
-      mostrar(`<p>O capítulo ${livroAtual} ${capAtual} em ${v==='SEH'?'CiSena':'Português'} ...ainda está sendo digitado.</p>`, `${livroAtual} ${capAtual}`);
+      mostrar(`<p>O capítulo ${nomeExibir(livroAtual)} ${capAtual} em ${v==='SEH'?'CiSena':'Português'} ...ainda está sendo digitado.</p>`, `${nomeExibir(livroAtual)} ${capAtual}`);
       return;
     }
     mostraCapitulo(livroAtual, capAtual);
