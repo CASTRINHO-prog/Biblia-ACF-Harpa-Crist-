@@ -41,7 +41,6 @@ button{cursor:pointer}
 .hino-item small{font-weight:normal;color:#777}
 
 /* MENU 2 - LETRA DO HINO */
-/* Regra final: Titulo em Bold, palavra Refrao em Bold, conteudo do Refrao em Italico */
 .letra-topo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .btn-voltar{background:#0f3d2e;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:bold}
 .letra-hino{font-size:17px;line-height:1.45;white-space:pre-line}
@@ -53,7 +52,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<header><div id="titulo">BÍBLIA ACF</div></header>
+<header><div id="titulo">📖</div></header>
 
 <div id="tela">
   <div style="height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;overflow:hidden">
@@ -112,14 +111,9 @@ window.addEventListener('error', function(e){
 <script src="data/dicionario.js"></script>
 <script src="data/harpa.js"></script>
 <script src="data/hinario.js"></script>
-<script>
-function togglePainelOpcoes() {
-  const painel = document.getElementById('painelOpcoes');
-  if (painel) {
-    painel.style.display = (painel.style.display === 'none' || painel.style.display === '') ? 'block' : 'none';
-  }
-}
-</script>
+<!-- Quando tiveres os ficheiros SEH, adiciona aqui: -->
+<!-- <script src="data/genesis_seh.js"></script> -->
+<!-- <script src="data/joao_seh.js"></script> -->
 <script src="app.js"></script>
 </body>
   </html>
