@@ -1,6 +1,7 @@
 let tela = document.getElementById("tela");
 let titulo = document.getElementById("titulo");
 let historico = [];
+let versaoAtual = localStorage.getItem("versaoAtual") || "POR"; // POR ou SEH
 
 let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
@@ -15,7 +16,7 @@ try{
   else if(typeof HARPA !== "undefined") bruto = HARPA;
   else if(typeof HINOS !== "undefined") bruto = HINOS;
   if(Array.isArray(bruto)){
-    hinario = bruto.map(h=>({n:h.numero||h.n||h.id, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
+    hinario = bruto.map((h, idx)=>({n:h.numero||h.n||h.id||idx+1, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
   }
 }catch(e){ hinario = []; }
 
@@ -26,39 +27,44 @@ if(hinario.length === 0){
 // Compatibilidade com codigo antigo
 let harpa = hinario;
 
+function pegarVar(nome){
+  try{ return (typeof globalThis[nome] !== "undefined" ? globalThis[nome] : null); }catch(e){ return null; }
+}
+
 function getLivro(nome){
   let d = null;
-  if(nome==="Gênesis") d = (typeof GENESIS!=="undefined"?GENESIS:null);
-  if(nome==="Salmos") d = (typeof SALMOS!=="undefined"?SALMOS:null);
-  if(nome==="Provérbios") d = (typeof PROVERBIOS!=="undefined"?PROVERBIOS:null);
-  if(nome==="Malaquias") d = (typeof MALAQUIAS!=="undefined"?MALAQUIAS:null);
-  if(nome==="Mateus") d = (typeof MATEUS!=="undefined"?MATEUS:null);
-  if(nome==="Marcos") d = (typeof MARCOS!=="undefined"?MARCOS:null);
-  if(nome==="Lucas") d = (typeof LUCAS!=="undefined"?LUCAS:null);
-  if(nome==="João") d = (typeof JOAO!=="undefined"?JOAO:null);
-  if(nome==="Atos") d = (typeof ATOS!=="undefined"?ATOS:null);
-  if(nome==="Romanos") d = (typeof ROMANOS!=="undefined"?ROMANOS:null);
-  if(nome==="1 Coríntios") d = (typeof PRIMEIRO_CORINTIOS!=="undefined"?PRIMEIRO_CORINTIOS:null);
-  if(nome==="2 Coríntios") d = (typeof SEGUNDO_CORINTIOS!=="undefined"?SEGUNDO_CORINTIOS:null);
-  if(nome==="Gálatas") d = (typeof GALATAS!=="undefined"?GALATAS:null);
-  if(nome==="Efésios") d = (typeof EFESIOS!=="undefined"?EFESIOS:null);
-  if(nome==="Filipenses") d = (typeof FILIPENSES!=="undefined"?FILIPENSES:null);
-  if(nome==="Colossenses") d = (typeof COLOSSENSES!=="undefined"?COLOSSENSES:null);
-  if(nome==="1 Tessalonicenses") d = (typeof PRIMEIRO_TESSALONICENSES!=="undefined"?PRIMEIRO_TESSALONICENSES:null);
-  if(nome==="2 Tessalonicenses") d = (typeof SEGUNDO_TESSALONICENSES!=="undefined"?SEGUNDO_TESSALONICENSES:null);
-  if(nome==="1 Timóteo") d = (typeof PRIMEIRO_TIMOTEO!=="undefined"?PRIMEIRO_TIMOTEO:null);
-  if(nome==="2 Timóteo") d = (typeof SEGUNDO_TIMOTEO!=="undefined"?SEGUNDO_TIMOTEO:null);
-  if(nome==="Tito") d = (typeof TITO!=="undefined"?TITO:null);
-  if(nome==="Filemom") d = (typeof FILEMON!=="undefined"?FILEMON:null);
-  if(nome==="Hebreus") d = (typeof HEBREUS!=="undefined"?HEBREUS:null);
-  if(nome==="Tiago") d = (typeof TIAGO!=="undefined"?TIAGO:null);
-  if(nome==="1 Pedro") d = (typeof PRIMEIRO_PEDRO!=="undefined"?PRIMEIRO_PEDRO:null);
-  if(nome==="2 Pedro") d = (typeof SEGUNDO_PEDRO!=="undefined"?SEGUNDO_PEDRO:null);
-  if(nome==="1 João") d = (typeof PRIMEIRO_JOAO!=="undefined"?PRIMEIRO_JOAO:null);
-  if(nome==="2 João") d = (typeof SEGUNDO_JOAO!=="undefined"?SEGUNDO_JOAO:null);
-  if(nome==="3 João") d = (typeof TERCEIRO_JOAO!=="undefined"?TERCEIRO_JOAO:null);
-  if(nome==="Judas") d = (typeof JUDAS!=="undefined"?JUDAS:null);
-  if(nome==="Apocalipse") d = (typeof APOCALIPSE!=="undefined"?APOCALIPSE:null);
+  let seh = (versaoAtual === "SEH");
+  if(nome==="Gênesis") d = seh ? pegarVar("GENESIS_SEH") : pegarVar("GENESIS");
+  if(nome==="Salmos") d = seh ? pegarVar("SALMOS_SEH") : pegarVar("SALMOS");
+  if(nome==="Provérbios") d = seh ? pegarVar("PROVERBIOS_SEH") : pegarVar("PROVERBIOS");
+  if(nome==="Malaquias") d = seh ? pegarVar("MALAQUIAS_SEH") : pegarVar("MALAQUIAS");
+  if(nome==="Mateus") d = seh ? pegarVar("MATEUS_SEH") : pegarVar("MATEUS");
+  if(nome==="Marcos") d = seh ? pegarVar("MARCOS_SEH") : pegarVar("MARCOS");
+  if(nome==="Lucas") d = seh ? pegarVar("LUCAS_SEH") : pegarVar("LUCAS");
+  if(nome==="João") d = seh ? pegarVar("JOAO_SEH") : pegarVar("JOAO");
+  if(nome==="Atos") d = seh ? pegarVar("ATOS_SEH") : pegarVar("ATOS");
+  if(nome==="Romanos") d = seh ? pegarVar("ROMANOS_SEH") : pegarVar("ROMANOS");
+  if(nome==="1 Coríntios") d = seh ? pegarVar("PRIMEIRO_CORINTIOS_SEH") : pegarVar("PRIMEIRO_CORINTIOS");
+  if(nome==="2 Coríntios") d = seh ? pegarVar("SEGUNDO_CORINTIOS_SEH") : pegarVar("SEGUNDO_CORINTIOS");
+  if(nome==="Gálatas") d = seh ? pegarVar("GALATAS_SEH") : pegarVar("GALATAS");
+  if(nome==="Efésios") d = seh ? pegarVar("EFESIOS_SEH") : pegarVar("EFESIOS");
+  if(nome==="Filipenses") d = seh ? pegarVar("FILIPENSES_SEH") : pegarVar("FILIPENSES");
+  if(nome==="Colossenses") d = seh ? pegarVar("COLOSSENSES_SEH") : pegarVar("COLOSSENSES");
+  if(nome==="1 Tessalonicenses") d = seh ? pegarVar("PRIMEIRO_TESSALONICENSES_SEH") : pegarVar("PRIMEIRO_TESSALONICENSES");
+  if(nome==="2 Tessalonicenses") d = seh ? pegarVar("SEGUNDO_TESSALONICENSES_SEH") : pegarVar("SEGUNDO_TESSALONICENSES");
+  if(nome==="1 Timóteo") d = seh ? pegarVar("PRIMEIRO_TIMOTEO_SEH") : pegarVar("PRIMEIRO_TIMOTEO");
+  if(nome==="2 Timóteo") d = seh ? pegarVar("SEGUNDO_TIMOTEO_SEH") : pegarVar("SEGUNDO_TIMOTEO");
+  if(nome==="Tito") d = seh ? pegarVar("TITO_SEH") : pegarVar("TITO");
+  if(nome==="Filemom") d = seh ? pegarVar("FILEMON_SEH") : pegarVar("FILEMON");
+  if(nome==="Hebreus") d = seh ? pegarVar("HEBREUS_SEH") : pegarVar("HEBREUS");
+  if(nome==="Tiago") d = seh ? pegarVar("TIAGO_SEH") : pegarVar("TIAGO");
+  if(nome==="1 Pedro") d = seh ? pegarVar("PRIMEIRO_PEDRO_SEH") : pegarVar("PRIMEIRO_PEDRO");
+  if(nome==="2 Pedro") d = seh ? pegarVar("SEGUNDO_PEDRO_SEH") : pegarVar("SEGUNDO_PEDRO");
+  if(nome==="1 João") d = seh ? pegarVar("PRIMEIRO_JOAO_SEH") : pegarVar("PRIMEIRO_JOAO");
+  if(nome==="2 João") d = seh ? pegarVar("SEGUNDO_JOAO_SEH") : pegarVar("SEGUNDO_JOAO");
+  if(nome==="3 João") d = seh ? pegarVar("TERCEIRO_JOAO_SEH") : pegarVar("TERCEIRO_JOAO");
+  if(nome==="Judas") d = seh ? pegarVar("JUDAS_SEH") : pegarVar("JUDAS");
+  if(nome==="Apocalipse") d = seh ? pegarVar("APOCALIPSE_SEH") : pegarVar("APOCALIPSE");
   if(!d) return null;
   if(d.capitulos) return d;
   let caps = {};
@@ -181,19 +187,28 @@ let dicionario = [
 ];
 
 function mostrar(html, tit){
-  let btnVoltar = historico.length > 0 ? `<button onclick="voltar()" style="padding:10px 16px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold;margin-bottom:12px">◀ Voltar</button>` : ``;
-  tela.innerHTML = btnVoltar + html + `<div style="height:2cm"></div>`;
+  let btnVoltar = historico.length > 0 ? `<button onclick="voltar()" style="padding:10px 16px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold">◀ Voltar</button>` : `<span></span>`;
+  // VERSÕES em cima SÓ no capítulo: Gênesis 1, João 3, Salmos 23, Apocalipse 19...
+  let ehCapitulo = /\d+$/.test(tit) && tit !== "BÍBLIA";
+  let btnVersoesTopo = ehCapitulo ? `<button onclick="trocarVersao(versaoAtual==='POR'?'SEH':'POR')" title="Trocar versão" style="width:1cm;height:1cm;min-width:1cm;min-height:1cm;padding:0;border:0;border-radius:8px;background:#0f3d2e;color:#fff;font-size:11px;font-weight:bold;line-height:1">${versaoAtual}</button>` : ``;
+  let topo = (historico.length > 0 || ehCapitulo) ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">${btnVoltar}${btnVersoesTopo}</div>` : ``;
+  tela.innerHTML = topo + html + `<div style="height:2cm"></div>`;
   titulo.innerText = tit;
 }
 function ir(fn){ historico.push(fn); fn(); }
-function voltar(){ historico.pop(); let f = historico.pop(); if(f) ir(f); else inicio(); }
+function voltar(){
+  if(historico.length <= 1){ historico=[]; inicio(); return; }
+  historico.pop();
+  let f = historico.pop();
+  if(f) ir(f); else inicio();
+}
 
 function setAba(aba){
   let nav = document.getElementById('bottomNav');
   if(nav) nav.style.display = 'flex';
   document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.remove('ativo'));
   if(aba==='biblia'){ let b=document.getElementById('abaBiblia'); if(b) b.classList.add('ativo'); historico=[]; menuBiblia(); }
-  if(aba==='harpa'){ let b=document.getElementById('abaHarpa'); if(b) b.classList.add('ativo'); historico=[]; menuHarpa(); }
+  if(aba==='harpa'){ let b=document.getElementById('abaHarpa'); if(b) b.classList.add('ativo'); historico=[()=>menuHarpa()]; menuHarpa(); }
   if(aba==='dicionario'){ let b=document.getElementById('abaDicionario'); if(b) b.classList.add('ativo'); historico=[]; menuDicionario(); }
   if(aba==='favoritos'){ let b=document.getElementById('abaFavoritos'); if(b) b.classList.add('ativo'); historico=[]; menuFavoritos(); }
 }
@@ -230,6 +245,10 @@ function menuBiblia(){
     <div id="resPesq"></div>
     <div class="card" onclick="ir(()=>listaLivros('Antigo'))"><b>📖 ANTIGO TESTAMENTO</b><br><span>39 livros - Génesis a Malaquias</span></div>
     <div class="card" onclick="ir(()=>listaLivros('Novo'))"><b>📖 NOVO TESTAMENTO</b><br><span>27 livros - Mateus a Apocalipse</span></div>
+    <div style="display:flex;justify-content:center;margin-top:60px">
+      <button onclick="trocarVersao(versaoAtual==='POR'?'SEH':'POR')" title="Trocar versão" style="width:1cm;height:1cm;min-width:1cm;min-height:1cm;padding:0;border:0;border-radius:8px;background:#0f3d2e;color:#fff;font-size:11px;font-weight:bold;line-height:1">${versaoAtual}</button>
+    </div>
+    <div style="text-align:center;font-size:11px;color:#666;margin-top:4px">VERSÕES</div>
   `,"BÍBLIA");
   atualizarCaps();
 }
@@ -489,6 +508,30 @@ function modoZoom(){
   const atual = parseInt(getComputedStyle(el).fontSize) || 18;
   const novo = atual >= 28 ? 18 : atual + 4;
   el.style.fontSize = novo + 'px';
+}
+
+// VERSÕES - POR / SEH
+function menuVersoes(){
+  mostrar(`
+    <h3>Versões da Bíblia</h3>
+    <div class="card" onclick="trocarVersao('POR')"><b>${versaoAtual==='POR'?'✅ ':''}POR - Português</b><br><span>ACF - Almeida Corrigida Fiel</span></div>
+    <div class="card" onclick="trocarVersao('SEH')"><b>${versaoAtual==='SEH'?'✅ ':''}SEH - CiSena</b><br><span>Tradução Adelson De Castro</span></div>
+    <p style="font-size:14px;color:#666">NB: Ao trocar de versão, o App só troca de língua, mas mantém a tela do mesmo capítulo.</p>
+  `,"VERSÕES");
+}
+function trocarVersao(v){
+  versaoAtual = v;
+  localStorage.setItem("versaoAtual", v);
+  if(livroAtual && capAtual){
+    let versos = getVersos(livroAtual, capAtual);
+    if(!versos){
+      mostrar(`<p>O capítulo ${livroAtual} ${capAtual} em ${v==='SEH'?'CiSena':'Português'} ...ainda está sendo digitado.</p>`, `${livroAtual} ${capAtual}`);
+      return;
+    }
+    mostraCapitulo(livroAtual, capAtual);
+  } else {
+    menuBiblia();
+  }
 }
 
 setTimeout(()=>{ inicio(); }, 6000);
