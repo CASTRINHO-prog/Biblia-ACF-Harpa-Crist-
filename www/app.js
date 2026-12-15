@@ -1,12 +1,11 @@
 let tela = document.getElementById("tela");
 let titulo = document.getElementById("titulo");
 let historico = [];
-let versaoAtual = localStorage.getItem("versaoAtual") || "POR"; // POR ou SEH
+let versaoAtual = localStorage.getItem("versaoAtual") || "POR";
 
 let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
-// HINARIO - O CANTICO DA NOIVA
 let hinario = [];
 try{
   let bruto = [];
@@ -19,58 +18,51 @@ try{
     hinario = bruto.map((h, idx)=>({n:h.numero||h.n||h.id||idx+1, t:h.titulo||h.t||h.nome, l:h.letra||h.l||h.texto||""}));
   }
 }catch(e){ hinario = []; }
-
-// Exemplo no modelo novo - DOCE CARRUAGEM
 if(hinario.length === 0){
   hinario = [{n:1, t:"DOCE CARRUAGEM", l:"Além do Jordão está o meu Lar\nVem, logo, me buscar\nAli, com os Anjos, quero morar\nVem me levar ao Lar\n\nRefrão\nVem, logo, doce Carruagem\nVem me levar ao Lar\nVem, logo, doce Carruagem\nVem me levar ao Lar\n\nOh, meus irmãos, estais vós prontos,\nPra serdes levados ao Lar?\nPois Cristo vem logo, com Seus Anjos\nVêm nos levar ao Lar"}];
 }
-// Compatibilidade com codigo antigo
 let harpa = hinario;
-
-function pegarVar(nome){
-  try{ return (typeof globalThis[nome] !== "undefined" ? globalThis[nome] : null); }catch(e){ return null; }
-}
 
 function getLivro(nome){
   let d = null;
   let seh = (versaoAtual === "SEH");
-  if(nome==="Gênesis") d = seh ? pegarVar("GENESIS_SEH") : pegarVar("GENESIS");
-  if(nome==="Salmos") d = seh ? pegarVar("SALMOS_SEH") : pegarVar("SALMOS");
-  if(nome==="Provérbios") d = seh ? pegarVar("PROVERBIOS_SEH") : pegarVar("PROVERBIOS");
+  if(nome==="Gênesis") d = seh ? (typeof GENESIS_SEH!=="undefined"?GENESIS_SEH:null) : (typeof GENESIS!=="undefined"?GENESIS:null);
+  if(nome==="Salmos") d = seh ? (typeof SALMOS_SEH!=="undefined"?SALMOS_SEH:null) : (typeof SALMOS!=="undefined"?SALMOS:null);
+  if(nome==="Provérbios") d = seh ? (typeof PROVERBIOS_SEH!=="undefined"?PROVERBIOS_SEH:null) : (typeof PROVERBIOS!=="undefined"?PROVERBIOS:null);
+  if(nome==="Obadias") d = seh ? (typeof OBADIAS_SEH!=="undefined"?OBADIAS_SEH:null) : (typeof OBADIAS!=="undefined"?OBADIAS:null);
+  if(nome==="Ageu") d = seh ? (typeof AGEU_SEH!=="undefined"?AGEU_SEH:null) : (typeof AGEU!=="undefined"?AGEU:null);
   if(nome==="Joel") d = seh ? (typeof JOEL_SEH!=="undefined"?JOEL_SEH:null) : (typeof JOEL!=="undefined"?JOEL:null);
   if(nome==="Naum") d = seh ? (typeof NAUM_SEH!=="undefined"?NAUM_SEH:null) : (typeof NAUM!=="undefined"?NAUM:null);
   if(nome==="Jonas") d = seh ? (typeof JONAS_SEH!=="undefined"?JONAS_SEH:null) : (typeof JONAS!=="undefined"?JONAS:null);
   if(nome==="Daniel") d = seh ? (typeof DANIEL_SEH!=="undefined"?DANIEL_SEH:null) : (typeof DANIEL!=="undefined"?DANIEL:null);
-  if(nome==="Obadias") d = seh ? (typeof OBADIAS_SEH!=="undefined"?OBADIAS_SEH:null) : (typeof OBADIAS!=="undefined"?OBADIAS:null);
-  if(nome==="Ageu") d = seh ? (typeof AGEU_SEH!=="undefined"?AGEU_SEH:null) : (typeof AGEU!=="undefined"?AGEU:null);
-  if(nome==="Malaquias") d = seh ? pegarVar("MALAQUIAS_SEH") : pegarVar("MALAQUIAS");
-  if(nome==="Mateus") d = seh ? pegarVar("MATEUS_SEH") : pegarVar("MATEUS");
-  if(nome==="Marcos") d = seh ? pegarVar("MARCOS_SEH") : pegarVar("MARCOS");
-  if(nome==="Lucas") d = seh ? pegarVar("LUCAS_SEH") : pegarVar("LUCAS");
-  if(nome==="João") d = seh ? pegarVar("JOAO_SEH") : pegarVar("JOAO");
-  if(nome==="Atos") d = seh ? pegarVar("ATOS_SEH") : pegarVar("ATOS");
-  if(nome==="Romanos") d = seh ? pegarVar("ROMANOS_SEH") : pegarVar("ROMANOS");
-  if(nome==="1 Coríntios") d = seh ? pegarVar("PRIMEIRO_CORINTIOS_SEH") : pegarVar("PRIMEIRO_CORINTIOS");
-  if(nome==="2 Coríntios") d = seh ? pegarVar("SEGUNDO_CORINTIOS_SEH") : pegarVar("SEGUNDO_CORINTIOS");
-  if(nome==="Gálatas") d = seh ? pegarVar("GALATAS_SEH") : pegarVar("GALATAS");
-  if(nome==="Efésios") d = seh ? pegarVar("EFESIOS_SEH") : pegarVar("EFESIOS");
-  if(nome==="Filipenses") d = seh ? pegarVar("FILIPENSES_SEH") : pegarVar("FILIPENSES");
-  if(nome==="Colossenses") d = seh ? pegarVar("COLOSSENSES_SEH") : pegarVar("COLOSSENSES");
-  if(nome==="1 Tessalonicenses") d = seh ? pegarVar("PRIMEIRO_TESSALONICENSES_SEH") : pegarVar("PRIMEIRO_TESSALONICENSES");
-  if(nome==="2 Tessalonicenses") d = seh ? pegarVar("SEGUNDO_TESSALONICENSES_SEH") : pegarVar("SEGUNDO_TESSALONICENSES");
-  if(nome==="1 Timóteo") d = seh ? pegarVar("PRIMEIRO_TIMOTEO_SEH") : pegarVar("PRIMEIRO_TIMOTEO");
-  if(nome==="2 Timóteo") d = seh ? pegarVar("SEGUNDO_TIMOTEO_SEH") : pegarVar("SEGUNDO_TIMOTEO");
-  if(nome==="Tito") d = seh ? pegarVar("TITO_SEH") : pegarVar("TITO");
-  if(nome==="Filemom") d = seh ? pegarVar("FILEMON_SEH") : pegarVar("FILEMON");
-  if(nome==="Hebreus") d = seh ? pegarVar("HEBREUS_SEH") : pegarVar("HEBREUS");
-  if(nome==="Tiago") d = seh ? pegarVar("TIAGO_SEH") : pegarVar("TIAGO");
-  if(nome==="1 Pedro") d = seh ? pegarVar("PRIMEIRO_PEDRO_SEH") : pegarVar("PRIMEIRO_PEDRO");
-  if(nome==="2 Pedro") d = seh ? pegarVar("SEGUNDO_PEDRO_SEH") : pegarVar("SEGUNDO_PEDRO");
-  if(nome==="1 João") d = seh ? pegarVar("PRIMEIRO_JOAO_SEH") : pegarVar("PRIMEIRO_JOAO");
-  if(nome==="2 João") d = seh ? pegarVar("SEGUNDO_JOAO_SEH") : pegarVar("SEGUNDO_JOAO");
-  if(nome==="3 João") d = seh ? pegarVar("TERCEIRO_JOAO_SEH") : pegarVar("TERCEIRO_JOAO");
-  if(nome==="Judas") d = seh ? pegarVar("JUDAS_SEH") : pegarVar("JUDAS");
-  if(nome==="Apocalipse") d = seh ? pegarVar("APOCALIPSE_SEH") : pegarVar("APOCALIPSE");
+  if(nome==="Malaquias") d = seh ? (typeof MALAQUIAS_SEH!=="undefined"?MALAQUIAS_SEH:null) : (typeof MALAQUIAS!=="undefined"?MALAQUIAS:null);
+  if(nome==="Mateus") d = seh ? (typeof MATEUS_SEH!=="undefined"?MATEUS_SEH:null) : (typeof MATEUS!=="undefined"?MATEUS:null);
+  if(nome==="Marcos") d = seh ? (typeof MARCOS_SEH!=="undefined"?MARCOS_SEH:null) : (typeof MARCOS!=="undefined"?MARCOS:null);
+  if(nome==="Lucas") d = seh ? (typeof LUCAS_SEH!=="undefined"?LUCAS_SEH:null) : (typeof LUCAS!=="undefined"?LUCAS:null);
+  if(nome==="João") d = seh ? (typeof JOAO_SEH!=="undefined"?JOAO_SEH:null) : (typeof JOAO!=="undefined"?JOAO:null);
+  if(nome==="Atos") d = seh ? (typeof ATOS_SEH!=="undefined"?ATOS_SEH:null) : (typeof ATOS!=="undefined"?ATOS:null);
+  if(nome==="Romanos") d = seh ? (typeof ROMANOS_SEH!=="undefined"?ROMANOS_SEH:null) : (typeof ROMANOS!=="undefined"?ROMANOS:null);
+  if(nome==="1 Coríntios") d = seh ? (typeof PRIMEIRO_CORINTIOS_SEH!=="undefined"?PRIMEIRO_CORINTIOS_SEH:null) : (typeof PRIMEIRO_CORINTIOS!=="undefined"?PRIMEIRO_CORINTIOS:null);
+  if(nome==="2 Coríntios") d = seh ? (typeof SEGUNDO_CORINTIOS_SEH!=="undefined"?SEGUNDO_CORINTIOS_SEH:null) : (typeof SEGUNDO_CORINTIOS!=="undefined"?SEGUNDO_CORINTIOS:null);
+  if(nome==="Gálatas") d = seh ? (typeof GALATAS_SEH!=="undefined"?GALATAS_SEH:null) : (typeof GALATAS!=="undefined"?GALATAS:null);
+  if(nome==="Efésios") d = seh ? (typeof EFESIOS_SEH!=="undefined"?EFESIOS_SEH:null) : (typeof EFESIOS!=="undefined"?EFESIOS:null);
+  if(nome==="Filipenses") d = seh ? (typeof FILIPENSES_SEH!=="undefined"?FILIPENSES_SEH:null) : (typeof FILIPENSES!=="undefined"?FILIPENSES:null);
+  if(nome==="Colossenses") d = seh ? (typeof COLOSSENSES_SEH!=="undefined"?COLOSSENSES_SEH:null) : (typeof COLOSSENSES!=="undefined"?COLOSSENSES:null);
+  if(nome==="1 Tessalonicenses") d = seh ? (typeof PRIMEIRO_TESSALONICENSES_SEH!=="undefined"?PRIMEIRO_TESSALONICENSES_SEH:null) : (typeof PRIMEIRO_TESSALONICENSES!=="undefined"?PRIMEIRO_TESSALONICENSES:null);
+  if(nome==="2 Tessalonicenses") d = seh ? (typeof SEGUNDO_TESSALONICENSES_SEH!=="undefined"?SEGUNDO_TESSALONICENSES_SEH:null) : (typeof SEGUNDO_TESSALONICENSES!=="undefined"?SEGUNDO_TESSALONICENSES:null);
+  if(nome==="1 Timóteo") d = seh ? (typeof PRIMEIRO_TIMOTEO_SEH!=="undefined"?PRIMEIRO_TIMOTEO_SEH:null) : (typeof PRIMEIRO_TIMOTEO!=="undefined"?PRIMEIRO_TIMOTEO:null);
+  if(nome==="2 Timóteo") d = seh ? (typeof SEGUNDO_TIMOTEO_SEH!=="undefined"?SEGUNDO_TIMOTEO_SEH:null) : (typeof SEGUNDO_TIMOTEO!=="undefined"?SEGUNDO_TIMOTEO:null);
+  if(nome==="Tito") d = seh ? (typeof TITO_SEH!=="undefined"?TITO_SEH:null) : (typeof TITO!=="undefined"?TITO:null);
+  if(nome==="Filemom") d = seh ? (typeof FILEMON_SEH!=="undefined"?FILEMON_SEH:null) : (typeof FILEMON!=="undefined"?FILEMON:null);
+  if(nome==="Hebreus") d = seh ? (typeof HEBREUS_SEH!=="undefined"?HEBREUS_SEH:null) : (typeof HEBREUS!=="undefined"?HEBREUS:null);
+  if(nome==="Tiago") d = seh ? (typeof TIAGO_SEH!=="undefined"?TIAGO_SEH:null) : (typeof TIAGO!=="undefined"?TIAGO:null);
+  if(nome==="1 Pedro") d = seh ? (typeof PRIMEIRO_PEDRO_SEH!=="undefined"?PRIMEIRO_PEDRO_SEH:null) : (typeof PRIMEIRO_PEDRO!=="undefined"?PRIMEIRO_PEDRO:null);
+  if(nome==="2 Pedro") d = seh ? (typeof SEGUNDO_PEDRO_SEH!=="undefined"?SEGUNDO_PEDRO_SEH:null) : (typeof SEGUNDO_PEDRO!=="undefined"?SEGUNDO_PEDRO:null);
+  if(nome==="1 João") d = seh ? (typeof PRIMEIRO_JOAO_SEH!=="undefined"?PRIMEIRO_JOAO_SEH:null) : (typeof PRIMEIRO_JOAO!=="undefined"?PRIMEIRO_JOAO:null);
+  if(nome==="2 João") d = seh ? (typeof SEGUNDO_JOAO_SEH!=="undefined"?SEGUNDO_JOAO_SEH:null) : (typeof SEGUNDO_JOAO!=="undefined"?SEGUNDO_JOAO:null);
+  if(nome==="3 João") d = seh ? (typeof TERCEIRO_JOAO_SEH!=="undefined"?TERCEIRO_JOAO_SEH:null) : (typeof TERCEIRO_JOAO!=="undefined"?TERCEIRO_JOAO:null);
+  if(nome==="Judas") d = seh ? (typeof JUDAS_SEH!=="undefined"?JUDAS_SEH:null) : (typeof JUDAS!=="undefined"?JUDAS:null);
+  if(nome==="Apocalipse") d = seh ? (typeof APOCALIPSE_SEH!=="undefined"?APOCALIPSE_SEH:null) : (typeof APOCALIPSE!=="undefined"?APOCALIPSE:null);
   if(!d) return null;
   if(d.capitulos) return d;
   let caps = {};
@@ -194,7 +186,6 @@ let dicionario = [
 
 function mostrar(html, tit){
   let btnVoltar = historico.length > 0 ? `<button onclick="voltar()" style="padding:10px 16px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold">◀ Voltar</button>` : `<span></span>`;
-  // VERSÕES em cima SÓ no capítulo: Gênesis 1, João 3, Salmos 23, Apocalipse 19...
   let ehCapitulo = /\d+$/.test(tit) && tit !== "BÍBLIA";
   let btnVersoesTopo = ehCapitulo ? `<button onclick="trocarVersao(versaoAtual==='POR'?'SEH':'POR')" title="Trocar versão" style="width:1cm;height:1cm;min-width:1cm;min-height:1cm;padding:0;border:0;border-radius:8px;background:#0f3d2e;color:#fff;font-size:11px;font-weight:bold;line-height:1">${versaoAtual}</button>` : ``;
   let topo = (historico.length > 0 || ehCapitulo) ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">${btnVoltar}${btnVersoesTopo}</div>` : ``;
@@ -208,7 +199,6 @@ function voltar(){
   let f = historico.pop();
   if(f) ir(f); else inicio();
 }
-
 function setAba(aba){
   let nav = document.getElementById('bottomNav');
   if(nav) nav.style.display = 'flex';
@@ -218,15 +208,12 @@ function setAba(aba){
   if(aba==='dicionario'){ let b=document.getElementById('abaDicionario'); if(b) b.classList.add('ativo'); historico=[]; menuDicionario(); }
   if(aba==='favoritos'){ let b=document.getElementById('abaFavoritos'); if(b) b.classList.add('ativo'); historico=[]; menuFavoritos(); }
 }
-
 function inicio(){
   const nav = document.getElementById('bottomNav');
   if(nav) nav.style.display = 'flex';
   setAba('biblia');
 }
-
 let capsPorLivro = {"Gênesis":50,"Êxodo":40,"Levítico":27,"Números":36,"Deuteronómio":34,"Josué":24,"Juízes":21,"Rute":4,"1 Samuel":31,"2 Samuel":24,"1 Reis":22,"2 Reis":25,"1 Crónicas":29,"2 Crónicas":36,"Esdras":10,"Neemias":13,"Ester":10,"Jó":42,"Salmos":150,"Provérbios":31,"Eclesiastes":12,"Cânticos":8,"Isaías":66,"Jeremias":52,"Lamentações":5,"Ezequiel":48,"Daniel":12,"Oseias":14,"Joel":3,"Amós":9,"Obadias":1,"Jonas":4,"Miqueias":7,"Naum":3,"Habacuque":3,"Sofonias":3,"Ageu":2,"Zacarias":14,"Malaquias":4,"Mateus":28,"Marcos":16,"Lucas":24,"João":21,"Atos":28,"Romanos":16,"1 Coríntios":16,"2 Coríntios":13,"Gálatas":6,"Efésios":6,"Filipenses":4,"Colossenses":4,"1 Tessalonicenses":5,"2 Tessalonicenses":3,"1 Timóteo":6,"2 Timóteo":4,"Tito":3,"Filemom":1,"Hebreus":13,"Tiago":5,"1 Pedro":5,"2 Pedro":3,"1 João":5,"2 João":1,"3 João":1,"Judas":1,"Apocalipse":22};
-
 function atualizarCaps(){
   let livro = document.getElementById("selLivro").value;
   let sel = document.getElementById("selCap");
@@ -238,7 +225,6 @@ function atualizarCaps(){
   for(let i=1;i<=total;i++) h += `<option value="${i}">${i}</option>`;
   sel.innerHTML = h;
 }
-
 function menuBiblia(){
   let todos = [...livrosAntigo, ...livrosNovo];
   let opLivros = todos.map(l=>`<option value="${l}">${l}</option>`).join("");
@@ -258,7 +244,6 @@ function menuBiblia(){
   `,"BÍBLIA");
   atualizarCaps();
 }
-
 function lerSelecionado(){
   let livro = document.getElementById("selLivro").value;
   let cap = parseInt(document.getElementById("selCap").value);
@@ -266,7 +251,6 @@ function lerSelecionado(){
   if(!l){ mostrar(`<p>O livro de ${livro} ainda está a ser digitado. Volta em breve.</p>`, livro); return; }
   ir(()=>mostraCapitulo(livro, cap));
 }
-
 function pesqBiblia(v){
   if(!v || v.length < 3){ let el=document.getElementById("resPesq"); if(el) el.innerHTML=""; return; }
   let achados = [];
@@ -282,7 +266,6 @@ function pesqBiblia(v){
   });
   let el=document.getElementById("resPesq"); if(el) el.innerHTML = achados.length ? achados.join("") : "<p>Nenhum resultado.</p>";
 }
-
 function listaLivros(tipo){
   let lista = tipo === 'Antigo' ? livrosAntigo : livrosNovo;
   let h = lista.map(l=>{
@@ -291,7 +274,6 @@ function listaLivros(tipo){
   }).join("");
   mostrar(h, tipo === 'Antigo' ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO");
 }
-
 function listaCapitulos(livro){
   let l = getLivro(livro);
   if(!l){ mostrar(`<p>Erro: ${livro} não carregou.</p>`, livro); return; }
@@ -303,19 +285,16 @@ function listaCapitulos(livro){
   if(total===0) h += "<p>Ainda sem capítulos.</p>";
   mostrar(h, livro.toUpperCase());
 }
-
 let versosAtual = [];
 let capAtual = 1;
 let livroAtual = "Gênesis";
 let versoAtual = 1;
-
 function togglePainelOpcoes() {
   const painel = document.getElementById('painelOpcoes');
   if (painel) {
     painel.style.display = (painel.style.display === 'none' || painel.style.display === '') ? 'block' : 'none';
   }
 }
-
 function mostraCapitulo(livro, n){
   let versos = getVersos(livro, n);
   if(!versos){ mostrar("Capítulo ainda não disponível.", `${livro} ${n}`); return; }
@@ -349,7 +328,6 @@ function mostraCapitulo(livro, n){
   let h = `<h2>${livro} ${n}</h2>${topoIcones}<div style="${estiloLeitura};padding:6px;border-radius:10px">${corpo}</div>`;
   mostrar(h, `${livro} ${n}`);
 }
-
 let cores = ["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
 let marcacoes = JSON.parse(localStorage.getItem("marcacoes") || "{}");
 let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
@@ -357,7 +335,6 @@ let configLeitura = JSON.parse(localStorage.getItem("configLeitura") || '{"fonte
 let fontes = ["Arial","Georgia","Times New Roman","Verdana","Courier New","Tahoma","Trebuchet MS","Palatino","Comic Sans MS","Impact"];
 let coresTexto = ["#000000","#0f3d2e","#1a237e","#4a148c","#b71c1c","#e65100","#33691e","#5d4037","#37474f","#6a1b9a"];
 let coresFundo = ["#ffffff","#fdf6e9","#fff9c4","#e8f5e9","#e3f2fd"];
-
 function salvarConfig(){ localStorage.setItem("configLeitura", JSON.stringify(configLeitura)); }
 function mudarFonte(f){ configLeitura.fonte=f; salvarConfig(); mostrarUmVersiculo(); }
 function mudarTamanho(v){ configLeitura.tamanho=parseInt(v); salvarConfig(); mostrarUmVersiculo(); }
@@ -413,11 +390,7 @@ function alternarFavorito(){ let chave = chaveVersiculo(); if(favoritos.includes
 function versoProximo(){ if(versoAtual < versosAtual.length){ versoAtual++; mostrarUmVersiculo(); } }
 function versoAnterior(){ if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); } }
 function sairZoom(){ mostraCapitulo(livroAtual, capAtual); }
-
-// MENU 1 - LISTA DE HINOS - HINARIO O CANTICO DA NOIVA
-function menuHarpa(){
-  mostrarListaHinos();
-}
+function menuHarpa(){ mostrarListaHinos(); }
 function mostrarListaHinos(){
   let ordenados = [...hinario].sort((a,b)=> (a.t||"").localeCompare(b.t||"", "pt"));
   let lista = ordenados.map(x=>`<div class="hino-item" onclick="ir(()=>mostrarLetraHino(${x.n}))">${x.t}</div>`).join("");
@@ -449,8 +422,6 @@ function filtrarHinos(v){
   if(el) el.innerHTML = f.map(x=>`<div class="hino-item" onclick="ir(()=>mostrarLetraHino(${x.n}))">${x.t}</div>`).join("");
 }
 function pesqHarpa(v){ filtrarHinos(v); }
-
-// MENU 2 - LETRA DO HINO
 function formatarLetraHinario(texto, tituloHino){
   if(!texto) return "";
   let titulo = (tituloHino||"").toUpperCase();
@@ -497,7 +468,6 @@ function mostrarLetraHino(n){
 }
 function verHino(n){ mostrarLetraHino(n); }
 function formatarHino(texto){ return formatarLetraHinario(texto); }
-
 function menuDicionario(){
   let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
   mostrar(h, "3. DICIONARIO BIBLICO");
@@ -515,8 +485,6 @@ function modoZoom(){
   const novo = atual >= 28 ? 18 : atual + 4;
   el.style.fontSize = novo + 'px';
 }
-
-// VERSÕES - POR / SEH
 function menuVersoes(){
   mostrar(`
     <h3>Versões da Bíblia</h3>
@@ -539,5 +507,4 @@ function trocarVersao(v){
     menuBiblia();
   }
 }
-
 setTimeout(()=>{ inicio(); }, 6000);
