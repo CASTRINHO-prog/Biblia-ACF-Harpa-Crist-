@@ -1,4 +1,4 @@
-let AGEU = {
+const AGEU = {
   nome: "Ageu",
   prefacio: "",
   capitulos: {
