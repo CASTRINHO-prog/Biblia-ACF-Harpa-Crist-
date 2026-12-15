@@ -1,4 +1,4 @@
-let JONAS = {
+const JONAS = {
   nome: "Jonas",
   prefacio: "Jonas foge da ordem de Deus, é engolido por um grande peixe, ora, e depois prega em Nínive. A cidade se arrepende e Deus mostra a sua misericórdia, maior que o juízo."
   capitulos: {
