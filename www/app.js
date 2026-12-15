@@ -499,17 +499,30 @@ function pesqHarpa(v){ filtrarHinos(v); }
 // MENU 2 - LETRA DO HINO
 // Regra: Titulo em Bold, palavra Refrao em Bold, conteudo do Refrao em Italico
 // Sem numeracao, estrofes coladas, 1 linha vazia a separar, manter maiusculas
-function formatarLetraHinario(texto){
+function formatarLetraHinario(texto, tituloHino){
   if(!texto) return "";
   let linhas = String(texto).split("\n");
   let html = "";
   let noRefrao = false;
+
+  // Regra especial TERRA FELIZ: estrofes 2, 4, 6 em itálico
+  if((tituloHino||"").toUpperCase() === "TERRA FELIZ"){
+    let blocos = String(texto).split("\n\n");
+    return blocos.map((bloco, idx)=>{
+      let linhasBloco = bloco.split("\n").map(l=>l.trim()).filter(l=>l!=="").join("\n");
+      let ehItalico = (idx === 1 || idx === 3 || idx === 5);
+      if(ehItalico){
+        return linhasBloco.split("\n").map(l=>`<span class="linha-refrao">${l}</span>`).join("\n");
+      } else {
+        return linhasBloco;
+      }
+    }).join("\n\n");
+  }
+
   linhas.forEach(l=>{
     let t = l.trim();
     if(t === ""){ html += "\n"; noRefrao = false; return; }
-    // Remove numeracao de estrofe se vier no dado, ex: 1. ou 1)
     t = t.replace(/^\d+[\.\)]\s*/, "");
-    // Converte palavra coro para Refrao
     if(/^coro[:\s]*$/i.test(t) || /^refr[aã]o[:\s]*$/i.test(t)){
       html += `<span class="palavra-refrao">Refrão</span>\n`;
       noRefrao = true;
@@ -523,10 +536,11 @@ function formatarLetraHinario(texto){
   });
   return html.trim();
 }
+
 function mostrarLetraHino(n){
   let x = hinario.find(a=>a.n===n);
   if(!x){ mostrar("<p>Hino não encontrado.</p>","Hinário"); return; }
-  let letra = formatarLetraHinario(x.l);
+  let letra = formatarLetraHinario(x.l, x.t);
   let html = `
     <div class="letra-hino"><span class="titulo-hino">${x.t}</span>\n\n${letra}</div>
   `;
