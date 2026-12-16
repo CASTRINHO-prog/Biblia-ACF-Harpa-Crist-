@@ -1,4 +1,4 @@
-let NAUM = {
+const NAUM = {
   nome: "Naum",
   prefacio: "Naum profetiza a queda de Nínive. Deus é tardio em irar-se, mas não tem o culpado por inocente. É fortaleza no dia da angústia para os que nele confiam."
   capitulos: {
