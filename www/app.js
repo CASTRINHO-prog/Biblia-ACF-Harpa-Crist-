@@ -249,7 +249,15 @@ function setAba(aba){
   document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.remove('ativo'));
   if(aba==='biblia'){ let b=document.getElementById('abaBiblia'); if(b) b.classList.add('ativo'); historico=[]; menuBiblia(); }
   if(aba==='harpa'){ let b=document.getElementById('abaHarpa'); if(b) b.classList.add('ativo'); historico=[()=>menuHarpa()]; menuHarpa(); }
-  if(aba==='dicionario'){ let b=document.getElementById('abaDicionario'); if(b) b.classList.add('ativo'); historico=[]; menuDicionario(); }
+  if(aba=='branham'){
+  document.getElementById('tela').innerHTML = `
+    <div style="text-align:center;padding:14px">
+      <img src="branham.png" style="width:180px;border-radius:12px;">
+      <h2>William Marrion Branham</h2>
+      <p>1909 - 1965<br>O profeta da Coluna de Fogo</p>
+    </div>`;
+  return;
+  }
   if(aba==='favoritos'){ let b=document.getElementById('abaFavoritos'); if(b) b.classList.add('ativo'); historico=[]; menuFavoritos(); }
 }
 function inicio(){
