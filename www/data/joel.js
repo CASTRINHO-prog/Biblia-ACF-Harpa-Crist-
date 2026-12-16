@@ -1,6 +1,6 @@
 const JOEL = {
   nome: "Joel",
-  prefacio: "Joel anuncia o dia do SENHOR e chama o povo ao arrependimento. Promete o derramamento do Espírito sobre toda a carne e o livramento para todo aquele que invocar o nome do SENHOR."
+  prefacio: "Joel anuncia o dia do SENHOR e chama o povo ao arrependimento. Promete o derramamento do Espírito sobre toda a carne e o livramento para todo aquele que invocar o nome do SENHOR.",
   capitulos: {
     "1": {
       cabecalhos: [{titulo: "A praga dos gafanhotos", verso: 1}],
