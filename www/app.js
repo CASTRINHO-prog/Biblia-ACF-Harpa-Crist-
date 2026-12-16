@@ -242,6 +242,22 @@ function abrirTemaBranham(id){
     html += tr.referencia;
     html += '</div></div>';
   }
+  // VER TAMBEM
+if(tema.verTambem){
+  html += '<div style="font-size:16px;';
+  html += 'font-weight:bold;margin:20px 0 8px 0">';
+  html += 'Ver também:</div>';
+
+  for(let k=0;k<tema.verTambem.length;k++){
+    html += '<div style="background:#fff;';
+    html += 'border:1px solid #ddd;';
+    html += 'border-radius:12px;padding:12px;';
+    html += 'margin-bottom:8px;font-size:15px;';
+    html += 'line-height:1.5">';
+    html += tema.verTambem[k];
+    html += '</div>';
+  }
+}
 
   document.getElementById('tela')
     .innerHTML = html;
