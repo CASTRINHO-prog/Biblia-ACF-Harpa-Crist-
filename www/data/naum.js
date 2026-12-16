@@ -1,6 +1,6 @@
 const NAUM = {
   nome: "Naum",
-  prefacio: "Naum profetiza a queda de Nínive. Deus é tardio em irar-se, mas não tem o culpado por inocente. É fortaleza no dia da angústia para os que nele confiam."
+  prefacio: "Naum profetiza a queda de Nínive. Deus é tardio em irar-se, mas não tem o culpado por inocente. É fortaleza no dia da angústia para os que nele confiam.",
   capitulos: {
     "1": {
       cabecalhos: [{titulo: "A ira de Deus contra Nínive", verso: 1}],
