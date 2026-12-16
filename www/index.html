@@ -29,6 +29,7 @@ button{cursor:pointer}
 #bottomNav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0f3d2e}
 #bottomNav button{flex:1;padding:14px 4px;border:0;background:transparent;color:#fff;font-size:13px;font-weight:bold}
 #bottomNav button.ativo{background:#d4a017;color:#000}
+#bottomNav button .aba-img{width:32px;height:32px;object-fit:contain;display:block;margin:0 auto 2px auto}
 
 /* HINARIO - HINARIO O CANTICO DA NOIVA */
 .hinario-titulo{font-size:20px;font-weight:normal;color:#0f3d2e;text-align:center;margin-bottom:6px}
@@ -68,7 +69,7 @@ button{cursor:pointer}
 <div id="bottomNav" style="display:none">
   <button id="abaBiblia" onclick="setAba('biblia')">📖 Bíblia</button>
   <button id="abaHarpa" onclick="setAba('harpa')">🎵 Hinário</button>
-  <button id="abaDicionario" onclick="setAba('dicionario')">📚 Dicionário</button>
+  <button id="abaBranham" onclick="setAba('branham')"><img src="branham.png" class="aba-img" alt="Branham">Branham</button>
   <button id="abaFavoritos" onclick="setAba('favoritos')">⭐ Favoritos</button>
 </div>
 
