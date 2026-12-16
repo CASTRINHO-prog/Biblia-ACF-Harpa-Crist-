@@ -131,35 +131,70 @@ function getVersos(nome, cap){
 let temaBranhamAberto = null;
 
 function telaBranham(){
-  document.getElementById('titulo').innerText = "BRANHAM";
-  let html = `
-    <div style="text-align:center;padding:10px 0 16px 0">
-      <div style="font-size:28px;font-weight:bold;color:#0f3d2e;line-height:1.1">O que o irmão<br>Branham diz sobre...</div>
-    </div>
+  document.getElementById('titulo')
+    .innerText = "BRANHAM";
 
-    <div style="background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:14px;font-size:15px;line-height:1.5">
-      Aqui encontras o que o irmão Branham disse sobre vários temas, com trechos das mensagens e a referência de cada sermão. Toca num tema para ler.
-    </div>
+  let html = "";
+  html += '<div style="text-align:center;';
+  html += 'padding:10px 0 16px 0">';
+  html += '<div style="font-size:28px;';
+  html += 'font-weight:bold;color:#0f3d2e;';
+  html += 'line-height:1.1">';
+  html += 'O que o irmão<br>Branham diz sobre...';
+  html += '</div></div>';
 
-    <div style="font-size:16px;font-weight:bold;margin:14px 0 8px 0">Escolha um tema</div>
+  html += '<div style="background:#f7f7f7;';
+  html += 'border-radius:12px;padding:14px;';
+  html += 'margin-bottom:14px;font-size:15px;';
+  html += 'line-height:1.5">';
+  html += 'Aqui encontras o que o irmão Branham ';
+  html += 'disse sobre vários temas, com trechos ';
+  html += 'das mensagens e a referência de cada sermão. ';
+  html += 'Toca num tema para ler.';
+  html += '</div>';
 
-    <input id="pesquisaBranham" oninput="filtrarTemasBranham(this.value)" placeholder="Pesquise aqui..." style="margin-bottom:12px">
+  html += '<div style="font-size:16px;';
+  html += 'font-weight:bold;margin:14px 0 8px 0">';
+  html += 'Escolha um tema</div>';
 
-    <div id="listaTemasBranham"></div>
-  `;
+  html += '<input id="pesquisaBranham" ';
+  html += 'oninput="filtrarTemasBranham(this.value)" ';
+  html += 'placeholder="Pesquise aqui..." ';
+  html += 'style="margin-bottom:12px">';
+
+  html += '<div id="listaTemasBranham"></div>';
+
   document.getElementById('tela').innerHTML = html;
   listarTemasBranham("");
 }
 
 function listarTemasBranham(filtro){
-  let lista = TEMAS_BRANHAM.filter(t => t.titulo.toLowerCase().includes(filtro.toLowerCase()));
+  let lista = TEMAS_BRANHAM.filter(function(t){
+    return t.titulo.toLowerCase()
+      .includes(filtro.toLowerCase());
+  });
+
+  let el = document
+    .getElementById('listaTemasBranham');
+
   if(lista.length === 0){
-    document.getElementById('listaTemasBranham').innerHTML = "<div style='text-align:center;color:#777;padding:20px'>Nenhum tema encontrado.</div>";
+    el.innerHTML = "<div style='text-align:center;";
+    el.innerHTML += "color:#777;padding:20px'>";
+    el.innerHTML += "Nenhum tema encontrado.</div>";
     return;
   }
-  document.getElementById('listaTemasBranham').innerHTML = lista.map(t => `
-    <div class="card" onclick="abrirTemaBranham('${t.id}')" style="font-weight:bold;font-size:17px">${t.titulo} <span style="float:right;color:#0f3d2e">›</span></div>
-  `).join('');
+
+  let out = "";
+  for(let i=0;i<lista.length;i++){
+    let t = lista[i];
+    out += '<div class="card" ';
+    out += 'onclick="abrirTemaBranham(\''+t.id+'\')" ';
+    out += 'style="font-weight:bold;font-size:17px">';
+    out += t.titulo;
+    out += ' <span style="float:right;';
+    out += 'color:#0f3d2e">›</span></div>';
+  }
+  el.innerHTML = out;
 }
 
 function filtrarTemasBranham(valor){
@@ -167,23 +202,49 @@ function filtrarTemasBranham(valor){
 }
 
 function abrirTemaBranham(id){
-  let tema = TEMAS_BRANHAM.find(t => t.id === id);
+  let tema = null;
+  for(let i=0;i<TEMAS_BRANHAM.length;i++){
+    if(TEMAS_BRANHAM[i].id === id){
+      tema = TEMAS_BRANHAM[i];
+    }
+  }
   if(!tema) return;
-  document.getElementById('titulo').innerText = "BRANHAM";
-  let html = `
-    <div class="letra-topo">
-      <button class="btn-voltar" onclick="telaBranham()">← Voltar</button>
-    </div>
-    <div style="font-size:22px;font-weight:bold;color:#0f3d2e;margin-bottom:16px">${tema.titulo}</div>
-    ${tema.trechos.map(tr => `
-      <div style="background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:12px">
-        <div style="font-size:16px;line-height:1.6;white-space:pre-line">${tr.texto}</div>
-        <hr style="border:0;border-top:1px solid #ddd;margin:12px 0">
-        <div style="font-size:13px;color:#777;font-style:italic">${tr.referencia}</div>
-      </div>
-    `).join('')}
-  `;
-  document.getElementById('tela').innerHTML = html;
+
+  document.getElementById('titulo')
+    .innerText = "BRANHAM";
+
+  let html = "";
+  html += '<div class="letra-topo">';
+  html += '<button class="btn-voltar" ';
+  html += 'onclick="telaBranham()">← Voltar</button>';
+  html += '</div>';
+
+  html += '<div style="font-size:22px;';
+  html += 'font-weight:bold;color:#0f3d2e;';
+  html += 'margin-bottom:16px">';
+  html += tema.titulo;
+  html += '</div>';
+
+  for(let j=0;j<tema.trechos.length;j++){
+    let tr = tema.trechos[j];
+    html += '<div style="background:#f7f7f7;';
+    html += 'border-radius:12px;padding:14px;';
+    html += 'margin-bottom:12px">';
+    html += '<div style="font-size:16px;';
+    html += 'line-height:1.6;white-space:pre-line">';
+    html += tr.texto;
+    html += '</div>';
+    html += '<hr style="border:0;';
+    html += 'border-top:1px solid #ddd;';
+    html += 'margin:12px 0">';
+    html += '<div style="font-size:13px;';
+    html += 'color:#777;font-style:italic">';
+    html += tr.referencia;
+    html += '</div></div>';
+  }
+
+  document.getElementById('tela')
+    .innerHTML = html;
   window.scrollTo(0,0);
 }
 
