@@ -1,6 +1,6 @@
 let OBADIAS = {
   nome: "Obadias",
-  prefacio: "Obadias é o menor livro do Antigo Testamento. Profetiza o julgamento de Edom pela sua violência contra Jacó, e anuncia que o reino será do SENHOR."
+  prefacio: "Obadias é o menor livro do Antigo Testamento. Profetiza o julgamento de Edom pela sua violência contra Jacó, e anuncia que o reino será do SENHOR.",
   capitulos: {
     "1": {
       cabecalhos: [{titulo: "A destruição de Edom", verso: 1}],
