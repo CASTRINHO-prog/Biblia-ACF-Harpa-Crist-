@@ -127,72 +127,47 @@ function getVersos(nome, cap){
   return l.capitulos[cap].versos || null;
 }
 
-// ===== ABA BRANHAM - NOVA =====
+// ===== ABA BRANHAM - CORRIGIDA =====
 let temaBranhamAberto = null;
 
 function telaBranham(){
-  document.getElementById('titulo')
-    .innerText = "BRANHAM";
-
+  document.getElementById('titulo').innerText = "BRANHAM";
   let html = "";
-  html += '<div style="text-align:center;';
-  html += 'padding:10px 0 16px 0">';
-  html += '<div style="font-size:28px;';
-  html += 'font-weight:bold;color:#0f3d2e;';
-  html += 'line-height:1.1">';
+  html += '<div style="text-align:center;padding:10px 0 6px 0">';
+  html += '<img src="branham.png" style="width:180px;border-radius:12px;">';
+  html += '<h2 style="margin:10px 0 4px 0">William Marrion Branham</h2>';
+  html += '<p style="margin:0;color:#555">1909 - 1965<br>O profeta da Coluna de Fogo</p>';
+  html += '</div>';
+  html += '<div style="text-align:center;padding:10px 0 16px 0">';
+  html += '<div style="font-size:28px;font-weight:bold;color:#0f3d2e;line-height:1.1">';
   html += 'O que o irmão<br>Branham diz sobre...';
   html += '</div></div>';
-
-  html += '<div style="background:#f7f7f7;';
-  html += 'border-radius:12px;padding:14px;';
-  html += 'margin-bottom:14px;font-size:15px;';
-  html += 'line-height:1.5">';
-  html += 'Aqui encontras o que o irmão Branham ';
-  html += 'disse sobre vários temas, com trechos ';
-  html += 'das mensagens e a referência de cada sermão. ';
-  html += 'Toca num tema para ler.';
+  html += '<div style="background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:14px;font-size:15px;line-height:1.5">';
+  html += 'Aqui encontras o que o irmão Branham disse sobre vários temas, com trechos das mensagens e a referência de cada sermão. Toca num tema para ler.';
   html += '</div>';
-
-  html += '<div style="font-size:16px;';
-  html += 'font-weight:bold;margin:14px 0 8px 0">';
-  html += 'Escolha um tema</div>';
-
-  html += '<input id="pesquisaBranham" ';
-  html += 'oninput="filtrarTemasBranham(this.value)" ';
-  html += 'placeholder="Pesquise aqui..." ';
-  html += 'style="margin-bottom:12px">';
-
+  html += '<div style="font-size:16px;font-weight:bold;margin:14px 0 8px 0">Escolha um tema</div>';
+  html += '<input id="pesquisaBranham" oninput="filtrarTemasBranham(this.value)" placeholder="Pesquise aqui..." style="margin-bottom:12px">';
   html += '<div id="listaTemasBranham"></div>';
-
   document.getElementById('tela').innerHTML = html;
   listarTemasBranham("");
 }
 
 function listarTemasBranham(filtro){
-  let lista = TEMAS_BRANHAM.filter(function(t){
-    return t.titulo.toLowerCase()
-      .includes(filtro.toLowerCase());
+  let lista = (typeof TEMAS_BRANHAM !== "undefined" ? TEMAS_BRANHAM : []).filter(function(t){
+    return t.titulo.toLowerCase().includes(filtro.toLowerCase());
   });
-
-  let el = document
-    .getElementById('listaTemasBranham');
-
+  let el = document.getElementById('listaTemasBranham');
+  if(!el) return;
   if(lista.length === 0){
-    el.innerHTML = "<div style='text-align:center;";
-    el.innerHTML += "color:#777;padding:20px'>";
-    el.innerHTML += "Nenhum tema encontrado.</div>";
+    el.innerHTML = "<div style='text-align:center;color:#777;padding:20px'>Nenhum tema encontrado.</div>";
     return;
   }
-
   let out = "";
   for(let i=0;i<lista.length;i++){
     let t = lista[i];
-    out += '<div class="card" ';
-    out += 'onclick="abrirTemaBranham(\''+t.id+'\')" ';
-    out += 'style="font-weight:bold;font-size:17px">';
+    out += '<div class="card" onclick="abrirTemaBranham(\''+t.id+'\')" style="font-weight:bold;font-size:17px">';
     out += t.titulo;
-    out += ' <span style="float:right;';
-    out += 'color:#0f3d2e">›</span></div>';
+    out += ' <span style="float:right;color:#0f3d2e">›</span></div>';
   }
   el.innerHTML = out;
 }
@@ -204,63 +179,37 @@ function filtrarTemasBranham(valor){
 function abrirTemaBranham(id){
   let tema = null;
   for(let i=0;i<TEMAS_BRANHAM.length;i++){
-    if(TEMAS_BRANHAM[i].id === id){
-      tema = TEMAS_BRANHAM[i];
-    }
+    if(TEMAS_BRANHAM[i].id === id){ tema = TEMAS_BRANHAM[i]; }
   }
   if(!tema) return;
-
-  document.getElementById('titulo')
-    .innerText = "BRANHAM";
-
+  document.getElementById('titulo').innerText = "BRANHAM";
   let html = "";
   html += '<div class="letra-topo">';
-  html += '<button class="btn-voltar" ';
-  html += 'onclick="telaBranham()">← Voltar</button>';
+  html += '<button class="btn-voltar" onclick="telaBranham()">← Voltar</button>';
   html += '</div>';
-
-  html += '<div style="font-size:22px;';
-  html += 'font-weight:bold;color:#0f3d2e;';
-  html += 'margin-bottom:16px">';
+  html += '<div style="font-size:22px;font-weight:bold;color:#0f3d2e;margin-bottom:16px">';
   html += tema.titulo;
   html += '</div>';
-
   for(let j=0;j<tema.trechos.length;j++){
     let tr = tema.trechos[j];
-    html += '<div style="background:#f7f7f7;';
-    html += 'border-radius:12px;padding:14px;';
-    html += 'margin-bottom:12px">';
-    html += '<div style="font-size:16px;';
-    html += 'line-height:1.6;white-space:pre-line">';
+    html += '<div style="background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:12px">';
+    html += '<div style="font-size:16px;line-height:1.6;white-space:pre-line">';
     html += tr.texto;
     html += '</div>';
-    html += '<hr style="border:0;';
-    html += 'border-top:1px solid #ddd;';
-    html += 'margin:12px 0">';
-    html += '<div style="font-size:13px;';
-    html += 'color:#777;font-style:italic">';
+    html += '<hr style="border:0;border-top:1px solid #ddd;margin:12px 0">';
+    html += '<div style="font-size:13px;color:#777;font-style:italic">';
     html += tr.referencia;
     html += '</div></div>';
   }
-  // VER TAMBEM
-if(tema.verTambem){
-  html += '<div style="font-size:16px;';
-  html += 'font-weight:bold;margin:20px 0 8px 0">';
-  html += 'Ver também:</div>';
-
-  for(let k=0;k<tema.verTambem.length;k++){
-    html += '<div style="background:#fff;';
-    html += 'border:1px solid #ddd;';
-    html += 'border-radius:12px;padding:12px;';
-    html += 'margin-bottom:8px;font-size:15px;';
-    html += 'line-height:1.5">';
-    html += tema.verTambem[k];
-    html += '</div>';
+  if(tema.verTambem){
+    html += '<div style="font-size:16px;font-weight:bold;margin:20px 0 8px 0">Ver também:</div>';
+    for(let k=0;k<tema.verTambem.length;k++){
+      html += '<div style="background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5">';
+      html += tema.verTambem[k];
+      html += '</div>';
+    }
   }
-}
-
-  document.getElementById('tela')
-    .innerHTML = html;
+  document.getElementById('tela').innerHTML = html;
   window.scrollTo(0,0);
 }
 
@@ -286,13 +235,10 @@ function setAba(aba){
   if(aba==='biblia'){ let b=document.getElementById('abaBiblia'); if(b) b.classList.add('ativo'); historico=[]; menuBiblia(); }
   if(aba==='harpa'){ let b=document.getElementById('abaHarpa'); if(b) b.classList.add('ativo'); historico=[()=>menuHarpa()]; menuHarpa(); }
   if(aba=='branham'){
-  document.getElementById('tela').innerHTML = `
-    <div style="text-align:center;padding:14px">
-      <img src="branham.png" style="width:180px;border-radius:12px;">
-      <h2>William Marrion Branham</h2>
-      <p>1909 - 1965<br>O profeta da Coluna de Fogo</p>
-    </div>`;
-  return;
+    let b=document.getElementById('abaBranham'); if(b) b.classList.add('ativo');
+    historico=[];
+    telaBranham();
+    return;
   }
   if(aba==='favoritos'){ let b=document.getElementById('abaFavoritos'); if(b) b.classList.add('ativo'); historico=[]; menuFavoritos(); }
 }
@@ -358,7 +304,7 @@ function listaLivros(tipo){
   let lista = tipo === 'Antigo' ? livrosAntigo : livrosNovo;
   let h = lista.map(l=>{
     let ok = getLivro(l) ? "✅" : "⏳";
-    return `<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${ok} ${nomeExibir(l)}</b></div>`;
+    return `<div class="card" onclick="ir(()=>listaLivros('${l}'))"><b>${ok} ${nomeExibir(l)}</b></div>`;
   }).join("");
   mostrar(h, tipo === 'Antigo' ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO");
 }
@@ -556,11 +502,6 @@ function mostrarLetraHino(n){
 }
 function verHino(n){ mostrarLetraHino(n); }
 function formatarHino(texto){ return formatarLetraHinario(texto); }
-function menuDicionario(){
-  let h = `<input placeholder="Pesquisar palavra..." oninput="pesqDic(this.value)"> <div id="ld">` + dicionario.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join("") + `</div>`;
-  mostrar(h, "3. DICIONARIO BIBLICO");
-}
-function pesqDic(v){ let f = dicionario.filter(x=>x.palavra.toLowerCase().includes(v.toLowerCase())); let el=document.getElementById("ld"); if(el) el.innerHTML = f.map(x=>`<div class="card"><b>${x.palavra}</b><br><small>${x.categoria}</small><br>${x.definicao}<br><i>${x.versiculo}</i></div>`).join(""); }
 function menuFavoritos(){
   if(favoritos.length === 0){ mostrar("<p>Ainda não tens favoritos.</p>", "FAVORITOS"); return; }
   let h = favoritos.map(f=>`<div class="card"><b>${f}</b></div>`).join("");
