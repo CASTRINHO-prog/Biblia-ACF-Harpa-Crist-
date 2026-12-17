@@ -5,11 +5,7 @@ const TEMAS_BRANHAM = [
   titulo: "Princípios de casamento",
   trechos: [
     {
-      texto: "Vejam, Acabe reinava em—em Israel na época, ou sobre Israel, e ele foi o mais ímpio de todos os reis de Israel. Nunca houve um rei tão ímpio quanto Acabe, pois ele, tendo sido instruído e sabendo que não estava certo, falhou ao continuar desagradando a Deus em tudo que fazia. Embora possuísse um grande sistema militar, e as pessoas tivessem prosperado muito sob seu reinado, ainda assim não se pode desagradar a Deus e esperar passar impune por muito tempo.
-E então, em seu casamento, em vez de casar-se entre seu próprio povo, ele foi e se casou com uma pecadora, uma idólatra, adoração de ídolos. Ele se casou com Jezabel. E ela não era crente.
-E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve sempre se casar com crente.
-Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje.
-E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.",
+      texto: "Vejam, Acabe reinava em—em Israel na época, ou sobre Israel, e ele foi o mais ímpio de todos os reis de Israel. Nunca houve um rei tão ímpio quanto Acabe, pois ele, tendo sido instruído e sabendo que não estava certo, falhou ao continuar desagradando a Deus em tudo que fazia. Embora possuísse um grande sistema militar, e as pessoas tivessem prosperado muito sob seu reinado, ainda assim não se pode desagradar a Deus e esperar passar impune por muito tempo E então, em seu casamento, em vez de casar-se entre seu próprio povo, ele foi e se casou com uma pecadora, uma idólatra, adoração de ídolos. Ele se casou com Jezabel. E ela não era crente. E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve sempre se casar com crente. Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje. E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.",
       referencia: "Esteja Certo De Deus, § 4-8"
     },
     {
