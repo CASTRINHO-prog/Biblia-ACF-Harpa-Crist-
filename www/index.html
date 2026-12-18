@@ -61,6 +61,24 @@ button{cursor:pointer}
     <div style="font-size:17px;font-weight:bold;padding-bottom:16px">Powered by<br>Adelson De Castro</div>
   </div>
 </div>
+
+<!-- PLAYER HINO - SÓ APARECE NA LETRA DO HINO, POR CIMA DAS ABAS -->
+<div id="playerHino" style="display:none; position:fixed; left:0; right:0; bottom:60px; background:#fff; border-top:1px solid #ddd; padding:10px 12px 8px 12px; z-index:999; box-shadow:0 -2px 10px rgba(0,0,0,0.08)">
+  <div style="display:flex; align-items:center; gap:10px">
+    <input id="barraAudio" type="range" min="0" max="100" value="0" step="0.1" style="flex:1" oninput="saltarAudio(this.value)">
+    <span id="tempoRestante" style="font-size:14px; font-weight:bold; min-width:42px; text-align:right">0:00</span>
+  </div>
+  <div style="display:flex; justify-content:center; align-items:center; gap:12px; margin-top:8px">
+    <button onclick="hinoAnterior()" style="font-size:22px; background:#dbe2e8; border:0; border-radius:12px; padding:10px 14px">⏮</button>
+    <button onclick="recuar10Hino()" style="background:blue; color:#fff; border:0; border-radius:12px; padding:12px 18px; font-size:20px; font-weight:bold">-10</button>
+    <button id="btnPlayHino" onclick="togglePlayHino()" style="width:62px; height:62px; border-radius:50%; border:0; background:#b71c1c; color:#fff; font-size:28px">▶</button>
+    <button onclick="avancar10Hino()" style="background:blue; color:#fff; border:0; border-radius:12px; padding:12px 18px; font-size:20px; font-weight:bold">+10</button>
+    <button onclick="hinoSeguinte()" style="font-size:22px; background:#dbe2e8; border:0; border-radius:12px; padding:10px 14px">⏭</button>
+  </div>
+  <div id="avisoAudio" style="display:none; text-align:center; color:#b71c1c; font-size:14px; font-weight:bold; margin-top:6px">Não foi encontrado um áudio para este hino</div>
+  <audio id="audioHino" preload="metadata"></audio>
+</div>
+
 <div id="bottomNav" style="display:none">
   <button id="abaBiblia" onclick="setAba('biblia')">📖 Bíblia</button>
   <button id="abaHarpa" onclick="setAba('harpa')">🎵 Hinário</button>
@@ -114,4 +132,4 @@ window.addEventListener('error', function(e){
 <script src="branham/temas.js"></script>
 <script src="app.js"></script>
 </body>
-  </html>
+</html>
