@@ -626,10 +626,17 @@ function carregarAudioHino(n){
   let nome = hino ? slugHino(hino.t) : String(n);
   audio.src = BASE_AUDIO_HINOS + "hino-" + nome + ".mp3";
   audio.load();
-  audio.onerror = function(){
-    if(aviso){ aviso.style.display = "block"; aviso.innerText = "Não foi encontrado um áudio para este hino"; }
-    if(tEl) tEl.innerText = "0:00";
-  };
+  let tentouOpus = false;
+audio.onerror = function(){
+  if(!tentouOpus){
+    tentouOpus = true;
+    audio.src = BASE_AUDIO_HINOS + "hino-" + nome + ".opus";
+    audio.load();
+    return;
+  }
+  if(aviso) aviso.style.display = "block"; aviso.innerText = "Nao foi encontrado um audio para este hino.";
+  if(tEl) tEl.innerText = "0:00";
+};
 }
 document.addEventListener("DOMContentLoaded", ()=>{
   let audio = document.getElementById("audioHino");
