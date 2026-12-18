@@ -587,7 +587,7 @@ function formatarHino(texto){ return formatarLetraHinario(texto); }
 
 // ===== PLAYER HINO - SÓ NA LETRA DO HINO =====
 // MUDA AQUI: SEU-USER / SEU-REPO
-let BASE_AUDIO_HINOS = "https://raw.githubusercontent.com/SEU-USER/SEU-REPO/main/audios/";
+let BASE_AUDIO_HINOS = "audios/";
 let hinoAtualNumero = null;
 
 // Converte título em nome de ficheiro: "DOCE CARRUAGEM" -> "docecarruagem" | "CÂNTICO" -> "cantico"
