@@ -6,44 +6,13 @@ let versaoAtual = localStorage.getItem("versaoAtual") || "POR";
 let livrosAntigo = ["Gênesis","Êxodo","Levítico","Números","Deuteronómio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crónicas","2 Crónicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cânticos","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias"];
 let livrosNovo = ["Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 
+// FILTRO TESTAMENTO / LIVRO
+let testamentoAtual = "Todos";
+
 let nomesSEH = {
-  "Gênesis":"GENESESI",
-  "Salmos":"MASALIMO",
-  "Provérbios":"MISANGANI",
-  "Obadias":"OBADIYA",
-  "Ageu":"AJEWU",
-  "Joel":"YOWELI",
-  "Naum":"NAUMI",
-  "Jonas":"YONA",
-  "Daniel":"DANYELI",
-  "Malaquias":"MALAKIYA",
-  "Mateus":"MATEWU",
-  "Marcos":"MARKU",
-  "Lucas":"LUKA",
-  "João":"JUWAU",
-  "Atos":"MACITIRO",
-  "Romanos":"AROMA",
-  "1 Coríntios":"1 AKORINTO",
-  "2 Coríntios":"2 AKORINTO",
-  "Gálatas":"AGALATIYA",
-  "Efésios":"AEFEZO",
-  "Filipenses":"AFILIPI",
-  "Colossenses":"AKOLOSI",
-  "1 Tessalonicenses":"1 ATESALONIKA",
-  "2 Tessalonicenses":"2 ATESALONIKA",
-  "1 Timóteo":"1 TIMOTI",
-  "2 Timóteo":"2 TIMOTI",
-  "Tito":"TITU",
-  "Filemom":"FILEMONI",
-  "Hebreus":"AHEBERE",
-  "Tiago":"TIYAGO",
-  "1 Pedro":"1 PEDRU",
-  "2 Pedro":"2 PEDRU",
-  "1 João":"1 JUWAU",
-  "2 João":"2 JUWAU",
-  "3 João":"3 JUWAU",
-  "Judas":"YUDA",
-  "Apocalipse":"APOKALIPSI"
+  "Gênesis":"GENESESI","Salmos":"MASALIMO","Provérbios":"MISANGANI","Obadias":"OBADIYA","Ageu":"AJEWU","Joel":"YOWELI","Naum":"NAUMI","Jonas":"YONA","Daniel":"DANYELI","Malaquias":"MALAKIYA",
+  "Mateus":"MATEWU","Marcos":"MARKU","Lucas":"LUKA","João":"JUWAU","Atos":"MACITIRO","Romanos":"AROMA","1 Coríntios":"1 AKORINTO","2 Coríntios":"2 AKORINTO","Gálatas":"AGALATIYA","Efésios":"AEFEZO","Filipenses":"AFILIPI","Colossenses":"AKOLOSI","1 Tessalonicenses":"1 ATESALONIKA","2 Tessalonicenses":"2 ATESALONIKA","1 Timóteo":"1 TIMOTI","2 Timóteo":"2 TIMOTI","Tito":"TITU","Filemom":"FILEMONI","Hebreus":"AHEBERE","Tiago":"TIYAGO","1 Pedro":"1 PEDRU","2 Pedro":"2 PEDRU","1 João":"1 JUWAU","2 João":"2 JUWAU","3 João":"3 JUWAU","Judas":"YUDA","Apocalipse":"APOKALIPSI",
+  "Êxodo":"EZODU","Levítico":"LEVITIKU","Números":"NUMERU","Deuteronómio":"DEUTERONOMYO","Josué":"YOSWA","Juízes":"ATONGI","Rute":"RUTI","1 Samuel":"1 SAMWELI","2 Samuel":"2 SAMWELI","1 Reis":"1 MAPFUMU","2 Reis":"2 MAPFUMU","1 Crónicas":"1 MBIRI","2 Crónicas":"2 MBIRI","Esdras":"ESDRA","Neemias":"NEHEMIYA","Ester":"ESTERI","Jó":"YOBI","Eclesiastes":"EKLEZIAXTI","Cânticos":"NYIMBO YA ZONSE","Isaías":"IZAIYA","Jeremias":"JEREMIYA","Lamentações":"MALIRO","Ezequiel":"EZEKIYELI","Oseias":"OZEYA","Amós":"AMOSI","Miqueias":"MIKEYA","Habacuque":"HABAKUKI","Sofonias":"SOFONIYA","Zacarias":"ZAKARIYA"
 };
 function nomeExibir(nome){
   if(versaoAtual === "SEH" && nomesSEH[nome]) return nomesSEH[nome];
@@ -127,11 +96,12 @@ function getVersos(nome, cap){
   return l.capitulos[cap].versos || null;
 }
 
-// ===== ABA BRANHAM - CORRIGIDA =====
+// ===== ABA BRANHAM =====
 let temaBranhamAberto = null;
 
 function telaBranham(){
   document.getElementById('titulo').innerText = "BRANHAM";
+  esconderPlayerHino();
   let html = "";
   html += '<div style="text-align:center;padding:10px 0 6px 0">';
   html += '<img src="branham.png" style="width:180px;border-radius:12px;">';
@@ -183,6 +153,7 @@ function abrirTemaBranham(id){
   }
   if(!tema) return;
   document.getElementById('titulo').innerText = "BRANHAM";
+  esconderPlayerHino();
   let html = "";
   html += '<div class="letra-topo">';
   html += '<button class="btn-voltar" onclick="telaBranham()">← Voltar</button>';
@@ -192,10 +163,30 @@ function abrirTemaBranham(id){
   html += '</div>';
   for(let j=0;j<tema.trechos.length;j++){
     let tr = tema.trechos[j];
+    let audioId = "audio_" + tema.id + "_" + j;
     html += '<div style="background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:12px">';
     html += '<div style="font-size:16px;line-height:1.6;white-space:pre-line">';
     html += tr.texto;
     html += '</div>';
+
+    // PLAYER DO TRECHO - ENTRE TEXTO E REFERÊNCIA
+    // Nos dados: audio: "audios/fe.mp3"
+    if(tr.audio){
+      html += `
+      <div style="margin:14px 0 6px 0">
+        <audio id="${audioId}" src="${tr.audio}" preload="metadata" ontimeupdate="atualizarPlayerTrecho('${audioId}')" onloadedmetadata="atualizarPlayerTrecho('${audioId}')" onended="pararPlayerTrecho('${audioId}')"></audio>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input type="range" id="barra_${audioId}" value="0" min="0" max="100" step="0.1" oninput="pularParaTrecho('${audioId}', this.value)" style="flex:1;accent-color:#0f3d2e;cursor:pointer">
+          <span id="tempo_${audioId}" style="font-size:14px;color:#555;min-width:45px;text-align:right">0:00</span>
+        </div>
+        <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px">
+          <button onclick="recuar10Trecho('${audioId}')" style="background:#e53935;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:18px;font-weight:bold">-10</button>
+          <button id="btnPlay_${audioId}" onclick="tocarPararTrecho('${audioId}')" style="background:#a31621;color:#fff;border:0;width:64px;height:64px;border-radius:50%;font-size:26px;display:flex;align-items:center;justify-content:center">▶</button>
+          <button onclick="avancar10Trecho('${audioId}')" style="background:#e53935;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:18px;font-weight:bold">+10</button>
+        </div>
+      </div>`;
+    }
+
     html += '<hr style="border:0;border-top:1px solid #ddd;margin:12px 0">';
     html += '<div style="font-size:13px;color:#777;font-style:italic">';
     html += tr.referencia;
@@ -213,7 +204,64 @@ function abrirTemaBranham(id){
   window.scrollTo(0,0);
 }
 
+// ===== PLAYER DO TRECHO - BRANHAM =====
+let audioTocandoTrecho = null;
+function formatarTempoGeral(seg){
+  seg = Math.max(0, Math.floor(seg));
+  let m = Math.floor(seg / 60);
+  let s = seg % 60;
+  return m + ":" + (s < 10 ? "0" + s : s);
+}
+function tocarPararTrecho(audioId){
+  let audio = document.getElementById(audioId);
+  let btn = document.getElementById("btnPlay_" + audioId);
+  if(!audio) return;
+  if(audioTocandoTrecho && audioTocandoTrecho !== audio){
+    audioTocandoTrecho.pause();
+    let bAnt = document.getElementById("btnPlay_" + audioTocandoTrecho.id);
+    if(bAnt) bAnt.innerText = "▶";
+  }
+  if(audio.paused){ audio.play(); audioTocandoTrecho = audio; if(btn) btn.innerText = "⏹"; }
+  else { audio.pause(); audioTocandoTrecho = null; if(btn) btn.innerText = "▶"; }
+}
+function pararPlayerTrecho(audioId){
+  let btn = document.getElementById("btnPlay_" + audioId);
+  if(btn) btn.innerText = "▶";
+  if(audioTocandoTrecho && audioTocandoTrecho.id === audioId) audioTocandoTrecho = null;
+  atualizarPlayerTrecho(audioId);
+}
+function recuar10Trecho(audioId){
+  let audio = document.getElementById(audioId);
+  if(!audio) return;
+  audio.currentTime = Math.max(0, audio.currentTime - 10);
+  atualizarPlayerTrecho(audioId);
+}
+function avancar10Trecho(audioId){
+  let audio = document.getElementById(audioId);
+  if(!audio) return;
+  audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+  atualizarPlayerTrecho(audioId);
+}
+function pularParaTrecho(audioId, valor){
+  let audio = document.getElementById(audioId);
+  if(!audio || !audio.duration) return;
+  audio.currentTime = (valor / 100) * audio.duration;
+  atualizarPlayerTrecho(audioId);
+}
+function atualizarPlayerTrecho(audioId){
+  let audio = document.getElementById(audioId);
+  let barra = document.getElementById("barra_" + audioId);
+  let tempo = document.getElementById("tempo_" + audioId);
+  if(!audio || !barra || !tempo) return;
+  if(!audio.duration) return;
+  barra.value = (audio.currentTime / audio.duration) * 100;
+  let restante = audio.duration - audio.currentTime;
+  tempo.innerText = formatarTempoGeral(restante);
+}
+
 function mostrar(html, tit){
+  let ehLetraHino = hinario.some(x => x.t === tit);
+  if(!ehLetraHino) esconderPlayerHino();
   let btnVoltar = historico.length > 0 ? `<button onclick="voltar()" style="padding:10px 16px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold">◀ Voltar</button>` : `<span></span>`;
   let ehCapitulo = /\d+$/.test(tit) && tit !== "BÍBLIA";
   let btnVersoesTopo = ehCapitulo ? `<button onclick="trocarVersao(versaoAtual==='POR'?'SEH':'POR')" title="Trocar versão" style="width:1cm;height:1cm;min-width:1cm;min-height:1cm;padding:0;border:0;border-radius:8px;background:#0f3d2e;color:#fff;font-size:11px;font-weight:bold;line-height:1">${versaoAtual}</button>` : ``;
@@ -248,10 +296,12 @@ function inicio(){
   setAba('biblia');
 }
 let capsPorLivro = {"Gênesis":50,"Êxodo":40,"Levítico":27,"Números":36,"Deuteronómio":34,"Josué":24,"Juízes":21,"Rute":4,"1 Samuel":31,"2 Samuel":24,"1 Reis":22,"2 Reis":25,"1 Crónicas":29,"2 Crónicas":36,"Esdras":10,"Neemias":13,"Ester":10,"Jó":42,"Salmos":150,"Provérbios":31,"Eclesiastes":12,"Cânticos":8,"Isaías":66,"Jeremias":52,"Lamentações":5,"Ezequiel":48,"Daniel":12,"Oseias":14,"Joel":3,"Amós":9,"Obadias":1,"Jonas":4,"Miqueias":7,"Naum":3,"Habacuque":3,"Sofonias":3,"Ageu":2,"Zacarias":14,"Malaquias":4,"Mateus":28,"Marcos":16,"Lucas":24,"João":21,"Atos":28,"Romanos":16,"1 Coríntios":16,"2 Coríntios":13,"Gálatas":6,"Efésios":6,"Filipenses":4,"Colossenses":4,"1 Tessalonicenses":5,"2 Tessalonicenses":3,"1 Timóteo":6,"2 Timóteo":4,"Tito":3,"Filemom":1,"Hebreus":13,"Tiago":5,"1 Pedro":5,"2 Pedro":3,"1 João":5,"2 João":1,"3 João":1,"Judas":1,"Apocalipse":22};
+
 function atualizarCaps(){
   let livro = document.getElementById("selLivro").value;
   let sel = document.getElementById("selCap");
   if(!sel) return;
+  if(livro === "Todos"){ sel.innerHTML = `<option value="1">1</option>`; return; }
   let total = capsPorLivro[livro] || 50;
   let l = getLivro(livro);
   if(l && l.capitulos && Object.keys(l.capitulos).length > 0) total = Object.keys(l.capitulos).length;
@@ -259,12 +309,34 @@ function atualizarCaps(){
   for(let i=1;i<=total;i++) h += `<option value="${i}">${i}</option>`;
   sel.innerHTML = h;
 }
+
+function preencherLivrosMenu(){
+  let sel = document.getElementById("selLivro");
+  if(!sel) return;
+  let lista = [];
+  if(testamentoAtual === "Antigo") lista = livrosAntigo;
+  else if(testamentoAtual === "Novo") lista = livrosNovo;
+  else lista = [...livrosAntigo, ...livrosNovo];
+  let op = `<option value="Todos">Todos</option>` + lista.map(l=>`<option value="${l}">${nomeExibir(l)}</option>`).join("");
+  sel.innerHTML = op;
+  atualizarCaps();
+}
+function mudarTestamento(){
+  testamentoAtual = document.getElementById("selTestamento").value;
+  preencherLivrosMenu();
+}
+
 function menuBiblia(){
-  let todos = [...livrosAntigo, ...livrosNovo];
-  let opLivros = todos.map(l=>`<option value="${l}">${nomeExibir(l)}</option>`).join("");
   mostrar(`
     <h3>Bíblia ACF</h3>
-    <select id="selLivro" onchange="atualizarCaps()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">${opLivros}</select>
+    <label>Testamento</label>
+    <select id="selTestamento" onchange="mudarTestamento()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">
+      <option value="Todos">Todos</option>
+      <option value="Antigo">Antigo</option>
+      <option value="Novo">Novo</option>
+    </select>
+    <label>Livro</label>
+    <select id="selLivro" onchange="atualizarCaps()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
     <select id="selCap" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
     <button onclick="lerSelecionado()" style="padding:12px 22px;background:#d4a017;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:10px">Ler</button>
     <input placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
@@ -276,10 +348,16 @@ function menuBiblia(){
     </div>
     <div style="text-align:center;font-size:11px;color:#666;margin-top:4px">VERSÕES</div>
   `,"BÍBLIA");
-  atualizarCaps();
+  let selT = document.getElementById("selTestamento");
+  if(selT) selT.value = testamentoAtual;
+  preencherLivrosMenu();
 }
 function lerSelecionado(){
   let livro = document.getElementById("selLivro").value;
+  if(livro === "Todos"){
+    alert("Escolhe um livro primeiro.");
+    return;
+  }
   let cap = parseInt(document.getElementById("selCap").value);
   let l = getLivro(livro);
   if(!l){ mostrar(`<p>O livro de ${nomeExibir(livro)} ainda está a ser digitado. Volta em breve.</p>`, nomeExibir(livro)); return; }
@@ -304,7 +382,7 @@ function listaLivros(tipo){
   let lista = tipo === 'Antigo' ? livrosAntigo : livrosNovo;
   let h = lista.map(l=>{
     let ok = getLivro(l) ? "✅" : "⏳";
-    return `<div class="card" onclick="ir(()=>listaLivros('${l}'))"><b>${ok} ${nomeExibir(l)}</b></div>`;
+    return `<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${ok} ${nomeExibir(l)}</b></div>`;
   }).join("");
   mostrar(h, tipo === 'Antigo' ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO");
 }
@@ -424,6 +502,8 @@ function alternarFavorito(){ let chave = chaveVersiculo(); if(favoritos.includes
 function versoProximo(){ if(versoAtual < versosAtual.length){ versoAtual++; mostrarUmVersiculo(); } }
 function versoAnterior(){ if(versoAtual > 1){ versoAtual--; mostrarUmVersiculo(); } }
 function sairZoom(){ mostraCapitulo(livroAtual, capAtual); }
+
+// ===== HINÁRIO =====
 function menuHarpa(){ mostrarListaHinos(); }
 function mostrarListaHinos(){
   let ordenados = [...hinario].sort((a,b)=> (a.t||"").localeCompare(b.t||"", "pt"));
@@ -499,9 +579,119 @@ function mostrarLetraHino(n){
     <div class="letra-hino"><span class="titulo-hino">${x.t}</span>\n\n${letra}</div>
   `;
   mostrar(html, x.t);
+  mostrarPlayerHino();
+  carregarAudioHino(n);
 }
 function verHino(n){ mostrarLetraHino(n); }
 function formatarHino(texto){ return formatarLetraHinario(texto); }
+
+// ===== PLAYER HINO - SÓ NA LETRA DO HINO =====
+// MUDA AQUI: SEU-USER / SEU-REPO
+let BASE_AUDIO_HINOS = "https://raw.githubusercontent.com/SEU-USER/SEU-REPO/main/audios/";
+let hinoAtualNumero = null;
+
+// Converte título em nome de ficheiro: "DOCE CARRUAGEM" -> "docecarruagem" | "CÂNTICO" -> "cantico"
+function slugHino(titulo){
+  return String(titulo || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function mostrarPlayerHino(){
+  let p = document.getElementById("playerHino");
+  if(p) p.style.display = "block";
+}
+function esconderPlayerHino(){
+  let p = document.getElementById("playerHino");
+  if(p) p.style.display = "none";
+  let a = document.getElementById("audioHino");
+  if(a){ try{ a.pause(); }catch(e){} }
+}
+function carregarAudioHino(n){
+  hinoAtualNumero = n;
+  let audio = document.getElementById("audioHino");
+  let aviso = document.getElementById("avisoAudio");
+  let btn = document.getElementById("btnPlayHino");
+  let barra = document.getElementById("barraAudio");
+  if(!audio) return;
+  if(aviso) aviso.style.display = "none";
+  if(btn) btn.innerText = "▶";
+  if(barra) barra.value = 0;
+  let tEl = document.getElementById("tempoRestante");
+  if(tEl) tEl.innerText = "0:00";
+  // CORRIGIDO FINAL: hino-nomedohino.mp3
+  // Ex: DOCE CARRUAGEM -> hino-docecarruagem.mp3
+  let hino = hinario.find(a=>a.n===n);
+  let nome = hino ? slugHino(hino.t) : String(n);
+  audio.src = BASE_AUDIO_HINOS + "hino-" + nome + ".mp3";
+  audio.load();
+  audio.onerror = function(){
+    if(aviso){ aviso.style.display = "block"; aviso.innerText = "Não foi encontrado um áudio para este hino"; }
+    if(tEl) tEl.innerText = "0:00";
+  };
+}
+document.addEventListener("DOMContentLoaded", ()=>{
+  let audio = document.getElementById("audioHino");
+  if(!audio) return;
+  audio.addEventListener("timeupdate", ()=>{
+    let barra = document.getElementById("barraAudio");
+    if(audio.duration && barra){
+      barra.value = (audio.currentTime / audio.duration) * 100;
+      let restante = audio.duration - audio.currentTime;
+      let tEl = document.getElementById("tempoRestante");
+      if(tEl) tEl.innerText = formatarTempoGeral(restante);
+    }
+  });
+  audio.addEventListener("loadedmetadata", ()=>{
+    let tEl = document.getElementById("tempoRestante");
+    if(tEl) tEl.innerText = formatarTempoGeral(audio.duration);
+  });
+  audio.addEventListener("ended", ()=>{
+    let btn = document.getElementById("btnPlayHino");
+    if(btn) btn.innerText = "▶";
+  });
+});
+function saltarAudio(percent){
+  let audio = document.getElementById("audioHino");
+  if(audio && audio.duration) audio.currentTime = (percent / 100) * audio.duration;
+}
+function togglePlayHino(){
+  let audio = document.getElementById("audioHino");
+  let btn = document.getElementById("btnPlayHino");
+  if(!audio || !audio.src) return;
+  if(audio.paused){
+    audio.play().catch(()=>{
+      let aviso = document.getElementById("avisoAudio");
+      if(aviso){ aviso.style.display = "block"; aviso.innerText = "Hino sem áudio"; }
+    });
+    if(btn) btn.innerText = "⏹";
+  } else {
+    audio.pause();
+    if(btn) btn.innerText = "▶";
+  }
+}
+function recuar10Hino(){
+  let audio = document.getElementById("audioHino");
+  if(!audio) return;
+  audio.currentTime = Math.max(0, audio.currentTime - 10);
+}
+function avancar10Hino(){
+  let audio = document.getElementById("audioHino");
+  if(!audio) return;
+  if(audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+}
+function hinoAnterior(){
+  let ordenados = [...hinario].sort((a,b)=>a.n-b.n);
+  let idx = ordenados.findIndex(x => x.n === hinoAtualNumero);
+  if(idx > 0){ mostrarLetraHino(ordenados[idx-1].n); }
+}
+function hinoSeguinte(){
+  let ordenados = [...hinario].sort((a,b)=>a.n-b.n);
+  let idx = ordenados.findIndex(x => x.n === hinoAtualNumero);
+  if(idx >= 0 && idx < ordenados.length - 1){ mostrarLetraHino(ordenados[idx+1].n); }
+}
+
 function menuFavoritos(){
   if(favoritos.length === 0){ mostrar("<p>Ainda não tens favoritos.</p>", "FAVORITOS"); return; }
   let h = favoritos.map(f=>`<div class="card"><b>${f}</b></div>`).join("");
