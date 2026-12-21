@@ -95,6 +95,7 @@ Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como voc�
         texto: `A Bíblia disse em Apocalipse capítulo 6, quando a praga passou, ele disse: “Uma medida de trigo por um dinheiro, e duas medidas de cevada por um dinheiro; mas não danifiques o Meu vinho e o Meu azeite.” Gostaria de continuar em Apocalipse por algumas semanas, e entrar nisso, quem é esse vinho e azeite. “Não danifiques o Meu vinho e o Meu azeite. Não te aproximes disso.” Amém.
 
 Agora, notem estes castiçais de ouro. Este azeite era derramado nestes castiçais. Agora, o azeite era o que se punha na lâmpada, para queimar. Agora, Arão era… Era seu dever acender estas lâmpadas. E estas lâmpadas tinham de ser acesas. Considerem isto agora.`,
+        audio: "audios/vinhoeazeite1.opus",
         referencia: "As Sete Eras da Igreja - 12/05/1954, § 185-186"
       },
       {
