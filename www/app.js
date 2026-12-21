@@ -1076,3 +1076,209 @@ if (configLeitura.dark) {
 }
 
 setTimeout(() => { inicio(); }, 6000);
+
+// ===== ATUALIZAÇÃO COMPLETA =====
+
+// 1. NOTIFICAÇÕES
+function pedirPermissaoNotificacao() {
+  try {
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+  } catch (e) {}
+}
+
+function notificarAudio(tituloAudio) {
+  try {
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("A tocar", { body: tituloAudio || "Áudio" });
+    }
+  } catch (e) {}
+}
+
+// 2. HINO COM NOTIFICAÇÃO
+function togglePlayHino() {
+  let audio = document.getElementById("audioHino");
+  let btn = document.getElementById("btnPlayHino");
+  if (!audio || !audio.src) return;
+  pararAudiosTrecho();
+  if (audio.paused) {
+    pedirPermissaoNotificacao();
+    let hinoTocando = hinario.find(a => a.n === hinoAtualNumero);
+    notificarAudio(hinoTocando ? hinoTocando.t : "Hino");
+    audio.play().catch(() => {
+      let aviso = document.getElementById("avisoAudio");
+      if (aviso) { aviso.style.display = "block"; aviso.innerText = "Hino sem áudio"; }
+    });
+    if (btn) btn.innerText = "⏹";
+  } else {
+    audio.pause();
+    if (btn) btn.innerText = "▶";
+  }
+}
+
+// 3. TRECHO BRANHAM COM NOTIFICAÇÃO
+function tocarPararTrecho(audioId) {
+  let audio = document.getElementById(audioId);
+  let btn = document.getElementById("btnPlay_" + audioId);
+  if (!audio) return;
+  let audioHino = document.getElementById("audioHino");
+  if (audioHino) audioHino.pause();
+  if (audioTocandoTrecho && audioTocandoTrecho !== audio) {
+    audioTocandoTrecho.pause();
+    let bAnt = document.getElementById("btnPlay_" + audioTocandoTrecho.id);
+    if (bAnt) bAnt.innerText = "▶";
+  }
+  if (audio.paused) {
+    pedirPermissaoNotificacao();
+    notificarAudio("Trecho do irmão Branham");
+    audio.play().catch(() => {});
+    audioTocandoTrecho = audio;
+    if (btn) btn.innerText = "⏹";
+  } else {
+    audio.pause();
+    audioTocandoTrecho = null;
+    if (btn) btn.innerText = "▶";
+  }
+}
+
+// 4. PÃO DIÁRIO
+let paoDiarioLista = [
+  { ref: "Salmos 118:24", texto: "Este é o dia que fez o Senhor; regozijemo-nos, e alegremo-nos nele." },
+  { ref: "Josué 1:9", texto: "Esforça-te, e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor teu Deus é contigo." },
+  { ref: "Filipenses 4:13", texto: "Posso todas as coisas em Cristo que me fortalece." },
+  { ref: "Isaías 41:10", texto: "Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus." },
+  { ref: "Salmos 23:1", texto: "O Senhor é o meu pastor, nada me faltará." },
+  { ref: "Provérbios 3:5", texto: "Confia no Senhor de todo o teu coração, e não te apoies no teu próprio entendimento." },
+  { ref: "João 14:6", texto: "Eu sou o caminho, e a verdade e a vida." }
+];
+
+function menuPaoDiario() {
+  let hoje = new Date();
+  let inicioAno = new Date(hoje.getFullYear(), 0, 0);
+  let dia = Math.floor((hoje - inicioAno) / 86400000);
+  let p = paoDiarioLista[dia % paoDiarioLista.length];
+  mostrar(`
+    <div class="card" style="text-align:center;padding:24px">
+      <div style="font-size:40px">🍞</div>
+      <h3>Pão Diário</h3>
+      <div class="zoom-text" style="font-size:20px;line-height:1.6">${p.texto}</div>
+      <p><b>${p.ref}</b></p>
+    </div>
+  `, "PÃO DIÁRIO");
+}
+
+// 5. QUIZZES
+let quizAtual = 0;
+let quizPontos = 0;
+let quizLista = [
+  { p: "Quantos livros tem a Bíblia?", o: ["66", "73", "39"], c: 0 },
+  { p: "Quem construiu a arca?", o: ["Moisés", "Noé", "Abraão"], c: 1 },
+  { p: "Qual é o primeiro livro do Novo Testamento?", o: ["Marcos", "Lucas", "Mateus"], c: 2 },
+  { p: "Quantos dias Deus levou para criar o mundo e descansar?", o: ["6", "7", "5"], c: 1 },
+  { p: "Quem foi lançado na cova dos leões?", o: ["Daniel", "Jonas", "José"], c: 0 }
+];
+
+function menuQuizzes() {
+  quizAtual = 0;
+  quizPontos = 0;
+  mostrarPerguntaQuiz();
+}
+
+function mostrarPerguntaQuiz() {
+  if (quizAtual >= quizLista.length) {
+    mostrar(`
+      <div class="card" style="text-align:center;padding:24px">
+        <div style="font-size:40px">🏆</div>
+        <h3>Fim do Quiz</h3>
+        <p>Acertaste <b>${quizPontos}</b> de <b>${quizLista.length}</b></p>
+        <button onclick="menuQuizzes()" style="padding:12px 22px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold">Jogar outra vez</button>
+      </div>
+    `, "QUIZZES");
+    return;
+  }
+  let q = quizLista[quizAtual];
+  let botoes = q.o.map((op, i) =>
+    `<button onclick="responderQuiz(${i})" style="display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#e8e8e8;font-size:16px">${op}</button>`
+  ).join("");
+  mostrar(`
+    <p>Pergunta ${quizAtual + 1} de ${quizLista.length}</p>
+    <h3>${q.p}</h3>
+    ${botoes}
+  `, "QUIZZES");
+}
+
+function responderQuiz(i) {
+  if (i === quizLista[quizAtual].c) quizPontos++;
+  quizAtual++;
+  mostrarPerguntaQuiz();
+}
+
+// 6. FILTRAR NOVIDADES NOS TEMAS
+function filtrarNovidades() {
+  let temas = pegarGlobal("TEMAS_BRANHAM") || [];
+  let novos = temas.filter(t => t.novo === true || t.novidade === true);
+  let el = document.getElementById("listaTemasBranham");
+  if (!el) return;
+  if (novos.length === 0) {
+    el.innerHTML = "<div style='text-align:center;color:#777;padding:20px'>Ainda não há novidades marcadas.</div>";
+    return;
+  }
+  el.innerHTML = novos.map(t =>
+    `<div class="card" onclick="abrirTemaBranham('${t.id}')" style="font-weight:bold;font-size:17px">🆕 ${t.titulo} <span style="float:right;color:#0f3d2e">›</span></div>`
+  ).join("");
+}
+
+// 7. BOTÕES PÃO DIÁRIO NA BÍBLIA E NOVIDADES NO BRANHAM
+let menuBibliaAntigo = menuBiblia;
+menuBiblia = function () {
+  menuBibliaAntigo();
+  tela.innerHTML = `
+    <div class="card" onclick="ir(()=>menuPaoDiario())" style="text-align:center">
+      <b>🍞 PÃO DIÁRIO</b><br><span>Versículo de hoje</span>
+    </div>` + tela.innerHTML;
+};
+
+let telaBranhamAntiga = telaBranham;
+telaBranham = function () {
+  telaBranhamAntiga();
+  let lista = document.getElementById("listaTemasBranham");
+  if (lista) {
+    lista.insertAdjacentHTML("beforebegin", `
+      <div style="display:flex;gap:10px;margin-bottom:12px">
+        <button onclick="listarTemasBranham('')" style="flex:1;padding:12px;border:0;border-radius:10px;background:#e8e8e8;font-weight:bold">Todos</button>
+        <button onclick="filtrarNovidades()" style="flex:1;padding:12px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold">🆕 Novidades</button>
+      </div>`);
+  }
+};
+
+// 8. ZOOM NO TEMA BRANHAM
+let abrirTemaBranhamAntigo = abrirTemaBranham;
+abrirTemaBranham = function (id) {
+  abrirTemaBranhamAntigo(id);
+  tela.querySelectorAll("div").forEach(d => {
+    if (d.style && d.style.whiteSpace === "pre-line") d.classList.add("zoom-text");
+  });
+};
+
+// 9. SETABA NOVO: QUIZZES NO LUGAR DE FAVORITOS
+function setAba(aba) {
+  let nav = document.getElementById("bottomNav");
+  if (nav) nav.style.display = "flex";
+  document.querySelectorAll("#bottomNav button").forEach(b => b.classList.remove("ativo"));
+  let id = {
+    biblia: "abaBiblia",
+    harpa: "abaHarpa",
+    branham: "abaBranham",
+    quizzes: "abaQuizzes",
+    favoritos: "abaFavoritos"
+  }[aba];
+  let b = document.getElementById(id);
+  if (b) b.classList.add("ativo");
+  historico = [];
+  if (aba === "biblia") menuBiblia();
+  if (aba === "harpa") { historico = [() => menuHarpa()]; menuHarpa(); }
+  if (aba === "branham") telaBranham();
+  if (aba === "quizzes") menuQuizzes();
+  if (aba === "favoritos") menuFavoritos();
+}
