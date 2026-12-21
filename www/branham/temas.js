@@ -5,7 +5,7 @@ const TEMAS_BRANHAM = [
     trechos: [
       {
         texto: `Vejam, Acabe reinava em Israel na época, ou sobre Israel, e ele foi o mais ímpio de todos os reis de Israel. Nunca houve um rei tão ímpio quanto Acabe, pois ele, tendo sido instruído e sabendo que não estava certo, falhou ao continuar desagradando a Deus em tudo que fazia. Embora possuísse um grande sistema militar, e as pessoas tivessem prosperado muito sob seu reinado, ainda assim não se pode desagradar a Deus e esperar passar impune por muito tempo. E então, em seu casamento, em vez de casar-se entre seu próprio povo, ele foi e se casou com uma pecadora, uma idólatra, adoração de ídolos. Ele se casou com Jezabel. E ela não era crente. E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve sempre se casar com crente. Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje. E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.`,
-        audio: "audios/principiosdecasamento.opus",
+        audio: "audios/principiosdecasamento1.opus",
         referencia: "Esteja Certo De Deus, § 4-8"
       }
     ],
@@ -81,7 +81,7 @@ Ele virá a qualquer coração humilde que se abra e diga: “Sim, Senhor Jesus,
 Esta bendita esperança que nós temos: “Cristo, o precursor, já veio.” Você sabe o que é um precursor? Algo que percorre antes, ou vai na frente. Cristo, sendo o precursor, logo, de nossa salvação, veio à terra; e para ser um exemplo da Igreja, que a Igreja havia de terminar Suas obras, ou continuar Suas obras, depois que Ele houvesse completado Seu sacrifício no Calvário. Você está vendo? Note.
 
 Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como você seria, ou alguma outra pessoa que O serve. Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
-        audio: "audios/melquisedeque.opus",
+        audio: "audios/melquisedeque1.opus",
         referencia: "Melquisedeque, o Grande Príncipe e Rei - 09/01/1955, § 114-115, 117-119"
       }
     ],
@@ -138,8 +138,8 @@ Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, p
         referencia: "Perguntas e Respostas (Tendo a Lei a Sombra) - 16/05/1954, § 42-43"
       },
       {
-        texto: `Quando… digo isto com respeito, senhoras, quando uma mulher deixa a cozinha, ela está fora do seu lugar. Isso mesmo. Esse é o seu lugar. Fora disso, ela não tem lugar. E agora, não sou duro com elas, mas só digo o que é a Verdade e o que a Bíblia… O homem era o cabeça da casa, mas isso foi nos dias da Bíblia. Ele não é mais. É o fantoche, ou é um… ou a babá, ou algo. E agora, não, elas querem cuidar de cães, praticar controle de natalidade e carregar um cãozinho nos braços por aí o tempo todo, para poder andar a noite toda.`,
-        audio: "metodoscontraceptivos1.opus",
+        texto: `Quando… digo isto com respeito, senhoras, quando uma mulher deixa a cozinha, ela está fora do seu lugar. Isso mesmo. Esse é o seu lugar. Fora disso, ela não tem lugar. E agora, não sou duro com elas, mas só digo o que é a Verdade e o que a Bíblia… O homem era o cabeça da casa, mas isso foi nos dias da Bíblia. Ele não é mais. É o fantoche, ou é um… ou a babá, ou algo. E agora, não, elas querem cuidar de cães, praticar controle de natalidade e carregar um cãozinho nos braços por aí o tempo todo, para poder andar a noite toda. Queria saber hoje, quando centenas de bebezinhos são jogados nos rios e fossas, e não lhes é permitido viver, e casos de aborto e tudo mais sendo cometido; ó Jeová, vais permitir que uma coisa assim continue? [O irmão Branham bateu no púlpito seis vezes—Ed.] Hoje, quando uísque e cerveja, e vida noturna e tudo mais estão clamando. E até o púlpito ficou tão fraco que estão com medo de dizer algo. Jeová, vais permitir que tal absurdo prossiga? Ele responderá um dia. Oh, sua ira é terrível quando vem. Sim, senhor. Mulheres saindo e fazendo do olho de seu bebê um cinzeiro em que jogar as cinzas, e tudo mais. E as pessoas levam seus bebês a salões de cerveja, garotinhos e garotinhas de seis ou oito anos sentando-se, bebendo, e coisas assim. E a nação legalizando isso, e: “Está bem.” Oh, que coisa!`,
+        audio: "metodoscontraceptivos2.opus",
         referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23"
       },
       {
@@ -148,6 +148,7 @@ Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, p
 Você diz: “Essa coisinha, está dizendo isso acerca do quê?”
 
 No princípio, uma palavra causou toda enfermidade e morte. O mesmo Deus, no final do Livro, disse: “Qualquer que tirar uma Palavra Disto, ou acrescentar uma palavra a Isto.” De modo que, não importa o que você faça, quão santo afirme ser, o quanto dê pulos e grite, fale em línguas, corra pelo edifício, ou o que queira fazer, ou dê aos pobres, ou o que seja; não é isso. Você transgrediu essa Palavra; e, essa única Palavra transgredida, você não pode voltar! Exatamente, nem uma Palavra. Você aceita um credo ao invés da Palavra, porque se ajusta melhor a você.`,
+        audio: "audios/metodoscontraceptivos3.opus",
         referencia: "Perseverante - 19/06/1964, § 104-105"
       }
     ],
