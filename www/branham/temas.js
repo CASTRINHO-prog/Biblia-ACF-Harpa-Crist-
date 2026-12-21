@@ -22,6 +22,49 @@ const TEMAS_BRANHAM = [
     ],
     verTambem: ["Lucas 10:30-37"]
   },
+    {
+    id: "a-marca-da-besta",
+    titulo: "A Marca da Besta",
+    novo: true,
+    trechos: [
+      {
+        texto: `Agora observe, ele tinha “sete cabeças, dez chifres.” E observe quando ele “sobe do mar.” Agora Apocalipse 17, você que está anotando, 17:15, diz que as—as águas representam “grande quantidade e multidões de povos.” Assim esta besta representa “poder, poder ímpio.” “Besta de rapina se levantou do meio do povo, e parou sobre as areias do mar. [...] 
+
+Mas a hierarquia católica pode falar em Roma, e todas as nações lhe atenderão. Isso mesmo. Ali está ele. Agora vamos ver onde ele está, e ver se esse é ele ou não, ver se ele está corretamente retratado aqui. Muito bem.
+
+… e vi uma mulher assentada sobre uma besta de cor escarlate, (rica), que estava cheia de nomes de blasfêmia,…
+
+Falso batismo; falsa economia; guiando cegamente o povo, dizendo-lhes que eles podem simplesmente vir à igreja, fazer sua confissão, e assim por diante, rezar uma “Ave-Maria,” fazer uma penitência. Ignorância! Absurdo! Não entendo como é que pessoas, boas mentes civilizadas, poderiam crer em tais coisas.
+
+… e tinha sete cabeças…
+
+Aí está novamente, este mesmo demônio que está em derredor, o dragão vermelho, a besta e tudo mais, tem “sete cabeças; dez chifres.”
+
+“E a mulher,” a mulher, agora, a igreja. Agora, a besta é o “poder” que ela tinha, a igreja católica romana, porém o poder católico romano. Mas, aqui está a igreja falando agora.
+
+E a mulher estava vestida de púrpura e de escarlata, adornada com ouro, e pedras preciosas, e pérolas, e tinha na mão um cálice de ouro cheio da abominação e da imundícia da sua prostituição.
+
+Aí está ela; e alguma igreja que você conhece. Não é? Tem de estar aí; ela está retratada. Apenas continuemos lendo e veremos quem ela é.
+
+E, na sua testa, estava escrito o nome: MISTÉRIO, A GRANDE BABILÔNIA, A MÃE DAS PROSTITUIÇÕES E A ABOMINAÇÃO DA TERRA.
+
+Muito bem, protestantes, aqui é onde vocês ficam em situação difícil. Vocês admitem que ela é uma prostituta, mas ela era a “MÃE” (de quê, de filhos?) “DE MERETRIZES.” Seriam mulheres. Certo? [A congregação diz: “Amém.”—Ed.] Seriam igrejas, então. Certo? [“Amém.”] Ela é a igreja mãe então. Não é? [“Amém.”] De onde veio Martinho Lutero? Catolicismo. De onde foram todos estes chocados? Catolicismo, trazendo sua mesma doutrina, e vocês se submetem a ela.
+
+Agora capítulo 20 versículo 4. Muito bem, aqui estamos.
+
+E vi tronos; e assentaram-se ali sobre eles aqueles a quem foi dado o poder de julgar. E vi as almas daqueles que foram degolados pelo testemunho de Jesus Cristo e pela palavra de Deus, e que não adoraram a besta nem a sua imagem, e não receberam o sinal na testa nem nas mãos; e viveram e reinaram com Cristo durante mil anos.
+
+E posso provar-lhe que a Bíblia diz aqui: “Toda a terra se admirou após o poder desta besta; que era, e já não é, mas que virá.” Como poderia ser isto, “era, e não é”? Disse: “A terra toda se admirou após ela.”
+
+Quando a Roma pagã tornou-se a Roma papal, ela nunca cessou. O sistema do romanismo cessou; quando um novo rei entrava, ele simplesmente estabelecia uma nova ordem. Mas quando entrou na Roma pagã, através da igreja católica, através do papado, isto nunca cessa. Se um papa morre, eles elegem outro; um papa morre, eles levantam outro. “A besta que era, e já não é, mas que virá; que já não é, mas que virá; que… e vai à perdição.” ASSIM DIZ O ESPÍRITO SANTO, através das Escrituras.
+
+Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele. “Mas aquele que adorar a besta ou a imagem da besta, será atormentado na presença de Deus e na presença dos santos anjos.” Isso é o que o Senhor diz a respeito disto.`,
+        audio: "audios/besta.opus",
+        referencia: "A Marca da Besta - 13/05/1954, § 43-44, 124, 184-185, 194-199"
+      }
+    ],
+    verTambem: ["Apocalipse 13", "Apocalipse 17:15", "Apocalipse 20:4"]
+  },
   {
     id: "melquisedeque",
     titulo: "Melquisedeque",
@@ -38,6 +81,7 @@ Ele virá a qualquer coração humilde que se abra e diga: “Sim, Senhor Jesus,
 Esta bendita esperança que nós temos: “Cristo, o precursor, já veio.” Você sabe o que é um precursor? Algo que percorre antes, ou vai na frente. Cristo, sendo o precursor, logo, de nossa salvação, veio à terra; e para ser um exemplo da Igreja, que a Igreja havia de terminar Suas obras, ou continuar Suas obras, depois que Ele houvesse completado Seu sacrifício no Calvário. Você está vendo? Note.
 
 Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como você seria, ou alguma outra pessoa que O serve. Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
+        audio: "audios/melquisedeque.opus",
         referencia: "Melquisedeque, o Grande Príncipe e Rei - 09/01/1955, § 114-115, 117-119"
       }
     ],
@@ -63,6 +107,7 @@ Lá se foi o cavalo branco; vimos o que ele fez, perfeitamente. Aqui vem o caval
 Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida natural. Era disso que estavam vivendo.
 
 Mas, simbolizando; Espírito, Azeite; e a alegria do vinho. “Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
+        audio: "audios/vinhoeazeite2.opus",
         referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 331-333"
       },
       {
@@ -76,6 +121,7 @@ Mas, simbolizando; Espírito, Azeite; e a alegria do vinho. “Essa Vida espirit
 O Azeite, como o tomamos em símbolo, significa o Espírito Santo. Está vendo? Vinho é o… e azeite, estão ligados, na Bíblia, à adoração. Está vendo? E o vinho, como colocamos, foi aí que obtive a ideia: “O estímulo.” O vinho estimula. E o vinho, em seu antítipo do seu natural, do estímulo, é a revelação.
 
 Agora pense. O que estimula a Igreja? A revelação. Está vendo? Assim, vinho, o vinho novo, seria… Agora observe. O azeite e o vinho andavam juntos, no sacrifício; andavam juntos, na adoração da igreja. Agora note, juntos, ligados.`,
+        audio: "audios/vinhoeazeite3.opus",
         referencia: "Perguntas e Respostas Sobre os Selos - 24/03/1963, § 102-105"
       }
     ],
@@ -93,6 +139,7 @@ Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, p
       },
       {
         texto: `Quando… digo isto com respeito, senhoras, quando uma mulher deixa a cozinha, ela está fora do seu lugar. Isso mesmo. Esse é o seu lugar. Fora disso, ela não tem lugar. E agora, não sou duro com elas, mas só digo o que é a Verdade e o que a Bíblia… O homem era o cabeça da casa, mas isso foi nos dias da Bíblia. Ele não é mais. É o fantoche, ou é um… ou a babá, ou algo. E agora, não, elas querem cuidar de cães, praticar controle de natalidade e carregar um cãozinho nos braços por aí o tempo todo, para poder andar a noite toda.`,
+        audio: "metodoscontraceptivos1.opus",
         referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23"
       },
       {
