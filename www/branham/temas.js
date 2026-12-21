@@ -128,6 +128,30 @@ Agora pense. O que estimula a Igreja? A revelação. Está vendo? Assim, vinho, 
     ],
     verTambem: ["Apocalipse 6:6", "Lucas 10:34", "Tiago 5:14"]
   },
+    {
+    id: "o-que-significa-eterno",
+    titulo: "O Que Significa \"Eterno\"?",
+    novo: true,
+    trechos: [
+      {
+        texto: `Todos nós sabemos que a segunda morte é o lago de fogo. Apoc. 20:14: “E a morte e o inferno foram lançados no lago de fogo; esta é a segunda morte.” Evidentemente isso significa que todos aqueles que estavam lá dentro foram lançados no lago de fogo. Pois bem, quero salientar algo aqui para você. Não há dúvida de que isto fará as pessoas comentarem sobre a minha estranha doutrina. Mas eu permaneço aqui sobre a autoridade da Palavra de Deus e nego que o incrédulo vá para um inferno eterno e queime lá eternamente. Em primeiro lugar, o inferno, ou o lago de fogo, ou como você queira chamá-lo não é eterno. Como pode ser, se ele teve um princípio? Em Mat. 25:41, diz que “o fogo eterno” foi “preparado para o diabo e seus anjos.” Ora se ele foi preparado, então não foi sem princípio. Se ele teve princípio, então não pode ser eterno. Evidentemente você poderia tropeçar sobre a idéia da palavra ‘eterno.’ Mas esta palavra significa “de séculos a séculos” e tem diferentes significados associados a ela. Em I Sam. 3:13-14, Deus disse a Samuel que Ele iria julgar a casa de Eli para sempre, e que eles não mais ofereceriam sacrifícios “para sempre” como Seus sacerdotes. E em I Reis 2:27, Salomão expulsou o último descendente de Eli do sacerdócio. Isso foi quatro gerações mais tarde ou algo assim. Agora você pode ver que “eterno” neste caso não se compara com aquilo que é “eterno”, ou seja, aquilo que não teve princípio ou fim. Aqui neste caso a palavra eterno significa “até o ponto de desaparecer.” É isso que aconteceu. Eles desapareceram.
+
+Examine a palavra “destruição” em II Tess. 1:9: “Os quais por castigo padecerão eterna destruição.” No grego, “destruição” inegavelmente significa aniquilação. E a palavra “destruição” NÃO significa destruindo. Agora “destruindo” significa algo continuamente em declínio. Portanto, o que pode significar eterna aniquilação? Não significa continuar aniquilando, ou isso exigiria a palavra “destruindo,” em lugar de “destruição.” Significa destruir até o ponto final. Acabar com aquilo.
+
+Você poderia agora querer saber quando pode usar essa palavra “eterno,” e não usá-la da maneira que fomos ensinados. Isso é fácil. Quando se aplica a Deus significa ser sem princípio ou fim, e permanecendo sempre e jamais cessando. E quando você fala de vida eterna tenha em mente que é a vida de Deus. “E o testemunho é este: que Deus nos deu a vida eterna; e esta vida está no Filho. Quem tem o Filho tem a vida.” Pois bem, somente filhos de Deus têm vida eterna, a espécie de vida que nunca teve princípio, mas sempre existiu. Isso é correto. Você tem algo em você agora mesmo que é eterno — sem princípio ou fim. É o Espírito de Deus. É uma parte do Próprio Deus. É a vida de Deus.
+
+Ora, se um pecador vai para o inferno para depois sofrer, da mesma maneira que você vai para o céu para gozar o céu, então ele já tem a mesma espécie de vida que você tem.
+
+Bem, pode haver então aqueles que digam que vida eterna significa o bem-estar dos filhos de Deus. É o bem-estar e satisfação deles que está em jogo. Por outro lado o pecador vai para o seu castigo, de forma que podemos reduzir a segunda morte a uma questão de castigo e lugar. Vida eterna significa céu, e castigo eterno significa inferno. Você se surpreenderia com os homens que foram exaltados como teólogos que criam nisso. Mas, você sabe o que isso faz? Torna a vida eterna uma questão de geografia em vez de uma Pessoa. Vida eterna é Deus, — o Senhor Jesus Cristo. Como alguém pode crer em tal coisa, que vida eterna seja uma questão de lugar, é mais do que eu possa entender. Pensar nisto me deixa desconcertado.
+
+Não, senhor. Só há uma espécie de vida eterna. Deus a tem. Se temos Deus, temos vida eterna Nele e através Dele.
+
+Portanto, veja você, essa palavra eterno, ou perpétuo, pode ser aplicada de várias maneiras, mas quando se aplica a Deus, sendo Ele o que é, tem um só significado. É a duração de Deus. Você não pode aplicá-la assim para nenhuma outra coisa. Somente Deus é eterno, e porque Ele vive, vivemos com Ele.`,
+        referencia: "Uma Exposição das Sete Eras da Igreja (4 - A Era da Igreja de Esmirna)"
+      }
+    ],
+    verTambem: ["Apocalipse 20:14", "Mateus 25:41", "2 Tessalonicenses 1:9"]
+  },
   {
     id: "metodos-contraceptivos",
     titulo: "Métodos contraceptivos",
@@ -136,11 +160,12 @@ Agora pense. O que estimula a Igreja? A revelação. Está vendo? Assim, vinho, 
         texto: `Um bebê é um bebê quando é formado, o primeiro germe, no ventre da mãe; é um bebê. Sou firmemente contra o controle de natalidade, vejam. Sim, senhor. Pois é tão mal tirar a vida de um bebezinho que não tem dois meses, quanto é sacar uma arma e atirar num homem a sangue frio. Sim, senhor, sou contra o controle de natalidade. Deus cuidará do que Deus envia.
 
 Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, pois o primeiro germe de vida está nele, o qual será a única vida que entrará… deixa outros espíritos entrarem nele. Então o bebê é gerado. Seus pequenos músculos tremem e saltam e se contorcem assim.`,
+        audio: "audios/metodoscontraceptivos1.opus",
         referencia: "Perguntas e Respostas (Tendo a Lei a Sombra) - 16/05/1954, § 42-43"
       },
       {
         texto: `Quando… digo isto com respeito, senhoras, quando uma mulher deixa a cozinha, ela está fora do seu lugar. Isso mesmo. Esse é o seu lugar. Fora disso, ela não tem lugar. E agora, não sou duro com elas, mas só digo o que é a Verdade e o que a Bíblia… O homem era o cabeça da casa, mas isso foi nos dias da Bíblia. Ele não é mais. É o fantoche, ou é um… ou a babá, ou algo. E agora, não, elas querem cuidar de cães, praticar controle de natalidade e carregar um cãozinho nos braços por aí o tempo todo, para poder andar a noite toda. Queria saber hoje, quando centenas de bebezinhos são jogados nos rios e fossas, e não lhes é permitido viver, e casos de aborto e tudo mais sendo cometido; ó Jeová, vais permitir que uma coisa assim continue? [O irmão Branham bateu no púlpito seis vezes—Ed.] Hoje, quando uísque e cerveja, e vida noturna e tudo mais estão clamando. E até o púlpito ficou tão fraco que estão com medo de dizer algo. Jeová, vais permitir que tal absurdo prossiga? Ele responderá um dia. Oh, sua ira é terrível quando vem. Sim, senhor. Mulheres saindo e fazendo do olho de seu bebê um cinzeiro em que jogar as cinzas, e tudo mais. E as pessoas levam seus bebês a salões de cerveja, garotinhos e garotinhas de seis ou oito anos sentando-se, bebendo, e coisas assim. E a nação legalizando isso, e: “Está bem.” Oh, que coisa!`,
-        audio: "metodoscontraceptivos2.opus",
+        audio: "audios/metodoscontraceptivos2.opus",
         referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23"
       },
       {
@@ -149,7 +174,6 @@ Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, p
 Você diz: “Essa coisinha, está dizendo isso acerca do quê?”
 
 No princípio, uma palavra causou toda enfermidade e morte. O mesmo Deus, no final do Livro, disse: “Qualquer que tirar uma Palavra Disto, ou acrescentar uma palavra a Isto.” De modo que, não importa o que você faça, quão santo afirme ser, o quanto dê pulos e grite, fale em línguas, corra pelo edifício, ou o que queira fazer, ou dê aos pobres, ou o que seja; não é isso. Você transgrediu essa Palavra; e, essa única Palavra transgredida, você não pode voltar! Exatamente, nem uma Palavra. Você aceita um credo ao invés da Palavra, porque se ajusta melhor a você.`,
-        audio: "audios/metodoscontraceptivos3.opus",
         referencia: "Perseverante - 19/06/1964, § 104-105"
       }
     ],
