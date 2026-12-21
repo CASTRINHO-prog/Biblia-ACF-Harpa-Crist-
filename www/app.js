@@ -1282,3 +1282,12 @@ function setAba(aba) {
   if (aba === "quizzes") menuQuizzes();
   if (aba === "favoritos") menuFavoritos();
 }
+// ===== TEMAS EM ORDEM ALFABÉTICA =====
+try {
+  let temasOrdenar = pegarGlobal("TEMAS_BRANHAM") || window.TEMAS_BRANHAM;
+  if (Array.isArray(temasOrdenar)) {
+    temasOrdenar.sort((a, b) =>
+      String(a.titulo || "").localeCompare(String(b.titulo || ""), "pt", { sensitivity: "base" })
+    );
+  }
+} catch (e) {}
