@@ -50,10 +50,6 @@ E, na sua testa, estava escrito o nome: MISTÉRIO, A GRANDE BABILÔNIA, A MÃE D
 
 Muito bem, protestantes, aqui é onde vocês ficam em situação difícil. Vocês admitem que ela é uma prostituta, mas ela era a “MÃE” (de quê, de filhos?) “DE MERETRIZES.” Seriam mulheres. Certo? [A congregação diz: “Amém.”—Ed.] Seriam igrejas, então. Certo? [“Amém.”] Ela é a igreja mãe então. Não é? [“Amém.”] De onde veio Martinho Lutero? Catolicismo. De onde foram todos estes chocados? Catolicismo, trazendo sua mesma doutrina, e vocês se submetem a ela.
 
-Agora capítulo 20 versículo 4. Muito bem, aqui estamos.
-
-E vi tronos; e assentaram-se ali sobre eles aqueles a quem foi dado o poder de julgar. E vi as almas daqueles que foram degolados pelo testemunho de Jesus Cristo e pela palavra de Deus, e que não adoraram a besta nem a sua imagem, e não receberam o sinal na testa nem nas mãos; e viveram e reinaram com Cristo durante mil anos.
-
 E posso provar-lhe que a Bíblia diz aqui: “Toda a terra se admirou após o poder desta besta; que era, e já não é, mas que virá.” Como poderia ser isto, “era, e não é”? Disse: “A terra toda se admirou após ela.”
 
 Quando a Roma pagã tornou-se a Roma papal, ela nunca cessou. O sistema do romanismo cessou; quando um novo rei entrava, ele simplesmente estabelecia uma nova ordem. Mas quando entrou na Roma pagã, através da igreja católica, através do papado, isto nunca cessa. Se um papa morre, eles elegem outro; um papa morre, eles levantam outro. “A besta que era, e já não é, mas que virá; que já não é, mas que virá; que… e vai à perdição.” ASSIM DIZ O ESPÍRITO SANTO, através das Escrituras.
