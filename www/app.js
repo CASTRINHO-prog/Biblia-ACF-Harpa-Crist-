@@ -549,6 +549,77 @@ function sairZoom() {
   mostraCapitulo(livroAtual, capAtual);
 }
 
+// ===== LEGENDAGEM COM PINTURA =====
+let TEMPOS_TRECHO = {};
+let MARCACAO = {};
+
+function renderTextoLegendado(tr, audioId){
+  TEMPOS_TRECHO[audioId] = tr.tempos || [];
+  let idx = 0;
+  let html = "";
+  let paragrafos = tr.texto.split(/\n\s*\n/);
+  for (let p = 0; p < paragrafos.length; p++){
+    let frases = paragrafos[p].match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g) || [paragrafos[p]];
+    for (let f = 0; f < frases.length; f++){
+      let frase = frases[f].replace(/&/g,"&amp;").replace(/</g,"&lt;");
+      html += '<span class="frase_' + audioId + '" onclick="saltarFrase(\'' + audioId + '\',' + idx + ')" style="cursor:pointer;border-radius:4px;padding:1px 2px;transition:background .3s">' + frase + '</span>';
+      idx++;
+    }
+    if (p < paragrafos.length - 1) html += "<br><br>";
+  }
+  if (tr.audio && !tr.tempos){
+    html += '<div style="margin-top:12px;display:flex;gap:8px">';
+    html += '<button onclick="iniciarMarcacao(\'' + audioId + '\')" style="flex:1;padding:10px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold">⏱ Iniciar marcação</button>';
+    html += '<button onclick="marcarFrase(\'' + audioId + '\')" style="flex:1;padding:10px;border:0;border-radius:10px;background:#d4a017;color:#000;font-weight:bold">Marcar frase</button>';
+    html += '</div>';
+  }
+  return html;
+}
+
+function saltarFrase(audioId, idx){
+  let tempos = TEMPOS_TRECHO[audioId] || [];
+  let audio = document.getElementById(audioId);
+  if (!audio || tempos[idx] == null) return;
+  audio.currentTime = tempos[idx];
+  audio.play();
+}
+
+function pintarFraseAtual(audioId){
+  let tempos = TEMPOS_TRECHO[audioId] || [];
+  let audio = document.getElementById(audioId);
+  if (!audio || !tempos.length) return;
+  let atual = -1;
+  for (let i = 0; i < tempos.length; i++){
+    if (audio.currentTime >= tempos[i]) atual = i;
+  }
+  let frases = document.getElementsByClassName("frase_" + audioId);
+  for (let i = 0; i < frases.length; i++){
+    frases[i].style.background = (i === atual) ? "#fff3a3" : "transparent";
+  }
+}
+
+function iniciarMarcacao(audioId){
+  MARCACAO[audioId] = { tempos: [], idx: 0 };
+  let audio = document.getElementById(audioId);
+  audio.currentTime = 0;
+  audio.play();
+  alert("O áudio começou. Cada vez que começar uma frase nova, toca em Marcar frase. A primeira frase marca já.");
+}
+
+function marcarFrase(audioId){
+  let m = MARCACAO[audioId];
+  let audio = document.getElementById(audioId);
+  if (!m || !audio) { alert("Toca primeiro em Iniciar marcação"); return; }
+  m.tempos.push(Math.round(audio.currentTime * 10) / 10);
+  TEMPOS_TRECHO[audioId] = m.tempos;
+  pintarFraseAtual(audioId);
+  let total = document.getElementsByClassName("frase_" + audioId).length;
+  if (m.tempos.length >= total){
+    audio.pause();
+    prompt("Copia isto e cola no temas.js, dentro desse trecho, depois da linha do audio:", "tempos: [" + m.tempos.join(", ") + "],");
+  }
+}
+
 // ===== ABA BRANHAM =====
 let temaBranhamAberto = null;
 
@@ -626,9 +697,9 @@ function abrirTemaBranham(id) {
     let audioId = "audio_" + tema.id + "_" + j;
 
     html += '<div style="background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:12px">';
-    html += '<div style="font-size:16px;line-height:1.6;white-space:pre-line">';
-    html += tr.texto;
-    html += '</div>';
+    html += '<div style="font-size:16px;line-height:1.6">';
+html += renderTextoLegendado(tr, audioId);
+html += '</div>';
 
     // PLAYER DO TRECHO: entre texto e referência. Nos dados: audio: "audios/fe.mp3"
     if (tr.audio) {
