@@ -5,7 +5,7 @@ const TEMAS_BRANHAM = [
     trechos: [
       {
         texto: `Vejam, Acabe reinava em Israel na época, ou sobre Israel, e ele foi o mais ímpio de todos os reis de Israel. Nunca houve um rei tão ímpio quanto Acabe, pois ele, tendo sido instruído e sabendo que não estava certo, falhou ao continuar desagradando a Deus em tudo que fazia. Embora possuísse um grande sistema militar, e as pessoas tivessem prosperado muito sob seu reinado, ainda assim não se pode desagradar a Deus e esperar passar impune por muito tempo. E então, em seu casamento, em vez de casar-se entre seu próprio povo, ele foi e se casou com uma pecadora, uma idólatra, adoração de ídolos. Ele se casou com Jezabel. E ela não era crente. E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve sempre se casar com crente. Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje. E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.`,
-        audio: "audios/principiosdecasamento1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/principiosdecasamento1.opus",
         referencia: "Esteja Certo De Deus, § 4-8"
       }
     ],
@@ -55,7 +55,7 @@ E posso provar-lhe que a Bíblia diz aqui: “Toda a terra se admirou após o po
 Quando a Roma pagã tornou-se a Roma papal, ela nunca cessou. O sistema do romanismo cessou; quando um novo rei entrava, ele simplesmente estabelecia uma nova ordem. Mas quando entrou na Roma pagã, através da igreja católica, através do papado, isto nunca cessa. Se um papa morre, eles elegem outro; um papa morre, eles levantam outro. “A besta que era, e já não é, mas que virá; que já não é, mas que virá; que… e vai à perdição.” ASSIM DIZ O ESPÍRITO SANTO, através das Escrituras.
 
 Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele. “Mas aquele que adorar a besta ou a imagem da besta, será atormentado na presença de Deus e na presença dos santos anjos.” Isso é o que o Senhor diz a respeito disto.`,
-        audio: "audios/besta.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/besta.opus",
         referencia: "A Marca da Besta - 13/05/1954, § 43-44, 124, 184-185, 194-199"
       }
     ],
@@ -77,7 +77,7 @@ Ele virá a qualquer coração humilde que se abra e diga: “Sim, Senhor Jesus,
 Esta bendita esperança que nós temos: “Cristo, o precursor, já veio.” Você sabe o que é um precursor? Algo que percorre antes, ou vai na frente. Cristo, sendo o precursor, logo, de nossa salvação, veio à terra; e para ser um exemplo da Igreja, que a Igreja havia de terminar Suas obras, ou continuar Suas obras, depois que Ele houvesse completado Seu sacrifício no Calvário. Você está vendo? Note.
 
 Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como você seria, ou alguma outra pessoa que O serve. Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
-        audio: "audios/melquisedeque1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/melquisedeque1.opus",
         referencia: "Melquisedeque, o Grande Príncipe e Rei - 09/01/1955, § 114-115, 117-119"
       }
     ],
@@ -91,7 +91,7 @@ Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como voc�
         texto: `A Bíblia disse em Apocalipse capítulo 6, quando a praga passou, ele disse: “Uma medida de trigo por um dinheiro, e duas medidas de cevada por um dinheiro; mas não danifiques o Meu vinho e o Meu azeite.” Gostaria de continuar em Apocalipse por algumas semanas, e entrar nisso, quem é esse vinho e azeite. “Não danifiques o Meu vinho e o Meu azeite. Não te aproximes disso.” Amém.
 
 Agora, notem estes castiçais de ouro. Este azeite era derramado nestes castiçais. Agora, o azeite era o que se punha na lâmpada, para queimar. Agora, Arão era… Era seu dever acender estas lâmpadas. E estas lâmpadas tinham de ser acesas. Considerem isto agora.`,
-        audio: "audios/vinhoeazeite1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite1.opus",
         referencia: "As Sete Eras da Igreja - 12/05/1954, § 185-186"
       },
       {
@@ -104,7 +104,7 @@ Lá se foi o cavalo branco; vimos o que ele fez, perfeitamente. Aqui vem o caval
 Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida natural. Era disso que estavam vivendo.
 
 Mas, simbolizando; Espírito, Azeite; e a alegria do vinho. “Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
-        audio: "audios/vinhoeazeite2.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite2.opus",
         referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 331-333"
       },
       {
@@ -118,7 +118,7 @@ Mas, simbolizando; Espírito, Azeite; e a alegria do vinho. “Essa Vida espirit
 O Azeite, como o tomamos em símbolo, significa o Espírito Santo. Está vendo? Vinho é o… e azeite, estão ligados, na Bíblia, à adoração. Está vendo? E o vinho, como colocamos, foi aí que obtive a ideia: “O estímulo.” O vinho estimula. E o vinho, em seu antítipo do seu natural, do estímulo, é a revelação.
 
 Agora pense. O que estimula a Igreja? A revelação. Está vendo? Assim, vinho, o vinho novo, seria… Agora observe. O azeite e o vinho andavam juntos, no sacrifício; andavam juntos, na adoração da igreja. Agora note, juntos, ligados.`,
-        audio: "audios/vinhoeazeite3.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite3.opus",
         referencia: "Perguntas e Respostas Sobre os Selos - 24/03/1963, § 102-105"
       }
     ],
@@ -156,12 +156,12 @@ Portanto, veja você, essa palavra eterno, ou perpétuo, pode ser aplicada de v�
         texto: `Um bebê é um bebê quando é formado, o primeiro germe, no ventre da mãe; é um bebê. Sou firmemente contra o controle de natalidade, vejam. Sim, senhor. Pois é tão mal tirar a vida de um bebezinho que não tem dois meses, quanto é sacar uma arma e atirar num homem a sangue frio. Sim, senhor, sou contra o controle de natalidade. Deus cuidará do que Deus envia.
 
 Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, pois o primeiro germe de vida está nele, o qual será a única vida que entrará… deixa outros espíritos entrarem nele. Então o bebê é gerado. Seus pequenos músculos tremem e saltam e se contorcem assim.`,
-        audio: "audios/metodoscontraceptivos1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos1.opus",
         referencia: "Perguntas e Respostas (Tendo a Lei a Sombra) - 16/05/1954, § 42-43"
       },
       {
         texto: `Quando… digo isto com respeito, senhoras, quando uma mulher deixa a cozinha, ela está fora do seu lugar. Isso mesmo. Esse é o seu lugar. Fora disso, ela não tem lugar. E agora, não sou duro com elas, mas só digo o que é a Verdade e o que a Bíblia… O homem era o cabeça da casa, mas isso foi nos dias da Bíblia. Ele não é mais. É o fantoche, ou é um… ou a babá, ou algo. E agora, não, elas querem cuidar de cães, praticar controle de natalidade e carregar um cãozinho nos braços por aí o tempo todo, para poder andar a noite toda. Queria saber hoje, quando centenas de bebezinhos são jogados nos rios e fossas, e não lhes é permitido viver, e casos de aborto e tudo mais sendo cometido; ó Jeová, vais permitir que uma coisa assim continue? [O irmão Branham bateu no púlpito seis vezes—Ed.] Hoje, quando uísque e cerveja, e vida noturna e tudo mais estão clamando. E até o púlpito ficou tão fraco que estão com medo de dizer algo. Jeová, vais permitir que tal absurdo prossiga? Ele responderá um dia. Oh, sua ira é terrível quando vem. Sim, senhor. Mulheres saindo e fazendo do olho de seu bebê um cinzeiro em que jogar as cinzas, e tudo mais. E as pessoas levam seus bebês a salões de cerveja, garotinhos e garotinhas de seis ou oito anos sentando-se, bebendo, e coisas assim. E a nação legalizando isso, e: “Está bem.” Oh, que coisa!`,
-        audio: "audios/metodoscontraceptivos2.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos2.opus",
         referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23"
       },
       {
