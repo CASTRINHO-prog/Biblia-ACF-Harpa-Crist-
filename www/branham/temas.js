@@ -102,8 +102,7 @@ Mas, simbolizando; Espírito, Azeite; e a alegria do vinho. “Essa Vida espirit
         referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 330-333"
       },
       {
-        texto: `Assim, não acho que haja. Agora, se há… Se você encontrou alguma, e está correta, ora, tudo bem. Mas, quanto a mim, eu não encontro nenhuma.
-6. Que significa “não danifiques o azeite e o vinho” em Apocalipse 6:6?
+        texto: `6. Que significa “não danifiques o azeite e o vinho” em Apocalipse 6:6?
 
 É o Espírito Santo. Está vendo? Acabamos de estudar isso. Provavelmente alguém, você sabe, que chegou um pouquinho tarde para a Mensagem, ele… bem, para as outras fitas, veja.
 
