@@ -235,18 +235,18 @@ function mudarTestamento() {
   preencherLivrosMenu();
 }
 
-// --- MENU BÍBLIA: sem Ler, sem capítulos. Testamento/Livro filtram a pesquisa ---
+// --- MENU BÍBLIA: sem Ler, sem capítulos. Phangano/Bukhu filtram a pesquisa ---
 function menuBiblia(){
   let ehSEH = versaoAtual === "SEH";
   mostrar(`
     <h3>${ehSEH ? "Bíblia CiSena" : "Bíblia ACF"}</h3>
-    <label>Testamento</label>
+    <label>${ehSEH ? "Phangano" : "Testamento"}</label>
     <select id="selTestamento" onchange="mudarTestamento()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">
-      <option value="Todos">${ehSEH ? "wonse" : "Todos"}</option>
+      <option value="Todos">${ehSEH ? "Wonse" : "Todos"}</option>
       <option value="Antigo">${ehSEH ? "PHANGANO YA KALE" : "Antigo"}</option>
       <option value="Novo">${ehSEH ? "PHANGANO ITSWA" : "Novo"}</option>
     </select>
-    <label>Livro</label>
+    <label>${ehSEH ? "Bukhu" : "Livro"}</label>
     <select id="selLivro" onchange="pesqBiblia(document.getElementById('pesqTexto').value)" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
     <input id="pesqTexto" placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
     <div id="resPesq"></div>
@@ -278,7 +278,7 @@ function preencherLivrosMenu(){
   let lista = testamentoAtual === "Antigo" ? livrosAntigo
             : testamentoAtual === "Novo" ? livrosNovo
             : [...livrosAntigo, ...livrosNovo];
-  sel.innerHTML = `<option value="Todos">${versaoAtual === "SEH" ? "wonse" : "Todos"}</option>` +
+  sel.innerHTML = `<option value="Todos">${versaoAtual === "SEH" ? "Wonse" : "Todos"}</option>` +
     lista.map(l => `<option value="${l}">${nomeExibir(l)}</option>`).join("");
 }
 
@@ -289,7 +289,7 @@ function mudarTestamento(){
   if (campo) pesqBiblia(campo.value);
 }
 
-// Pesquisa filtrada por Testamento e Livro
+// Pesquisa filtrada por Phangano e Bukhu
 function pesqBiblia(v){
   let el = document.getElementById("resPesq");
   if (!el) return;
