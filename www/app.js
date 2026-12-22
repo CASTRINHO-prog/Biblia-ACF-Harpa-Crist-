@@ -235,38 +235,87 @@ function mudarTestamento() {
   preencherLivrosMenu();
 }
 
-function menuBiblia() {
-  // POR: fica como está. SEH: cartões.
-  if (versaoAtual === "SEH") {
-    menuBibliaSEH();
-    return;
-  }
-
+// --- MENU BÍBLIA: sem Ler, sem capítulos. Testamento/Livro filtram a pesquisa ---
+function menuBiblia(){
+  let ehSEH = versaoAtual === "SEH";
   mostrar(`
-    <h3>Bíblia ACF</h3>
+    <h3>${ehSEH ? "Bíblia CiSena" : "Bíblia ACF"}</h3>
     <label>Testamento</label>
     <select id="selTestamento" onchange="mudarTestamento()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px">
-      <option value="Todos">Todos</option>
-      <option value="Antigo">Antigo</option>
-      <option value="Novo">Novo</option>
+      <option value="Todos">${ehSEH ? "wonse" : "Todos"}</option>
+      <option value="Antigo">${ehSEH ? "PHANGANO YA KALE" : "Antigo"}</option>
+      <option value="Novo">${ehSEH ? "PHANGANO ITSWA" : "Novo"}</option>
     </select>
     <label>Livro</label>
-    <select id="selLivro" onchange="atualizarCaps()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
-    <select id="selCap" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
-    <button onclick="lerSelecionado()" style="padding:12px 22px;background:#d4a017;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:10px">Ler</button>
-    <input placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
+    <select id="selLivro" onchange="pesqBiblia(document.getElementById('pesqTexto').value)" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
+    <input id="pesqTexto" placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
     <div id="resPesq"></div>
-    <div class="card" onclick="ir(()=>listaLivros('Antigo'))"><b>📖 ANTIGO TESTAMENTO</b><br><span>39 livros - Génesis a Malaquias</span></div>
-    <div class="card" onclick="ir(()=>listaLivros('Novo'))"><b>📖 NOVO TESTAMENTO</b><br><span>27 livros - Mateus a Apocalipse</span></div>
-    <div style="display:flex;justify-content:center;margin-top:60px">
-      <button onclick="trocarVersao('SEH')" title="Trocar versão" style="width:1cm;height:1cm;min-width:1cm;min-height:1cm;padding:0;border:0;border-radius:8px;background:#0f3d2e;color:#fff;font-size:11px;font-weight:bold;line-height:1">POR</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div class="card" onclick="ir(()=>listaLivros('Antigo'))" style="text-align:center">
+        <b>📖 ${ehSEH ? "PHANGANO YA KALE" : "ANTIGO TESTAMENTO"}</b><br>
+        <span>${ehSEH ? "Mabukhu 39 – Genesesi mpaka Malakiya" : "39 livros - Génesis a Malaquias"}</span>
+      </div>
+      <div class="card" onclick="ir(()=>listaLivros('Novo'))" style="text-align:center">
+        <b>📖 ${ehSEH ? "PHANGANO ITSWA" : "NOVO TESTAMENTO"}</b><br>
+        <span>${ehSEH ? "Mabukhu 27 – Matewu mpaka Apokalipsi" : "27 livros - Mateus a Apocalipse"}</span>
+      </div>
+    </div>
+    <div class="card" onclick="ir(()=>menuPaoDiario())" style="text-align:center"><b>🍞 PÃO DIÁRIO</b><br><span>Versículo de hoje</span></div>
+    <div class="card" onclick="ir(()=>menuNovidades())" style="text-align:center"><b>🆕 NOVIDADES</b><br><span>Temas novos do irmão Branham</span></div>
+    <div class="card" onclick="ir(()=>menuFavoritos())" style="text-align:center"><b>★ FAVORITOS</b><br><span>Os teus versículos guardados</span></div>
+    <div style="display:flex;justify-content:center;margin-top:40px">
+      <button onclick="ir(()=>menuVersoes())" style="width:1cm;height:1cm;padding:0;border:0;border-radius:8px;background:#0f3d2e;color:#fff;font-size:11px;font-weight:bold">${versaoAtual}</button>
     </div>
     <div style="text-align:center;font-size:11px;color:#666;margin-top:4px">VERSÕES</div>
-  `, "BÍBLIA");
-
-  let selT = document.getElementById("selTestamento");
-  if (selT) selT.value = testamentoAtual;
+  `,"BÍBLIA");
+  document.getElementById("selTestamento").value = testamentoAtual;
   preencherLivrosMenu();
+}
+
+function preencherLivrosMenu(){
+  let sel = document.getElementById("selLivro");
+  if (!sel) return;
+  let lista = testamentoAtual === "Antigo" ? livrosAntigo
+            : testamentoAtual === "Novo" ? livrosNovo
+            : [...livrosAntigo, ...livrosNovo];
+  sel.innerHTML = `<option value="Todos">${versaoAtual === "SEH" ? "wonse" : "Todos"}</option>` +
+    lista.map(l => `<option value="${l}">${nomeExibir(l)}</option>`).join("");
+}
+
+function mudarTestamento(){
+  testamentoAtual = document.getElementById("selTestamento").value;
+  preencherLivrosMenu();
+  let campo = document.getElementById("pesqTexto");
+  if (campo) pesqBiblia(campo.value);
+}
+
+// Pesquisa filtrada por Testamento e Livro
+function pesqBiblia(v){
+  let el = document.getElementById("resPesq");
+  if (!el) return;
+  if (!v || v.length < 3){ el.innerHTML = ""; return; }
+
+  let selLivro = document.getElementById("selLivro");
+  let livroEscolhido = selLivro ? selLivro.value : "Todos";
+  let nomes;
+  if (livroEscolhido !== "Todos") nomes = [livroEscolhido];
+  else if (testamentoAtual === "Antigo") nomes = livrosAntigo;
+  else if (testamentoAtual === "Novo") nomes = livrosNovo;
+  else nomes = [...livrosAntigo, ...livrosNovo];
+
+  let achados = [];
+  nomes.forEach(nome => {
+    let l = getLivro(nome);
+    if (!l) return;
+    for (let c in l.capitulos){
+      (l.capitulos[c].versos || []).forEach((verso, i) => {
+        let txt = String(verso || "");
+        if (txt.toLowerCase().includes(v.toLowerCase()))
+          achados.push(`<div class="card" onclick="ir(()=>mostraCapitulo('${nome}',${c}))"><b>${nomeExibir(nome)} ${c}:${i+1}</b><br>${txt}</div>`);
+      });
+    }
+  });
+  el.innerHTML = achados.length ? achados.join("") : "<p>Nenhum resultado.</p>";
 }
 
 function cartaoLivroSEH(l) {
