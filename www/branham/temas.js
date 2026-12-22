@@ -93,13 +93,13 @@ Agora, notem estes castiçais de ouro. Este azeite era derramado nestes castiça
 
 Em outras palavras, deste modo: “Se apanhares alguns do Meu pequeno Rebanho, que estiverem cheios do Meu Azeite e vinho, veja, vinho e Azeite da pura Palavra, veja, e vais matá-los. Porque, tu, tu estás fazendo isso. Isso é o que tu estás fazendo. Não os forces a dizer Ave Maria, ou fazer alguma coisa assim, ou algum dos teus credos. Não os toques. Eles sabem para onde estão indo, porque estão ungidos com Meu Azeite. E sendo ungidos com Meu Azeite, eles têm o vinho da alegria, porque conhecem Minha Palavra de promessa de que Eu vou ressuscitá-los. Não danifiques Isso! Não vás tentar confundi-los. Porque, fica longe Disso. Não.”
 
-Lá se foi o cavalo branco; vimos o que ele fez, perfeitamente. Aqui vem o cavalo vermelho; vimos exatamente o que ele fez. Aqui vem o cavalo preto. Veja, ele é o mesmo cavaleiro o tempo todo, o que ele está fazendo, ao longo das eras.
+[...] Aqui vem o cavalo preto, cavalgando agora, Idade Média. Lá se foi o cavalo branco; vimos o que ele fez, perfeitamente. Aqui vem o cavalo vermelho; vimos exatamente o que ele fez. Aqui vem o cavalo preto. Veja, ele é o mesmo cavaleiro o tempo todo, o que ele está fazendo, ao longo das eras.
 
 Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida natural. Era disso que estavam vivendo.
 
 Mas, simbolizando; Espírito, Azeite; e a alegria do vinho. “Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite2.opus",
-        referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 331-333"
+        referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 330-333"
       },
       {
         texto: `Assim, não acho que haja. Agora, se há… Se você encontrou alguma, e está correta, ora, tudo bem. Mas, quanto a mim, eu não encontro nenhuma.
