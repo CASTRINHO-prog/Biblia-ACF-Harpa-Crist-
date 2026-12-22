@@ -68,10 +68,6 @@ Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele.
       {
         texto: `Todas estas grandes promessas, nós resumimos a uma coisa, que: “Jesus, nosso precursor, Que era a Semente de Abraão,” através do Espírito Santo nos chamou para esta bendita esperança que nós agora temos: “uma âncora da alma, firme e segura, ancorada dentro do véu.” Este Jesus, foi feito um precursor, que estava na ordem de Melquisedeque.
 
-Agora, este grande Homem, Melquisedeque, nós desejamos falar sobre Ele durante os próximos minutos. Apressando-nos, os próximos dez ou quinze minutos.
-
-E então, para a fila de oração, edifique sua fé agora. Não deixe o diabo lhe roubar algo. Você está aqui esta manhã, neste pequeno edifício, onde o Deus Todo-Poderoso entrará nesta humilde habitação aqui. Você diz: “Parece ruinzinho.” Porém Ele veio a uma mangedoura.
-
 Ele virá a qualquer coração humilde que se abra e diga: “Sim, Senhor Jesus, eu creio Nisto. Eu talvez nem mesmo entenda Isto, porém de qualquer maneira eu creio Nisto.”
 
 Esta bendita esperança que nós temos: “Cristo, o precursor, já veio.” Você sabe o que é um precursor? Algo que percorre antes, ou vai na frente. Cristo, sendo o precursor, logo, de nossa salvação, veio à terra; e para ser um exemplo da Igreja, que a Igreja havia de terminar Suas obras, ou continuar Suas obras, depois que Ele houvesse completado Seu sacrifício no Calvário. Você está vendo? Note.
