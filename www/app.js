@@ -235,7 +235,7 @@ function mudarTestamento() {
   preencherLivrosMenu();
 }
 
-// --- MENU BÍBLIA: sem Ler, sem capítulos. Phangano/Bukhu filtram a pesquisa ---
+// --- MENU BÍBLIA: visual do print, sem Ler, sem capítulos ---
 function menuBiblia(){
   let ehSEH = versaoAtual === "SEH";
   mostrar(`
@@ -248,22 +248,22 @@ function menuBiblia(){
     </select>
     <label>${ehSEH ? "Bukhu" : "Livro"}</label>
     <select id="selLivro" onchange="pesqBiblia(document.getElementById('pesqTexto').value)" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"></select>
-    <input id="pesqTexto" placeholder="Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
+    <input id="pesqTexto" placeholder="🔍 Pesquisar..." oninput="pesqBiblia(this.value)" style="margin-bottom:16px">
     <div id="resPesq"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-      <div class="card" onclick="ir(()=>listaLivros('Antigo'))" style="text-align:center">
-        <b>📖 ${ehSEH ? "PHANGANO YA KALE" : "ANTIGO TESTAMENTO"}</b><br>
-        <span>${ehSEH ? "Mabukhu 39 – Genesesi mpaka Malakiya" : "39 livros - Génesis a Malaquias"}</span>
-      </div>
-      <div class="card" onclick="ir(()=>listaLivros('Novo'))" style="text-align:center">
-        <b>📖 ${ehSEH ? "PHANGANO ITSWA" : "NOVO TESTAMENTO"}</b><br>
-        <span>${ehSEH ? "Mabukhu 27 – Matewu mpaka Apokalipsi" : "27 livros - Mateus a Apocalipse"}</span>
-      </div>
+    <div class="card" onclick="ir(()=>listaLivros('Antigo'))">
+      <b>📖 ${ehSEH ? "PHANGANO YA KALE" : "ANTIGO TESTAMENTO"}</b><br>
+      <span>${ehSEH ? "Mabukhu 39 – Genesesi mpaka Malakiya" : "39 livros - Génesis a Malaquias"}</span>
     </div>
-    <div class="card" onclick="ir(()=>menuPaoDiario())" style="text-align:center"><b>🍞 PÃO DIÁRIO</b><br><span>Versículo de hoje</span></div>
-    <div class="card" onclick="ir(()=>menuNovidades())" style="text-align:center"><b>🆕 NOVIDADES</b><br><span>Temas novos do irmão Branham</span></div>
-    <div class="card" onclick="ir(()=>menuFavoritos())" style="text-align:center"><b>★ FAVORITOS</b><br><span>Os teus versículos guardados</span></div>
-    <div style="display:flex;justify-content:center;margin-top:40px">
+    <div class="card" onclick="ir(()=>listaLivros('Novo'))">
+      <b>📖 ${ehSEH ? "PHANGANO ITSWA" : "NOVO TESTAMENTO"}</b><br>
+      <span>${ehSEH ? "Mabukhu 27 – Matewu mpaka Apokalipsi" : "27 livros - Mateus a Apocalipse"}</span>
+    </div>
+    <div style="display:flex;gap:10px;margin:14px 0 10px 0">
+      <button onclick="ir(()=>menuFavoritos())" style="flex:1;padding:14px;border:0;border-radius:12px;background:#e8e8e8;font-size:16px;font-weight:bold">★ Favoritos</button>
+      <button onclick="ir(()=>menuPaoDiario())" style="flex:1;padding:14px;border:0;border-radius:12px;background:#e8e8e8;font-size:16px;font-weight:bold">🍞 Pão Diário</button>
+    </div>
+    <button onclick="ir(()=>menuNovidades())" style="width:100%;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:#fff;font-size:16px;font-weight:bold">🆕 Filtrar Novidades</button>
+    <div style="display:flex;justify-content:center;margin-top:50px">
       <button onclick="ir(()=>menuVersoes())" style="width:1cm;height:1cm;padding:0;border:0;border-radius:8px;background:#0f3d2e;color:#fff;font-size:11px;font-weight:bold">${versaoAtual}</button>
     </div>
     <div style="text-align:center;font-size:11px;color:#666;margin-top:4px">VERSÕES</div>
