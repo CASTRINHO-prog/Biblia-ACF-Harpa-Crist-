@@ -846,7 +846,7 @@ function formatarHino(texto) {
 }
 
 // ===== PLAYER HINO: só na letra do hino =====
-let BASE_AUDIO_HINOS = "audios/";
+let BASE_AUDIO_HINOS = "https://castrinho-prog.github.io/castrinho-audios/";
 let hinoAtualNumero = null;
 
 function slugHino(titulo) {
