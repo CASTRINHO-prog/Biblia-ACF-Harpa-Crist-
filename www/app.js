@@ -634,7 +634,7 @@ function abrirTemaBranham(id) {
     if (tr.audio) {
       html += `
       <div style="margin:14px 0 6px 0">
-        <audio id="${audioId}" src="${tr.audio}" preload="metadata" ontimeupdate="atualizarPlayerTrecho('${audioId}')" onloadedmetadata="atualizarPlayerTrecho('${audioId}')" onended="pararPlayerTrecho('${audioId}')"></audio>
+        <audio id="${audioId}" src="${tr.audio.replace(/^audios\//,'https://castrinho-prog.github.io/castrinho-audios/')}" preload="metadata" ontimeupdate="atualizarPlayerTrecho('${audioId}')" onloadedmetadata="atualizarPlayerTrecho('${audioId}')" onended="pararPlayerTrecho('${audioId}')"></audio>
         <div style="display:flex;align-items:center;gap:10px">
           <input type="range" id="barra_${audioId}" value="0" min="0" max="100" step="0.1" oninput="pularParaTrecho('${audioId}', this.value)" style="flex:1;accent-color:#0f3d2e;cursor:pointer">
           <span id="tempo_${audioId}" style="font-size:14px;color:#555;min-width:45px;text-align:right">0:00</span>
