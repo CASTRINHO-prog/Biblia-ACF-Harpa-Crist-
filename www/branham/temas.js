@@ -28,17 +28,23 @@ const TEMAS_BRANHAM = [
     novo: true,
     trechos: [
       {
-        texto: `Agora observe, ele tinha “sete cabeças, dez chifres.” E observe quando ele “sobe do mar.” Agora Apocalipse 17, você que está anotando, 17:15, diz que as—as águas representam “grande quantidade e multidões de povos.” Assim esta besta representa “poder, poder ímpio.” “Besta de rapina se levantou do meio do povo, e parou sobre as areias do mar. [...] 
+        texto:`Agora observe, ele tinha “sete cabeças, dez chifres.” E observe quando ele “sobe do mar.”
 
-Mas a hierarquia católica pode falar em Roma, e todas as nações lhe atenderão. Isso mesmo. Ali está ele. Agora vamos ver onde ele está, e ver se esse é ele ou não, ver se ele está corretamente retratado aqui. Muito bem.
+Agora Apocalipse 17, você que está anotando, 17:15, diz que as—as águas representam “grande quantidade e multidões de povos.” Assim esta besta representa “poder, poder ímpio.”
 
-… e vi uma mulher assentada sobre uma besta de cor escarlate, (rica), que estava cheia de nomes de blasfêmia,…
+“Besta de rapina se levantou do meio do povo, e parou sobre as areias do mar. [...]
 
-Falso batismo; falsa economia; guiando cegamente o povo, dizendo-lhes que eles podem simplesmente vir à igreja, fazer sua confissão, e assim por diante, rezar uma “Ave-Maria,” fazer uma penitência. Ignorância! Absurdo! Não entendo como é que pessoas, boas mentes civilizadas, poderiam crer em tais coisas.
+Mas a hierarquia católica pode falar em Roma, e todas as nações lhe atenderão. Isso mesmo.
 
-… e tinha sete cabeças…
+Ali está ele. Agora vamos ver onde ele está, e ver se esse é ele ou não, ver se ele está corretamente retratado aqui.
 
-Aí está novamente, este mesmo demônio que está em derredor, o dragão vermelho, a besta e tudo mais, tem “sete cabeças; dez chifres.”
+Muito bem. e vi uma mulher assentada sobre uma besta de cor escarlate, (rica), que estava cheia de nomes de blasfêmia,…
+
+Falso batismo; falsa economia; guiando cegamente o povo, dizendo-lhes que eles podem simplesmente vir à igreja, fazer sua confissão, e assim por diante, rezar uma “Ave-Maria,” fazer uma penitência.
+
+Ignorância! Absurdo! Não entendo como é que pessoas, boas mentes civilizadas, poderiam crer em tais coisas.
+
+e tinha sete cabeças… Aí está novamente, este mesmo demônio que está em derredor, o dragão vermelho, a besta e tudo mais, tem “sete cabeças; dez chifres.”
 
 “E a mulher,” a mulher, agora, a igreja. Agora, a besta é o “poder” que ela tinha, a igreja católica romana, porém o poder católico romano. Mas, aqui está a igreja falando agora.
 
@@ -48,13 +54,29 @@ Aí está ela; e alguma igreja que você conhece. Não é? Tem de estar aí; ela
 
 E, na sua testa, estava escrito o nome: MISTÉRIO, A GRANDE BABILÔNIA, A MÃE DAS PROSTITUIÇÕES E A ABOMINAÇÃO DA TERRA.
 
-Muito bem, protestantes, aqui é onde vocês ficam em situação difícil. Vocês admitem que ela é uma prostituta, mas ela era a “MÃE” (de quê, de filhos?) “DE MERETRIZES.” Seriam mulheres. Certo? [A congregação diz: “Amém.”—Ed.] Seriam igrejas, então. Certo? [“Amém.”] Ela é a igreja mãe então. Não é? [“Amém.”] De onde veio Martinho Lutero? Catolicismo. De onde foram todos estes chocados? Catolicismo, trazendo sua mesma doutrina, e vocês se submetem a ela.
+Muito bem, protestantes, aqui é onde vocês ficam em situação difícil.
 
-E posso provar-lhe que a Bíblia diz aqui: “Toda a terra se admirou após o poder desta besta; que era, e já não é, mas que virá.” Como poderia ser isto, “era, e não é”? Disse: “A terra toda se admirou após ela.”
+Vocês admitem que ela é uma prostituta, mas ela era a “MÃE” (de quê, de filhos?) “DE MERETRIZES.”
 
-Quando a Roma pagã tornou-se a Roma papal, ela nunca cessou. O sistema do romanismo cessou; quando um novo rei entrava, ele simplesmente estabelecia uma nova ordem. Mas quando entrou na Roma pagã, através da igreja católica, através do papado, isto nunca cessa. Se um papa morre, eles elegem outro; um papa morre, eles levantam outro. “A besta que era, e já não é, mas que virá; que já não é, mas que virá; que… e vai à perdição.” ASSIM DIZ O ESPÍRITO SANTO, através das Escrituras.
+Seriam mulheres. Certo? [A congregação diz: “Amém.”—Ed.] Seriam igrejas, então. Certo? [“Amém.”]
 
-Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele. “Mas aquele que adorar a besta ou a imagem da besta, será atormentado na presença de Deus e na presença dos santos anjos.” Isso é o que o Senhor diz a respeito disto.`,
+Ela é a igreja mãe então. Não é? [“Amém.”] De onde veio Martinho Lutero? Catolicismo. De onde foram todos estes chocados? Catolicismo, trazendo sua mesma doutrina, e vocês se submetem a ela.
+
+E posso provar-lhe que a Bíblia diz aqui: “Toda a terra se admirou após o poder desta besta; que era, e já não é, mas que virá.”
+
+Como poderia ser isto, “era, e não é”? Disse: “A terra toda se admirou após ela.”
+
+Quando a Roma pagã tornou-se a Roma papal, ela nunca cessou.
+
+O sistema do romanismo cessou; quando um novo rei entrava, ele simplesmente estabelecia uma nova ordem. Mas quando entrou na Roma pagã, através da igreja católica, através do papado, isto nunca cessa.
+
+Se um papa morre, eles elegem outro; um papa morre, eles levantam outro.
+
+“A besta que era, e já não é, mas que virá; que já não é, mas que virá; que… e vai à perdição.” ASSIM DIZ O ESPÍRITO SANTO, através das Escrituras.
+
+Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele.
+
+“Mas aquele que adorar a besta ou a imagem da besta, será atormentado na presença de Deus e na presença dos santos anjos.” Isso é o que o Senhor diz a respeito disto.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/besta.opus",
         referencia: "A Marca da Besta - 13/05/1954, § 43-44, 124, 184-185, 194-199"
       }
