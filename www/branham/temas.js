@@ -112,6 +112,7 @@ Note. Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; com
 
 Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/melquisedeque1.opus",
+        tempos: [37.6, 49.9, 77.7, 116.9, 139.3, 184.2],
         referencia: "Melquisedeque, o Grande Príncipe e Rei - 09/01/1955, § 114-115, 117-119"
       }
     ],
@@ -205,6 +206,7 @@ Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, p
 
 Então o bebê é gerado. Seus pequenos músculos tremem e saltam e se contorcem assim.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos1.opus",
+        tempos: [23.4, 56.8, 84.5, 96.1],
         referencia: "Perguntas e Respostas (Tendo a Lei a Sombra) - 16/05/1954, § 42-43"
       },
       {
@@ -220,7 +222,8 @@ Hoje, quando uísque e cerveja, e vida noturna e tudo mais estão clamando. E at
 
 Mulheres saindo e fazendo do olho de seu bebê um cinzeiro em que jogar as cinzas, e tudo mais. E as pessoas levam seus bebês a salões de cerveja, garotinhos e garotinhas de seis ou oito anos sentando-se, bebendo, e coisas assim. E a nação legalizando isso, e: “Está bem.”`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos2.opus",
-        referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23"
+        tempos: [23.4, 52.4, 71.5, 102.4, 145.8, 180],
+        referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23, 143"
       },
       {
         texto: `Naturalmente, hoje é um ídolo; mas há mulher que apanha um cachorrinho e dá a ele o cuidado de uma mãe, e pratica controle de natalidade, porque quer ir a bailes e festas, e se comportar assim, e não tem tempo para o filho. Ela sabe que pode engaiolar o cão em algum lugar, levá-lo consigo. É exatamente isso, veja. Pratica controle de natalidade, e então vai à igreja e canta no coro; usa shorts, calças compridas, tudo mais, e se chama de cristã; corta bem curto o cabelo e ainda assim diz que está em companheirismo com Deus, quando a Bíblia disse que ela não está. É exatamente isso.
