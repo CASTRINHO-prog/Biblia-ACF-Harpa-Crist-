@@ -4,8 +4,18 @@ const TEMAS_BRANHAM = [
     titulo: "Princípios de casamento",
     trechos: [
       {
-        texto: `Vejam, Acabe reinava em Israel na época, ou sobre Israel, e ele foi o mais ímpio de todos os reis de Israel. Nunca houve um rei tão ímpio quanto Acabe, pois ele, tendo sido instruído e sabendo que não estava certo, falhou ao continuar desagradando a Deus em tudo que fazia. Embora possuísse um grande sistema militar, e as pessoas tivessem prosperado muito sob seu reinado, ainda assim não se pode desagradar a Deus e esperar passar impune por muito tempo. E então, em seu casamento, em vez de casar-se entre seu próprio povo, ele foi e se casou com uma pecadora, uma idólatra, adoração de ídolos. Ele se casou com Jezabel. E ela não era crente. E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve sempre se casar com crente. Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje. E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/principiosdecasamento1.opus",
+        texto: `Vejam, Acabe reinava em Israel na época, ou sobre Israel, e ele foi o mais ímpio de todos os reis de Israel. Nunca houve um rei tão ímpio quanto Acabe, pois ele, tendo sido instruído e sabendo que não estava certo, falhou ao continuar desagradando a Deus em tudo que fazia.
+
+Embora possuísse um grande sistema militar, e as pessoas tivessem prosperado muito sob seu reinado, ainda assim não se pode desagradar a Deus e esperar passar impune por muito tempo.
+
+E então, em seu casamento, em vez de casar-se entre seu próprio povo, ele foi e se casou com uma pecadora, uma idólatra, adoração de ídolos. Ele se casou com Jezabel. E ela não era crente.
+
+E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve sempre se casar com crente.
+
+Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje.
+
+E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.`,
+          audio: "https://castrinho-prog.github.io/castrinho-audios/principiosdecasamento1.opus",
         referencia: "Esteja Certo De Deus, § 4-8"
       }
     ],
@@ -88,11 +98,17 @@ Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele.
     titulo: "Melquisedeque",
     trechos: [
       {
-        texto: `Todas estas grandes promessas, nós resumimos a uma coisa, que: “Jesus, nosso precursor, Que era a Semente de Abraão,” através do Espírito Santo nos chamou para esta bendita esperança que nós agora temos: “uma âncora da alma, firme e segura, ancorada dentro do véu.” Este Jesus, foi feito um precursor, que estava na ordem de Melquisedeque.
+        texto:`Todas estas grandes promessas, nós resumimos a uma coisa, que: “Jesus, nosso precursor, Que era a Semente de Abraão,” através do Espírito Santo nos chamou para esta bendita esperança que nós agora temos: “uma âncora da alma, firme e segura, ancorada dentro do véu.”
 
-Esta bendita esperança que nós temos: “Cristo, o precursor, já veio.” Você sabe o que é um precursor? Algo que percorre antes, ou vai na frente. Cristo, sendo o precursor, logo, de nossa salvação, veio à terra; e para ser um exemplo da Igreja, que a Igreja havia de terminar Suas obras, ou continuar Suas obras, depois que Ele houvesse completado Seu sacrifício no Calvário. Você está vendo? Note.
+Este Jesus, foi feito um precursor, que estava na ordem de Melquisedeque.
 
-Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como você seria, ou alguma outra pessoa que O serve. Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
+Esta bendita esperança que nós temos: “Cristo, o precursor, já veio.” Você sabe o que é um precursor? Algo que percorre antes, ou vai na frente.
+
+Cristo, sendo o precursor, logo, de nossa salvação, veio à terra; e para ser um exemplo da Igreja, que a Igreja havia de terminar Suas obras, ou continuar Suas obras, depois que Ele houvesse completado Seu sacrifício no Calvário. Você está vendo?
+
+Note. Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como você seria, ou alguma outra pessoa que O serve.
+
+Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/melquisedeque1.opus",
         referencia: "Melquisedeque, o Grande Príncipe e Rei - 09/01/1955, § 114-115, 117-119"
       }
@@ -104,27 +120,35 @@ Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como voc�
     titulo: "Vinho e azeite",
     trechos: [
       {
-        texto: `A Bíblia disse em Apocalipse capítulo 6, quando a praga passou, ele disse: “Uma medida de trigo por um dinheiro, e duas medidas de cevada por um dinheiro; mas não danifiques o Meu vinho e o Meu azeite.” Gostaria de continuar em Apocalipse por algumas semanas, e entrar nisso, quem é esse vinho e azeite. “Não danifiques o Meu vinho e o Meu azeite. Não te aproximes disso.” Amém.
+        texto:`A Bíblia disse em Apocalipse capítulo 6, quando a praga passou, ele disse: “Uma medida de trigo por um dinheiro, e duas medidas de cevada por um dinheiro; mas não danifiques o Meu vinho e o Meu azeite.”
 
-Agora, notem estes castiçais de ouro. Este azeite era derramado nestes castiçais. Agora, o azeite era o que se punha na lâmpada, para queimar. Agora, Arão era… Era seu dever acender estas lâmpadas. E estas lâmpadas tinham de ser acesas. Considerem isto agora.`,
+Gostaria de continuar em Apocalipse por algumas semanas, e entrar nisso, quem é esse vinho e azeite. “Não danifiques o Meu vinho e o Meu azeite. Não te aproximes disso.” Amém.
+
+Agora, notem estes castiçais de ouro. Este azeite era derramado nestes castiçais. Agora, o azeite era o que se punha na lâmpada, para queimar.
+
+Agora, Arão era… Era seu dever acender estas lâmpadas. E estas lâmpadas tinham de ser acesas. Considerem isto agora.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite1.opus",
         referencia: "As Sete Eras da Igreja - 12/05/1954, § 185-186"
       },
       {
-        texto: `Então o que Ele diz a este cavaleiro que está no preto? “Não danifiques Meu vinho e Meu Azeite! Não toques Nele, Meu vinho e Azeite! Só tenho um pouquinho Dele lá embaixo, mas ainda tem um pouquinho ali. Sim. Agora tu podes prosseguir e pesar todo esse tipo de vida que estás divulgando; depende de ti. Tu pagarás por isso lá embaixo. Mas quando topares com esse vinho e Azeite, deixa-O em paz!” Oh, que coisa!
+        texto:`Então o que Ele diz a este cavaleiro que está no preto? “Não danifiques Meu vinho e Meu Azeite! Não toques Nele, Meu vinho e Azeite! Só tenho um pouquinho Dele lá embaixo, mas ainda tem um pouquinho ali. Sim. Agora tu podes prosseguir e pesar todo esse tipo de vida que estás divulgando; depende de ti. Tu pagarás por isso lá embaixo. Mas quando topares com esse vinho e Azeite, deixa-O em paz!”
 
-Em outras palavras, deste modo: “Se apanhares alguns do Meu pequeno Rebanho, que estiverem cheios do Meu Azeite e vinho, veja, vinho e Azeite da pura Palavra, veja, e vais matá-los. Porque, tu, tu estás fazendo isso. Isso é o que tu estás fazendo. Não os forces a dizer Ave Maria, ou fazer alguma coisa assim, ou algum dos teus credos. Não os toques. Eles sabem para onde estão indo, porque estão ungidos com Meu Azeite. E sendo ungidos com Meu Azeite, eles têm o vinho da alegria, porque conhecem Minha Palavra de promessa de que Eu vou ressuscitá-los. Não danifiques Isso! Não vás tentar confundi-los. Porque, fica longe Disso. Não.”
+Oh, que coisa! Em outras palavras, deste modo: “Se apanhares alguns do Meu pequeno Rebanho, que estiverem cheios do Meu Azeite e vinho, veja, vinho e Azeite da pura Palavra, veja, e vais matá-los. Porque, tu, tu estás fazendo isso. Isso é o que tu estás fazendo. Não os forces a dizer Ave Maria, ou fazer alguma coisa assim, ou algum dos teus credos.
+
+Não os toques. Eles sabem para onde estão indo, porque estão ungidos com Meu Azeite.
+
+E sendo ungidos com Meu Azeite, eles têm o vinho da alegria, porque conhecem Minha Palavra de promessa de que Eu vou ressuscitá-los. Não danifiques Isso! Não vás tentar confundi-los. Porque, fica longe Disso. Não.”
 
 [...] Aqui vem o cavalo preto, cavalgando agora, Idade Média. Lá se foi o cavalo branco; vimos o que ele fez, perfeitamente. Aqui vem o cavalo vermelho; vimos exatamente o que ele fez. Aqui vem o cavalo preto. Veja, ele é o mesmo cavaleiro o tempo todo, o que ele está fazendo, ao longo das eras.
 
-Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida natural. Era disso que estavam vivendo.
+Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida natural. Era disso que estavam vivendo. Mas, simbolizando; Espírito, Azeite; e a alegria do vinho.
 
-Mas, simbolizando; Espírito, Azeite; e a alegria do vinho. “Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
+“Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite2.opus",
         referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 330-333"
       },
       {
-        texto: `6. Que significa “não danifiques o azeite e o vinho” em Apocalipse 6:6?
+        texto:`6. Que significa “não danifiques o azeite e o vinho” em Apocalipse 6:6?
 
 É o Espírito Santo. Está vendo? Acabamos de estudar isso. Provavelmente alguém, você sabe, que chegou um pouquinho tarde para a Mensagem, ele… bem, para as outras fitas, veja.
 
@@ -168,14 +192,28 @@ Portanto, veja você, essa palavra eterno, ou perpétuo, pode ser aplicada de v�
     titulo: "Métodos contraceptivos",
     trechos: [
       {
-        texto: `Um bebê é um bebê quando é formado, o primeiro germe, no ventre da mãe; é um bebê. Sou firmemente contra o controle de natalidade, vejam. Sim, senhor. Pois é tão mal tirar a vida de um bebezinho que não tem dois meses, quanto é sacar uma arma e atirar num homem a sangue frio. Sim, senhor, sou contra o controle de natalidade. Deus cuidará do que Deus envia.
+        texto:`Um bebê é um bebê quando é formado, o primeiro germe, no ventre da mãe; é um bebê. Sou firmemente contra o controle de natalidade, vejam. Sim, senhor.
 
-Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, pois o primeiro germe de vida está nele, o qual será a única vida que entrará… deixa outros espíritos entrarem nele. Então o bebê é gerado. Seus pequenos músculos tremem e saltam e se contorcem assim.`,
+Pois é tão mal tirar a vida de um bebezinho que não tem dois meses, quanto é sacar uma arma e atirar num homem a sangue frio. Sim, senhor, sou contra o controle de natalidade. Deus cuidará do que Deus envia. Isso é...
+
+Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, pois o primeiro germe de vida está nele, o qual será a única vida que entrará… deixa outros espíritos entrarem nele.
+
+Então o bebê é gerado. Seus pequenos músculos tremem e saltam e se contorcem assim.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos1.opus",
         referencia: "Perguntas e Respostas (Tendo a Lei a Sombra) - 16/05/1954, § 42-43"
       },
       {
-        texto: `Quando… digo isto com respeito, senhoras, quando uma mulher deixa a cozinha, ela está fora do seu lugar. Isso mesmo. Esse é o seu lugar. Fora disso, ela não tem lugar. E agora, não sou duro com elas, mas só digo o que é a Verdade e o que a Bíblia… O homem era o cabeça da casa, mas isso foi nos dias da Bíblia. Ele não é mais. É o fantoche, ou é um… ou a babá, ou algo. E agora, não, elas querem cuidar de cães, praticar controle de natalidade e carregar um cãozinho nos braços por aí o tempo todo, para poder andar a noite toda. Queria saber hoje, quando centenas de bebezinhos são jogados nos rios e fossas, e não lhes é permitido viver, e casos de aborto e tudo mais sendo cometido; ó Jeová, vais permitir que uma coisa assim continue? [O irmão Branham bateu no púlpito seis vezes—Ed.] Hoje, quando uísque e cerveja, e vida noturna e tudo mais estão clamando. E até o púlpito ficou tão fraco que estão com medo de dizer algo. Jeová, vais permitir que tal absurdo prossiga? Ele responderá um dia. Oh, sua ira é terrível quando vem. Sim, senhor. Mulheres saindo e fazendo do olho de seu bebê um cinzeiro em que jogar as cinzas, e tudo mais. E as pessoas levam seus bebês a salões de cerveja, garotinhos e garotinhas de seis ou oito anos sentando-se, bebendo, e coisas assim. E a nação legalizando isso, e: “Está bem.” Oh, que coisa!`,
+        texto:`Quando… digo isto com respeito, senhoras, quando uma mulher deixa a cozinha, ela está fora do seu lugar. Isso mesmo. Esse é o seu lugar. Fora disso, ela não tem lugar.
+
+E agora, não sou duro com elas, mas só digo o que é a Verdade e o que a Bíblia… O homem era o cabeça da casa, mas isso foi nos dias da Bíblia. Ele não é mais. É o fantoche, ou é um… ou a babá, ou algo.
+
+E agora, não, elas querem cuidar de cães, praticar controle de natalidade e carregar um cãozinho nos braços por aí o tempo todo, para poder andar a noite toda.
+
+Queria saber hoje, quando centenas de bebezinhos são jogados nos rios e fossas, e não lhes é permitido viver, e casos de aborto e tudo mais sendo cometido; ó Jeová, vais permitir que uma coisa assim continue? [O irmão Branham bateu no púlpito seis vezes—Ed.]
+
+Hoje, quando uísque e cerveja, e vida noturna e tudo mais estão clamando. E até o púlpito ficou tão fraco que estão com medo de dizer algo. Jeová, vais permitir que tal absurdo prossiga? Ele responderá um dia. Oh, sua ira é terrível quando vem. Sim, senhor.
+
+Mulheres saindo e fazendo do olho de seu bebê um cinzeiro em que jogar as cinzas, e tudo mais. E as pessoas levam seus bebês a salões de cerveja, garotinhos e garotinhas de seis ou oito anos sentando-se, bebendo, e coisas assim. E a nação legalizando isso, e: “Está bem.”`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos2.opus",
         referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23"
       },
