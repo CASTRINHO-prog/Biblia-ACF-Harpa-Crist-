@@ -22,7 +22,7 @@ function voltar(){if(historico.length<=1){historico=[];inicio();return;}historic
 function setAba(aba){let nav=document.getElementById("bottomNav");if(nav)nav.style.display="flex";document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.remove("ativo"));let id={biblia:"abaBiblia",harpa:"abaHarpa",branham:"abaBranham",quizzes:"abaQuizzes"}[aba];let b=document.getElementById(id);if(b)b.classList.add("ativo");historico=[];if(aba==="biblia")menuBiblia();if(aba==="harpa"){historico=[()=>menuHarpa()];menuHarpa();}if(aba==="branham")telaBranham();if(aba==="quizzes")menuQuizzes();}
 function inicio(){let nav=document.getElementById("bottomNav");if(nav)nav.style.display="flex";setAba("biblia");}
 // MENU PRINCIPAL
-function menuBiblia(){let s=versaoAtual==="SEH";mostrar(`<h3>${s?"Bíblia CiSena":"Bíblia ACF"}</h3>
+function menuBiblia(){let s=versaoAtual==="SEH";mostrar(`<div style="display:flex;justify-content:space-between;align-items:center"><h3>${s?"Bíblia CiSena":"Bíblia ACF"}</h3>${botaoRetomar(s)}</div>
 <label>${s?"Phangano":"Testamento"}</label>
 <select id="selTestamento" onchange="mudarTestamento()" style="width:100%;padding:12px;border-radius:10px;font-size:16px;margin-bottom:10px"><option value="Todos">${s?"Wonse":"Todos"}</option><option value="Antigo">${s?"PHANGANO YA KALE":"Antigo"}</option><option value="Novo">${s?"PHANGANO ITSWA":"Novo"}</option></select>
 <label>${s?"Bukhu":"Livro"}</label>
@@ -35,6 +35,8 @@ function menuBiblia(){let s=versaoAtual==="SEH";mostrar(`<h3>${s?"Bíblia CiSena
 <div style="text-align:center;font-size:11px;color:#666;margin-top:4px">VERSÕES</div>
 <div style="text-align:center;margin-top:36px"><button onclick="ir(()=>menuNovidades())" style="width:80%;padding:14px;border:0;border-radius:12px;background:#0a6b1e;color:#39ff5a;font-size:19px;font-weight:bold">Filtrar Novidades</button></div>`,"BÍBLIA");
 document.getElementById("selTestamento").value=testamentoAtual;preencherLivrosMenu();}
+function botaoRetomar(s){let d=localStorage.getItem("ultimaLeitura");if(!d)return "";return `<button onclick="retomarLeitura()" style="padding:10px 14px;border:2px solid #4caf00;border-radius:12px;background:#eaffea;color:#0a6b1e;font-weight:bold;font-size:15px">📖 ${s?"Bwerera pakhoka":"Retomar leitura"}</button>`;}
+function retomarLeitura(){let d=JSON.parse(localStorage.getItem("ultimaLeitura")||"null");if(!d)return;versaoAtual=d.versao;localStorage.setItem("versaoAtual",versaoAtual);ir(()=>mostraCapitulo(d.livro,d.cap));}
 function preencherLivrosMenu(){let sel=document.getElementById("selLivro");if(!sel)return;let lista=testamentoAtual==="Antigo"?livrosAntigo:testamentoAtual==="Novo"?livrosNovo:[...livrosAntigo,...livrosNovo];sel.innerHTML=`<option value="Todos">${versaoAtual==="SEH"?"Wonse":"Todos"}</option>`+lista.map(l=>`<option value="${l}">${nomeExibir(l)}</option>`).join("");}
 function mudarTestamento(){testamentoAtual=document.getElementById("selTestamento").value;preencherLivrosMenu();let c=document.getElementById("pesqTexto");if(c)pesqBiblia(c.value);}
 function pesqBiblia(v){let el=document.getElementById("resPesq");if(!el)return;if(!v||v.length<3){el.innerHTML="";return;}let sl=document.getElementById("selLivro"),esc=sl?sl.value:"Todos";let nomes=esc!=="Todos"?[esc]:testamentoAtual==="Antigo"?livrosAntigo:testamentoAtual==="Novo"?livrosNovo:[...livrosAntigo,...livrosNovo];let ach=[];nomes.forEach(nome=>{let l=getLivro(nome);if(!l)return;for(let c in l.capitulos){(l.capitulos[c].versos||[]).forEach((verso,i)=>{let txt=String(verso||"");if(txt.toLowerCase().includes(v.toLowerCase()))ach.push(`<div class="card" onclick="ir(()=>mostraCapitulo('${nome}',${c}))"><b>${nomeExibir(nome)} ${c}:${i+1}</b><br>${txt}</div>`);});}});el.innerHTML=ach.length?ach.join(""):"<p>Nenhum resultado.</p>";}
@@ -127,3 +129,5 @@ try{let t=pegarGlobal("TEMAS_BRANHAM")||window.TEMAS_BRANHAM;if(Array.isArray(t)
 // ARRANQUE
 if(configLeitura.dark)document.body.classList.add("dark");
 setTimeout(()=>{inicio();},6000);
+let _mostraCapituloOriginal=mostraCapitulo;
+mostraCapitulo=function(nome,cap){localStorage.setItem("ultimaLeitura",JSON.stringify({livro:nome,cap:cap,versao:versaoAtual}));_mostraCapituloOriginal(nome,cap);};
