@@ -128,6 +128,7 @@ Agora, notem estes castiçais de ouro. Este azeite era derramado nestes castiça
 
 Agora, Arão era… Era seu dever acender estas lâmpadas. E estas lâmpadas tinham de ser acesas. Considerem isto agora.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite1.opus",
+        tempos: [24.6, 50.9, 72, 91.4],
         referencia: "As Sete Eras da Igreja - 12/05/1954, § 185-186"
       },
       {
@@ -145,6 +146,7 @@ Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida
 
 “Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite2.opus",
+        tempos: [64, 118.8, 133.8, 171.3, 216.6, 248.1, 274.3],
         referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 330-333"
       },
       {
@@ -158,6 +160,7 @@ O Azeite, como o tomamos em símbolo, significa o Espírito Santo. Está vendo? 
 
 Agora pense. O que estimula a Igreja? A revelação. Está vendo? Assim, vinho, o vinho novo, seria… Agora observe. O azeite e o vinho andavam juntos, no sacrifício; andavam juntos, na adoração da igreja. Agora note, juntos, ligados.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite3.opus",
+        tempos: [14.1, 35.3, 46.1, 97, 132.7],
         referencia: "Perguntas e Respostas Sobre os Selos - 24/03/1963, § 102-105"
       }
     ],
