@@ -15,7 +15,8 @@ E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve se
 Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje.
 
 E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.`,
-          audio: "https://castrinho-prog.github.io/castrinho-audios/principiosdecasamento1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/principiosdecasamento1.opus",
+        tempos: [53.3, 86.4, 125.9, 147.2, 187.4, 217.6],
         referencia: "Esteja Certo De Deus, § 4-8"
       }
     ],
@@ -88,6 +89,7 @@ Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele.
 
 “Mas aquele que adorar a besta ou a imagem da besta, será atormentado na presença de Deus e na presença dos santos anjos.” Isso é o que o Senhor diz a respeito disto.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/besta.opus",
+        tempos: [16.6, 50.4, 63.2, 78.1, 93.2, 113.9, 139.6, 154.6, 181, 205.8, 236.9, 255.7, 275.4, 283.8, 305.2, 314.3, 347.2, 369.3, 380.1, 389.2, 415.7, 427, 452.3, 464.6, 490.7],
         referencia: "A Marca da Besta - 13/05/1954, § 43-44, 124, 184-185, 194-199"
       }
     ],
