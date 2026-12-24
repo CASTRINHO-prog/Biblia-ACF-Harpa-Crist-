@@ -207,7 +207,9 @@ async function prepararAudioOffline(audioId,url){
     let blob=await pegarAudioOffline(url);
     let btn=document.getElementById('btnDl_'+audioId);
     if(blob){
-      document.getElementById(audioId).src=URL.createObjectURL(blob);
+      let a=document.getElementById(audioId);
+a.src=URL.createObjectURL(blob);
+a.load();
       if(btn)btn.innerText='✓ Offline';
     }
     }catch(e){alert('Erro ao procurar guardado: '+e.message);}
