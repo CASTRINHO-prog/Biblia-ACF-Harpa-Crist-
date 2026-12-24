@@ -71,7 +71,46 @@ function menuFavoritos(){mostrar(favoritos.length?favoritos.map(f=>`<div class="
 // PÃO DIÁRIO E NOVIDADES
 let paoDiarioLista=[{ref:"Salmos 118:24",texto:"Este é o dia que fez o Senhor; regozijemo-nos, e alegremo-nos nele.",refSEH:"MASALIMO 118:24",textoSEH:"Lero ndi ntsiku idacita MBUYA; mbatikomerweni, na kutsangalalamo."},{ref:"Josué 1:9",texto:"Esforça-te, e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor teu Deus é contigo.",refSEH:"YOSWA 1:9",textoSEH:"Khala wamphamvu, mbauwangitsira; leka kugopa, leka kudzuma, thangwi MBUYA Mulungu wako ali na iwe."},{ref:"Filipenses 4:13",texto:"Posso todas as coisas em Cristo que me fortalece.",refSEH:"AFILIPI 4:13",textoSEH:"Ndinakodza pyonse-ene mwa Khristu anandipasa mphamvu."},{ref:"Isaías 41:10",texto:"Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus.",refSEH:"IZAIYA 41:10",textoSEH:"Leka kugopa, thangwi Ine ndili na iwe; leka kudzuma, thangwi Ine ndine Mulungu wako."},{ref:"Salmos 23:1",texto:"O Senhor é o meu pastor, nada me faltará.",refSEH:"MASALIMO 23:1",textoSEH:"MBUYA ndi N'kumbidzi wanga, nkhabe cinasowa ine."},{ref:"Provérbios 3:5",texto:"Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento.",refSEH:"MISANGANI 3:5",textoSEH:"Khulupira MBUYA na mtima wako wonsene, leka kunyindira nzeru zako wekha."},{ref:"João 14:6",texto:"Eu sou o caminho, e a verdade e a vida.",refSEH:"JUWAU 14:6",textoSEH:"Ine ndine njira, na undimomwene, na moyo."}];
 function menuPaoDiario(){let h=new Date(),dia=Math.floor((h-new Date(h.getFullYear(),0,0))/86400000),p=paoDiarioLista[dia%paoDiarioLista.length],seh=versaoAtual==="SEH";mostrar(`<div class="card" style="text-align:center;padding:24px"><div style="font-size:40px">🍞</div><h3>${seh?"Nkate wa Lero":"Pão Diário"}</h3><div class="zoom-text" style="font-size:20px;line-height:1.6">${seh&&p.textoSEH?p.textoSEH:p.texto}</div><p><b>${seh&&p.refSEH?p.refSEH:p.ref}</b></p></div>`,seh?"NKATE WA LERO":"PÃO DIÁRIO");}
-function menuNovidades(){let novos=(pegarGlobal("TEMAS_BRANHAM")||[]).filter(t=>t.novo===true||t.novidade===true);mostrar(novos.length?novos.map(t=>`<div class="card" onclick="ir(()=>abrirTemaBranham('${t.id}'))" style="font-weight:bold;font-size:17px">🆕 ${t.titulo} <span style="float:right;color:#0f3d2e">›</span></div>`).join(""):"<p>Ainda não há novidades marcadas. Marca <b>novo: true</b> num tema do temas.js.</p>","NOVIDADES");}
+// NOVIDADES AUTOMÁTICAS
+function hashNovidade(txt){let h=0;for(let i=0;i<txt.length;i++){h=((h<<5)-h+txt.charCodeAt(i))|0;}return ""+h;}
+function catalogoNovidades(){
+  let itens=[];
+  (pegarGlobal("TEMAS_BRANHAM")||[]).forEach(t=>{
+    itens.push({chave:"tema:"+t.id,titulo:t.titulo,hash:hashNovidade(JSON.stringify(t))});
+  });
+  return itens;
+}
+function calcularNovidades(){
+  let catalogo=catalogoNovidades();
+  let foto={};catalogo.forEach(i=>foto[i.chave]=i.hash);
+  let hashCatalogo=hashNovidade(JSON.stringify(foto));
+  let fotoAntiga=null;
+  try{fotoAntiga=JSON.parse(localStorage.getItem("fotoConteudo")||"null");}catch(e){}
+  if(!fotoAntiga){
+    // primeira vez: guarda a fotografia, não marca tudo como novo
+    localStorage.setItem("fotoConteudo",JSON.stringify(foto));
+    localStorage.setItem("hashCatalogo",hashCatalogo);
+    localStorage.setItem("novidadesAtuais","[]");
+    return [];
+  }
+  if(localStorage.getItem("hashCatalogo")===hashCatalogo){
+    // nada mudou desde a última atualização: mostra as novidades guardadas
+    try{return JSON.parse(localStorage.getItem("novidadesAtuais")||"[]");}catch(e){return [];}
+  }
+  // houve atualização: compara e fica só o que é novo ou foi corrigido
+  let novas=catalogo.filter(i=>fotoAntiga[i.chave]!==i.hash).map(i=>i.chave);
+  localStorage.setItem("fotoConteudo",JSON.stringify(foto));
+  localStorage.setItem("hashCatalogo",hashCatalogo);
+  localStorage.setItem("novidadesAtuais",JSON.stringify(novas));
+  return novas;
+}
+function menuNovidades(){
+  let chaves=calcularNovidades();
+  let temas=pegarGlobal("TEMAS_BRANHAM")||[];
+  let novos=chaves.filter(c=>c.indexOf("tema:")===0)
+    .map(c=>temas.find(t=>"tema:"+t.id===c)).filter(Boolean);
+  mostrar(novos.length?novos.map(t=>`<div class="card" onclick="ir(()=>abrirTemaBranham('${t.id}'))" style="font-weight:bold;font-size:17px">🆕 ${t.titulo} <span style="float:right;color:#0f3d2e">›</span></div>`).join(""):"<p>Sem novidades nesta atualização.</p>","NOVIDADES");
+}
 // QUIZZES
 let quizAtual=0,quizPontos=0,quizLista=[{p:"Quantos livros tem a Bíblia?",o:["66","73","39"],c:0},{p:"Quem construiu a arca?",o:["Moisés","Noé","Abraão"],c:1},{p:"Qual é o primeiro livro do Novo Testamento?",o:["Marcos","Lucas","Mateus"],c:2},{p:"Em quantos dias Deus criou tudo e descansou?",o:["6","7","5"],c:1},{p:"Quem foi lançado na cova dos leões?",o:["Daniel","Jonas","José"],c:0},{p:"Quem libertou Israel do Egipto?",o:["Josué","Moisés","Samuel"],c:1},{p:"Quantos discípulos tinha Jesus?",o:["10","12","7"],c:1},{p:"Onde Jesus nasceu?",o:["Nazaré","Jerusalém","Belém"],c:2},{p:"Quem derrotou Golias?",o:["Saulo","Davi","Sansão"],c:1},{p:"Qual é o livro mais longo da Bíblia?",o:["Isaías","Génesis","Salmos"],c:2},{p:"Quem foi engolido por um grande peixe?",o:["Jonas","Pedro","Elias"],c:0},{p:"Quem recebeu os Dez Mandamentos?",o:["Arão","Moisés","Abraão"],c:1},{p:"Qual é o último livro da Bíblia?",o:["Judas","Apocalipse","Hebreus"],c:1},{p:"Quem traiu Jesus?",o:["Pedro","Tomé","Judas"],c:2},{p:"Quantos livros tem o Antigo Testamento?",o:["27","39","40"],c:1},{p:"Quem era a mãe de Jesus?",o:["Maria","Marta","Isabel"],c:0},{p:"Em que rio Jesus foi baptizado?",o:["Nilo","Eufrates","Jordão"],c:2},{p:"Quem escreveu a maioria das cartas do Novo Testamento?",o:["Pedro","Paulo","João"],c:1},{p:"Qual foi o primeiro milagre de Jesus?",o:["Curar um cego","Água em vinho","Andar sobre o mar"],c:1},{p:"Quem sonhou com uma escada até ao céu?",o:["Jacó","José","Isaque"],c:0}];
 function menuQuizzes(){quizAtual=0;quizPontos=0;mostrarPerguntaQuiz();}
