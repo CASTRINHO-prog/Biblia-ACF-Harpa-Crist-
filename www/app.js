@@ -44,12 +44,12 @@ function cartaoLivroSEH(l){return `<div onclick="ir(()=>listaCapitulos('${l}'))"
 function listaLivros(tipo){let lista=tipo==="Antigo"?livrosAntigo:livrosNovo;let h=lista.map(l=>`<div class="card" onclick="ir(()=>listaCapitulos('${l}'))"><b>${getLivro(l)?"✅":"⏳"} ${nomeExibir(l)}</b></div>`).join("");mostrar(h,versaoAtual==="SEH"?(tipo==="Antigo"?"PHANGANO YA KALE":"PHANGANO ITSWA"):(tipo==="Antigo"?"ANTIGO TESTAMENTO":"NOVO TESTAMENTO"));}
 function listaCapitulos(livro){let l=getLivro(livro);if(!l){mostrar(`<p>O livro de ${nomeExibir(livro)} ainda está a ser digitado. Volta em breve.</p>`,nomeExibir(livro));return;}let h=`<p>${l.prefacio||""}</p><p>Escolhe o capítulo:</p>`;let total=Object.keys(l.capitulos).length;for(let i=1;i<=Math.max(total,1);i++)if(l.capitulos[i])h+=`<span class="cap" onclick="ir(()=>mostraCapitulo('${livro}',${i}))">${i}</span>`;if(!total)h+="<p>Ainda sem capítulos.</p>";mostrar(h,nomeExibir(livro).toUpperCase());}
 // LEITURA
-let  cores = [ "#FFEB3B" , "#A5D6A7" , "#90CAF9" , "#F48FB1" , "#FFCC80" , "#CE93D8" , "#EF9A9A" , "#CFD8DC" , "#BCAAA4" , "#E6EE9C" ] ;
-deixe  marcas = JSON . parse ( localStorage . getItem ( "marcações" ) || "{}" ) , favoritos = JSON . analisar ( localStorage . getItem ( "favoritos" ) || "[]" ) ;
-deixe  configLeitura = JSON . parse ( localStorage . getItem ( "configLeitura" ) || '{"fonte":"Arial","tamanho":20,"dark":false,"corTexto":"#000000","corFundo":"#ffffff"}' ) ;
-let  fontes = [ "Arial" , "Georgia" , "Times New Roman" , "Verdana" , "Courier New" , "Tahoma" , "Trebuchet MS" , "Palatino" , "Comic Sans MS" , "Impact" ] ;
-deixe  coresTexto = [ "#000000" , "#0f3d2e" , "#1a237e" , "#4a148c" , "#b71c1c" , "#e65100" , "#33691e" , "#5d4037" , "#37474f" , "#6a1b9a" ] , núcleosFundo = [ "#ffffff" , "#fdf6e9" , "#fff9c4" , "#e8f5e9" , "#e3f2fd" ] ;
-function  salvarConfig ( ) { localStorage.setItem ( " configLeitura " , JSON.stringify ( configLeitura ) ) ; }​​
+let cores=["#FFEB3B","#A5D6A7","#90CAF9","#F48FB1","#FFCC80","#CE93D8","#EF9A9A","#CFD8DC","#BCAAA4","#E6EE9C"];
+let marcacoes=JSON.parse(localStorage.getItem("marcacoes")||"{}"),favoritos=JSON.parse(localStorage.getItem("favoritos")||"[]");
+let configLeitura=JSON.parse(localStorage.getItem("configLeitura")||'{"fonte":"Arial","tamanho":20,"dark":false,"corTexto":"#000000","corFundo":"#ffffff"}');
+let fontes=["Arial","Georgia","Times New Roman","Verdana","Courier New","Tahoma","Trebuchet MS","Palatino","Comic Sans MS","Impact"];
+let coresTexto=["#000000","#0f3d2e","#1a237e","#4a148c","#b71c1c","#e65100","#33691e","#5d4037","#37474f","#6a1b9a"],coresFundo=["#ffffff","#fdf6e9","#fff9c4","#e8f5e9","#e3f2fd"];
+function salvarConfig(){localStorage.setItem("configLeitura",JSON.stringify(configLeitura));}
 function  mudarFonte ( f ) { configLeitura . fonte = f ; salvarConfig ( ) ; mostrarUmVersiculo ( ) ; }
 function  mudarTamanho ( v ) { configLeitura . tamanho = parseInt ( v ) ; salvarConfig ( ) ; mostrarUmVersiculo ( ) ; }
 function  mudarCorTexto ( c ) { configLeitura . corTexto = c ; salvarConfig ( ) ; mostrarUmVersiculo ( ) ; }
