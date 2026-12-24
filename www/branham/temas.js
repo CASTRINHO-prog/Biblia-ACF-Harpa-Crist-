@@ -16,7 +16,7 @@ Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gos
 
 E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/principiosdecasamento1.opus",
-        tempos: [53.3, 86.4, 125.9, 147.2, 187.4, 217.6],
+        tempos: [0, 53.3, 86.4, 125.9, 147.2, 187.4],
         referencia: "Esteja Certo De Deus, § 4-8"
       }
     ],
@@ -89,7 +89,7 @@ Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele.
 
 “Mas aquele que adorar a besta ou a imagem da besta, será atormentado na presença de Deus e na presença dos santos anjos.” Isso é o que o Senhor diz a respeito disto.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/besta.opus",
-        tempos: [16.6, 50.4, 63.2, 78.1, 93.2, 113.9, 139.6, 154.6, 181, 205.8, 236.9, 255.7, 275.4, 283.8, 305.2, 314.3, 347.2, 369.3, 380.1, 389.2, 415.7, 427, 452.3, 464.6, 490.7],
+        tempos: [0, 16.6, 50.4, 63.2, 78.1, 93.2, 113.9, 139.6, 154.6, 181, 205.8, 236.9, 255.7, 275.4, 283.8, 305.2, 314.3, 347.2, 369.3, 380.1, 389.2, 415.7, 427, 452.3, 464.6],
         referencia: "A Marca da Besta - 13/05/1954, § 43-44, 124, 184-185, 194-199"
       }
     ],
@@ -112,7 +112,7 @@ Note. Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; com
 
 Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/melquisedeque1.opus",
-        tempos: [37.6, 49.9, 77.7, 116.9, 139.3, 184.2],
+        tempos: [0, 37.6, 49.9, 77.7, 116.9, 139.3],
         referencia: "Melquisedeque, o Grande Príncipe e Rei - 09/01/1955, § 114-115, 117-119"
       }
     ],
@@ -122,18 +122,6 @@ Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,
     id: "vinho-e-azeite",
     titulo: "Vinho e azeite",
     trechos: [
-      {
-        texto:`A Bíblia disse em Apocalipse capítulo 6, quando a praga passou, ele disse: “Uma medida de trigo por um dinheiro, e duas medidas de cevada por um dinheiro; mas não danifiques o Meu vinho e o Meu azeite.”
-
-Gostaria de continuar em Apocalipse por algumas semanas, e entrar nisso, quem é esse vinho e azeite. “Não danifiques o Meu vinho e o Meu azeite. Não te aproximes disso.” Amém.
-
-Agora, notem estes castiçais de ouro. Este azeite era derramado nestes castiçais. Agora, o azeite era o que se punha na lâmpada, para queimar.
-
-Agora, Arão era… Era seu dever acender estas lâmpadas. E estas lâmpadas tinham de ser acesas. Considerem isto agora.`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite1.opus",
-        tempos: [24.6, 50.9, 72, 91.4],
-        referencia: "As Sete Eras da Igreja - 12/05/1954, § 185-186"
-      },
       {
         texto:`Então o que Ele diz a este cavaleiro que está no preto? “Não danifiques Meu vinho e Meu Azeite! Não toques Nele, Meu vinho e Azeite! Só tenho um pouquinho Dele lá embaixo, mas ainda tem um pouquinho ali. Sim. Agora tu podes prosseguir e pesar todo esse tipo de vida que estás divulgando; depende de ti. Tu pagarás por isso lá embaixo. Mas quando topares com esse vinho e Azeite, deixa-O em paz!”
 
@@ -149,7 +137,7 @@ Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida
 
 “Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite2.opus",
-        tempos: [64, 118.8, 133.8, 171.3, 216.6, 248.1, 274.3],
+        tempos: [0, 64, 118.8, 133.8, 171.3, 216.6, 248.1],
         referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 330-333"
       },
       {
@@ -163,7 +151,7 @@ O Azeite, como o tomamos em símbolo, significa o Espírito Santo. Está vendo? 
 
 Agora pense. O que estimula a Igreja? A revelação. Está vendo? Assim, vinho, o vinho novo, seria… Agora observe. O azeite e o vinho andavam juntos, no sacrifício; andavam juntos, na adoração da igreja. Agora note, juntos, ligados.`,
         audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite3.opus",
-        tempos: [14.1, 35.3, 46.1, 97, 132.7],
+        tempos: [0, 14.1, 35.3, 46.1, 97],
         referencia: "Perguntas e Respostas Sobre os Selos - 24/03/1963, § 102-105"
       }
     ],
