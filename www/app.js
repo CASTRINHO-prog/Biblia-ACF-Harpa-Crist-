@@ -95,6 +95,22 @@ function pararPlayerTrecho(id){let btn=document.getElementById("btnPlay_"+id);if
 function recuar10Trecho(id){let a=document.getElementById(id);if(a){a.currentTime=Math.max(0,a.currentTime-10);atualizarPlayerTrecho(id);}}
 function avancar10Trecho(id){let a=document.getElementById(id);if(a){a.currentTime=Math.min(a.duration||0,a.currentTime+10);atualizarPlayerTrecho(id);}}
 function pularParaTrecho(id,v){let a=document.getElementById(id);if(a&&a.duration){a.currentTime=(v/100)*a.duration;atualizarPlayerTrecho(id);}}
+function ligarNotificacao(audio, titulo) {
+  if (!('mediaSession' in navigator)) return;
+
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: titulo,
+    artist: 'Biblia CiSena / Bíblia ACF'
+  });
+
+  navigator.mediaSession.setActionHandler('play', () => audio.play());
+  navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+  navigator.mediaSession.setActionHandler('seekbackward', () => audio.currentTime -= 10);
+  navigator.mediaSession.setActionHandler('seekforward', () => audio.currentTime += 10);
+
+  audio.onplay = () => navigator.mediaSession.playbackState = 'playing';
+  audio.onpause = () => navigator.mediaSession.playbackState = 'paused';
+}
 function atualizarPlayerTrecho(id){let a=document.getElementById(id),b=document.getElementById("barra_"+id),t=document.getElementById("tempo_"+id);if(!a||!b||!t||!a.duration)return;if(!b.dataset.arrastando)b.value=(a.currentTime/a.duration)*100;t.innerText=formatarTempoGeral(a.currentTime)+" / "+formatarTempoGeral(a.duration);}
 // HINÁRIO
 function menuHarpa(){mostrarListaHinos();}
