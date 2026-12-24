@@ -111,6 +111,52 @@ function menuNovidades(){
     .map(c=>temas.find(t=>"tema:"+t.id===c)).filter(Boolean);
   mostrar(novos.length?novos.map(t=>`<div class="card" onclick="ir(()=>abrirTemaBranham('${t.id}'))" style="font-weight:bold;font-size:17px">🆕 ${t.titulo} <span style="float:right;color:#0f3d2e">›</span></div>`).join(""):"<p>Sem novidades nesta atualização.</p>","NOVIDADES");
 }
+function catalogoNovidades(){
+  let itens=[];
+  (pegarGlobal("TEMAS_BRANHAM")||[]).forEach(t=>{
+    itens.push({chave:"tema:"+t.id,hash:hashNovidade(JSON.stringify(t))});
+  });
+  hinario.forEach(h=>{
+    itens.push({chave:"hino:"+h.n,hash:hashNovidade(JSON.stringify(h))});
+  });
+  [...livrosAntigo,...livrosNovo].forEach(nome=>{
+    ["POR","SEH"].forEach(v=>{
+      let d=pegarGlobal(v==="SEH"?mapaLivros[nome]+"_SEH":mapaLivros[nome]);
+      if(!d)return;
+      let caps=d.capitulos||d;
+      for(let c in caps){
+        if(isNaN(c))continue;
+        itens.push({chave:"cap:"+v+":"+nome+":"+c,hash:hashNovidade(JSON.stringify(caps[c]))});
+      }
+    });
+  });
+  return itens;
+}
+function abrirNovidadeCapitulo(v,livro,cap){
+  versaoAtual=v;localStorage.setItem("versaoAtual",v);
+  ir(()=>mostraCapitulo(livro,cap));
+}
+function menuNovidades(){
+  let chaves=calcularNovidades();
+  let temas=pegarGlobal("TEMAS_BRANHAM")||[];
+  let cartoes=chaves.map(c=>{
+    if(c.indexOf("tema:")===0){
+      let t=temas.find(x=>"tema:"+x.id===c);
+      return t?`<div class="card" onclick="ir(()=>abrirTemaBranham('${t.id}'))" style="font-weight:bold;font-size:17px">🆕 ${t.titulo} <span style="float:right;color:#0f3d2e">›</span></div>`:"";
+    }
+    if(c.indexOf("hino:")===0){
+      let h=hinario.find(x=>"hino:"+x.n===c);
+      return h?`<div class="card" onclick="ir(()=>mostrarLetraHino(${h.n}))" style="font-weight:bold;font-size:17px">🆕 🎵 ${h.t} <span style="float:right;color:#0f3d2e">›</span></div>`:"";
+    }
+    if(c.indexOf("cap:")===0){
+      let p=c.split(":"),v=p[1],cap=p[p.length-1],livro=p.slice(2,-1).join(":");
+      let nome=v==="SEH"&&nomesSEH[livro]?nomesSEH[livro]:livro;
+      return `<div class="card" onclick="abrirNovidadeCapitulo('${v}','${livro}',${cap})" style="font-weight:bold;font-size:17px">🆕 📖 ${nome} ${cap} <span style="color:#777;font-size:13px">(${v})</span> <span style="float:right;color:#0f3d2e">›</span></div>`;
+    }
+    return "";
+  }).join("");
+  mostrar(cartoes||"<p>Sem novidades nesta atualização.</p>","NOVIDADES");
+}
 // QUIZZES
 let quizAtual=0,quizPontos=0,quizLista=[{p:"Quantos livros tem a Bíblia?",o:["66","73","39"],c:0},{p:"Quem construiu a arca?",o:["Moisés","Noé","Abraão"],c:1},{p:"Qual é o primeiro livro do Novo Testamento?",o:["Marcos","Lucas","Mateus"],c:2},{p:"Em quantos dias Deus criou tudo e descansou?",o:["6","7","5"],c:1},{p:"Quem foi lançado na cova dos leões?",o:["Daniel","Jonas","José"],c:0},{p:"Quem libertou Israel do Egipto?",o:["Josué","Moisés","Samuel"],c:1},{p:"Quantos discípulos tinha Jesus?",o:["10","12","7"],c:1},{p:"Onde Jesus nasceu?",o:["Nazaré","Jerusalém","Belém"],c:2},{p:"Quem derrotou Golias?",o:["Saulo","Davi","Sansão"],c:1},{p:"Qual é o livro mais longo da Bíblia?",o:["Isaías","Génesis","Salmos"],c:2},{p:"Quem foi engolido por um grande peixe?",o:["Jonas","Pedro","Elias"],c:0},{p:"Quem recebeu os Dez Mandamentos?",o:["Arão","Moisés","Abraão"],c:1},{p:"Qual é o último livro da Bíblia?",o:["Judas","Apocalipse","Hebreus"],c:1},{p:"Quem traiu Jesus?",o:["Pedro","Tomé","Judas"],c:2},{p:"Quantos livros tem o Antigo Testamento?",o:["27","39","40"],c:1},{p:"Quem era a mãe de Jesus?",o:["Maria","Marta","Isabel"],c:0},{p:"Em que rio Jesus foi baptizado?",o:["Nilo","Eufrates","Jordão"],c:2},{p:"Quem escreveu a maioria das cartas do Novo Testamento?",o:["Pedro","Paulo","João"],c:1},{p:"Qual foi o primeiro milagre de Jesus?",o:["Curar um cego","Água em vinho","Andar sobre o mar"],c:1},{p:"Quem sonhou com uma escada até ao céu?",o:["Jacó","José","Isaque"],c:0}];
 function menuQuizzes(){quizAtual=0;quizPontos=0;mostrarPerguntaQuiz();}
