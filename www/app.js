@@ -78,6 +78,29 @@ function menuQuizzes(){quizAtual=0;quizPontos=0;mostrarPerguntaQuiz();}
 function mostrarPerguntaQuiz(){if(quizAtual>=quizLista.length){mostrar(`<div class="card" style="text-align:center;padding:24px"><div style="font-size:40px">🏆</div><h3>Fim do Quiz</h3><p>Acertaste <b>${quizPontos}</b> de <b>${quizLista.length}</b></p><button onclick="menuQuizzes()" style="padding:12px 22px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold">Jogar outra vez</button></div>`,"QUIZZES");return;}let q=quizLista[quizAtual];mostrar(`<p>Pergunta ${quizAtual+1} de ${quizLista.length}</p><h3>${q.p}</h3>`+q.o.map((op,i)=>`<button onclick="responderQuiz(${i})" style="display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#e8e8e8;font-size:16px">${op}</button>`).join(""),"QUIZZES");}
 function responderQuiz(i){if(i===quizLista[quizAtual].c)quizPontos++;quizAtual++;mostrarPerguntaQuiz();}
 // LEGENDAGEM
+// NOTIFICAÇÃO DO ÁUDIO
+function ligarNotificacao(audio, titulo) {
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: titulo,
+    artist: 'Biblia CiSena / Bíblia ACF'
+  });
+  navigator.mediaSession.playbackState = 'playing';
+  navigator.mediaSession.setActionHandler('play', () => audio.play());
+  navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+  navigator.mediaSession.setActionHandler('seekbackward', () => audio.currentTime -= 10);
+  navigator.mediaSession.setActionHandler('seekforward', () => audio.currentTime += 10);
+}
+document.addEventListener('play', function(e) {
+  if (e.target.tagName === 'AUDIO') {
+    ligarNotificacao(e.target, e.target.dataset.titulo || 'Trecho / Hino');
+  }
+}, true);
+document.addEventListener('pause', function(e) {
+  if (e.target.tagName === 'AUDIO' && 'mediaSession' in navigator) {
+    navigator.mediaSession.playbackState = 'paused';
+  }
+}, true);
 let TEMPOS_TRECHO={},MARCACAO={};
 function renderTextoLegendado(tr,audioId){TEMPOS_TRECHO[audioId]=tr.tempos||[];let pars=tr.texto.split(/\n\s*\n/);let html=pars.map((par,idx)=>`<span class="frase_${audioId}" onclick="saltarFrase('${audioId}',${idx})" style="cursor:pointer;border-radius:4px;padding:1px 2px;transition:background .3s">${par.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")}</span>`).join("<br><br>");if(tr.audio&&!tr.tempos)html+=`<div style="margin-top:12px;display:flex;gap:8px"><button onclick="iniciarMarcacao('${audioId}')" style="flex:1;padding:10px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold">⏱ Iniciar marcação</button><button onclick="marcarFrase('${audioId}')" style="flex:1;padding:10px;border:0;border-radius:10px;background:#d4a017;color:#000;font-weight:bold">Marcar parágrafo</button></div>`;return html;}
 function saltarFrase(id,idx){let t=TEMPOS_TRECHO[id]||[],a=document.getElementById(id);if(!a||t[idx]==null)return;a.currentTime=t[idx];a.play();}
@@ -95,22 +118,6 @@ function pararPlayerTrecho(id){let btn=document.getElementById("btnPlay_"+id);if
 function recuar10Trecho(id){let a=document.getElementById(id);if(a){a.currentTime=Math.max(0,a.currentTime-10);atualizarPlayerTrecho(id);}}
 function avancar10Trecho(id){let a=document.getElementById(id);if(a){a.currentTime=Math.min(a.duration||0,a.currentTime+10);atualizarPlayerTrecho(id);}}
 function pularParaTrecho(id,v){let a=document.getElementById(id);if(a&&a.duration){a.currentTime=(v/100)*a.duration;atualizarPlayerTrecho(id);}}
-function ligarNotificacao(audio, titulo) {
-  if (!('mediaSession' in navigator)) return;
-
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: titulo,
-    artist: 'Biblia CiSena / Bíblia ACF'
-  });
-
-  navigator.mediaSession.setActionHandler('play', () => audio.play());
-  navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-  navigator.mediaSession.setActionHandler('seekbackward', () => audio.currentTime -= 10);
-  navigator.mediaSession.setActionHandler('seekforward', () => audio.currentTime += 10);
-
-  audio.onplay = () => navigator.mediaSession.playbackState = 'playing';
-  audio.onpause = () => navigator.mediaSession.playbackState = 'paused';
-}
 function atualizarPlayerTrecho(id){let a=document.getElementById(id),b=document.getElementById("barra_"+id),t=document.getElementById("tempo_"+id);if(!a||!b||!t||!a.duration)return;if(!b.dataset.arrastando)b.value=(a.currentTime/a.duration)*100;t.innerText=formatarTempoGeral(a.currentTime)+" / "+formatarTempoGeral(a.duration);}
 // HINÁRIO
 function menuHarpa(){mostrarListaHinos();}
