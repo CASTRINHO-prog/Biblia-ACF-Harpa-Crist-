@@ -42,7 +42,7 @@ jobs:
           for f in glob.glob("node_modules/@jofr/capacitor-media-session/android/**/*.java", recursive=True):
               print(f); print(pathlib.Path(f).read_text())
               for f in glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True):
-              t = pathlib.Path(f).read_text()
+                  t = pathlib.Path(f).read_text()
               if 'android:name=".MediaSessionService"' in t:
                   t = t.replace('android:name=".MediaSessionService"', 'android:name="io.github.jofr.capacitor.mediasessionplugin.MediaSessionService"')
                   pathlib.Path(f).write_text(t)
