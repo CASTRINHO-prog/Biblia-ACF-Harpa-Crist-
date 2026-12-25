@@ -55,7 +55,7 @@ function mudarTamanho(v){configLeitura.tamanho=parseInt(v);salvarConfig();mostra
 function mudarCorTexto(c){configLeitura.corTexto=c;salvarConfig();mostrarUmVersiculo();}
 function mudarCorFundo(c){configLeitura.corFundo=c;salvarConfig();mostrarUmVersiculo();}
 function toggleDark(){configLeitura.dark=!configLeitura.dark;document.body.classList.toggle("dark",configLeitura.dark);salvarConfig();mostrarUmVersiculo();}
-function painelOpcoes(){return `<div class="painel-opcoes"><b>⚙️ Opções</b><br><small>Fonte:</small><br>${fontes.map(x=>`<button onclick="mudarFonte('${x}')" style="font-family:${x}">${x}</button>`).join("")}<br><small>Tamanho: ${configLeitura.tamanho}px</small><br><input type="range" min="14" max="30" value="${configLeitura.tamanho}" oninput="mudarTamanho(this.value)" style="width:100%"><br><small>Cor do texto:</small><br>${coresTexto.map(c=>`<button onclick="mudarCorTexto('${c}')" style="background:${c};width:30px;height:30px"></button>`).join("")}<br><small>Cor do fundo:</small><br>${coresFundo.map(c=>`<button onclick="mudarCorFundo('${c}')" style="background:${c};width:30px;height:30px"></button>`).join("")}<br><button onclick="toggleDark()">🌙 Dark / ☀️ Light</button></div>`;}
+function  painelOpcoes ( ) { return  `<div class="painel-opcoes"><b>⚙️ Opções</b><br><small>Fonte:</small><br> ${ fontes . mapa ( x => `<button onclick="mudarFonte(' ${ x } ')" style="font-family: ${ x } "> ${ x } </button>` ) . join ( "" ) } <br><small>Tamanho: ${ configLeitura . tamanho } px</small><br><input type="range" min="14" max="30" value=" ${ configLeitura . tamanho } " oninput="mudarTamanho(this.value)" style="width:100%"><br><small>Cor do texto:</small><br> ${ coresTexto . map ( c => `<button onclick="mudarCorTexto(' ${ c } ')" style="background: ${ c } ;width:30px;height:30px"></button>` ) . join ( "" ) } <br><small>Cor do fundo:</small><br> ${ coresFundo . map ( c => `<button onclick="mudarCorFundo(' ${ c } ')" style="background: ${ c } ;width:30px;height:30px"></button>` ) . join ( "" ) } <br><button onclick="toggleDark()">🌙 Escuro / ☀️ Claro</button></div>` ; }
 function togglePainelOpcoes(){let p=document.getElementById("painelOpcoes");if(p)p.style.display=(p.style.display==="none"||p.style.display==="")?"block":"none";}
 function mostraCapitulo(livro,n){livroAtual=livro;capAtual=n;let versos=getVersos(livro,n);if(!versos){mostrar(`<p>O capítulo ${nomeExibir(livro)} ${n} em ${versaoAtual==="SEH"?"CiSena":"Português"} ...ainda está sendo digitado.</p>`,`${nomeExibir(livro)} ${n}`);return;}versosAtual=versos;if(!versoAtual||versoAtual>versos.length)versoAtual=1;let l=getLivro(livro),mapaCab={},listaCab=(l.capitulos[n]&&l.capitulos[n].cabecalhos)||[];listaCab.forEach((c,idx)=>{let t=c.titulo||c.texto||c.nome||c;let pos=parseInt(c.verso||c.versiculo||c.inicio||c.de||c.pos||c.num||c.verse);if(!pos||isNaN(pos)){pos=Math.floor(idx*versos.length/listaCab.length)+1;if(livro==="Apocalipse"&&n===19&&idx===1)pos=11;}mapaCab[pos]=t;});let estilo=`font-family:${configLeitura.fonte};font-size:${configLeitura.tamanho}px;color:${configLeitura.corTexto};background:${configLeitura.corFundo}`;let corpo=versos.map((v,i)=>`${mapaCab[i+1]?`<h3 style="margin:18px 0 8px 0;color:#0f3d2e">${mapaCab[i+1]}</h3>`:""}<p onclick="ir(()=>mostrarUmVersiculo(${i+1}))" style="cursor:pointer"><b>${i+1}.</b> ${v}</p>`).join("");mostrar(`<h2>${nomeExibir(livro)} ${n}</h2><div style="display:flex;gap:10px;margin-bottom:12px"><button onclick="mostrarUmVersiculo(1)" style="flex:1;padding:14px;border:0;border-radius:12px;background:#0f3d2e;color:white;font-size:20px">👁️</button><button onclick="togglePainelOpcoes()" style="flex:1;padding:14px;border:0;border-radius:12px;background:#e8e8e8;color:#0f3d2e;font-size:20px">⚙️</button></div><div id="painelOpcoes" style="display:none">${painelOpcoes()}</div><div class="zoom-text" style="${estilo};padding:6px;border-radius:10px">${corpo}</div>`,`${nomeExibir(livro)} ${n}`);}
 function chaveVersiculo(){return `${nomeExibir(livroAtual)} ${capAtual}:${versoAtual}`;}
@@ -157,50 +157,12 @@ function menuNovidades(){
   }).join("");
   mostrar(cartoes||"<p>Sem novidades nesta atualização.</p>","NOVIDADES");
 }
-// QUIZZES
-let quizAtual=0,quizPontos=0,quizLista=[{p:"Quantos livros tem a Bíblia?",o:["66","73","39"],c:0},{p:"Quem construiu a arca?",o:["Moisés","Noé","Abraão"],c:1},{p:"Qual é o primeiro livro do Novo Testamento?",o:["Marcos","Lucas","Mateus"],c:2},{p:"Em quantos dias Deus criou tudo e descansou?",o:["6","7","5"],c:1},{p:"Quem foi lançado na cova dos leões?",o:["Daniel","Jonas","José"],c:0},{p:"Quem libertou Israel do Egipto?",o:["Josué","Moisés","Samuel"],c:1},{p:"Quantos discípulos tinha Jesus?",o:["10","12","7"],c:1},{p:"Onde Jesus nasceu?",o:["Nazaré","Jerusalém","Belém"],c:2},{p:"Quem derrotou Golias?",o:["Saulo","Davi","Sansão"],c:1},{p:"Qual é o livro mais longo da Bíblia?",o:["Isaías","Génesis","Salmos"],c:2},{p:"Quem foi engolido por um grande peixe?",o:["Jonas","Pedro","Elias"],c:0},{p:"Quem recebeu os Dez Mandamentos?",o:["Arão","Moisés","Abraão"],c:1},{p:"Qual é o último livro da Bíblia?",o:["Judas","Apocalipse","Hebreus"],c:1},{p:"Quem traiu Jesus?",o:["Pedro","Tomé","Judas"],c:2},{p:"Quantos livros tem o Antigo Testamento?",o:["27","39","40"],c:1},{p:"Quem era a mãe de Jesus?",o:["Maria","Marta","Isabel"],c:0},{p:"Em que rio Jesus foi baptizado?",o:["Nilo","Eufrates","Jordão"],c:2},{p:"Quem escreveu a maioria das cartas do Novo Testamento?",o:["Pedro","Paulo","João"],c:1},{p:"Qual foi o primeiro milagre de Jesus?",o:["Curar um cego","Água em vinho","Andar sobre o mar"],c:1},{p:"Quem sonhou com uma escada até ao céu?",o:["Jacó","José","Isaque"],c:0}];
-function menuQuizzes(){quizAtual=0;quizPontos=0;mostrarPerguntaQuiz();}
+
+
+
 function mostrarPerguntaQuiz(){if(quizAtual>=quizLista.length){mostrar(`<div class="card" style="text-align:center;padding:24px"><div style="font-size:40px">🏆</div><h3>Fim do Quiz</h3><p>Acertaste <b>${quizPontos}</b> de <b>${quizLista.length}</b></p><button onclick="menuQuizzes()" style="padding:12px 22px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold">Jogar outra vez</button></div>`,"QUIZZES");return;}let q=quizLista[quizAtual];mostrar(`<p>Pergunta ${quizAtual+1} de ${quizLista.length}</p><h3>${q.p}</h3>`+q.o.map((op,i)=>`<button onclick="responderQuiz(${i})" style="display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#e8e8e8;font-size:16px">${op}</button>`).join(""),"QUIZZES");}
 function responderQuiz(i){if(i===quizLista[quizAtual].c)quizPontos++;quizAtual++;mostrarPerguntaQuiz();}
 // LEGENDAGEM
-// NOTIFICAÇÃO DO ÁUDIO
-async function ligarNotificacao(audio, titulo, tipo) {
-  const MS = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
-  if (MS) {
-    try {
-      await MS.setActionHandler({action:'play'}, () => audio.play());
-      await MS.setActionHandler({action:'pause'}, () => audio.pause());
-      await MS.setActionHandler({action:'seekbackward'}, () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
-      await MS.setActionHandler({action:'seekforward'}, () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
-      await MS.setMetadata({title: titulo, artist: tipo || 'Biblia CiSena', album: ''});
-      await new Promise(r => setTimeout(r, 600));
-      await MS.setPlaybackState({playbackState:'playing'});
-    } catch (e) { console.log('media session', e); }
-    return;
-  }
-  if (!('mediaSession' in navigator)) return;
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: titulo,
-    artist: 'Biblia CiSena'
-  });
-  navigator.mediaSession.playbackState = 'playing';
-  navigator.mediaSession.setActionHandler('play', () => audio.play());
-  navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-  navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
-  navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
-}
-document.addEventListener('play', function(e) {
-  if (e.target.tagName === 'AUDIO') {
-        ligarNotificacao(e.target, e.target.dataset.titulo || 'Biblia CiSena', e.target.dataset.tipo);
-  }
-}, true);
-document.addEventListener('pause', function(e) {
-  if (e.target.tagName === 'AUDIO') {
-    const MS = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
-    if (MS) MS.setPlaybackState({playbackState:'paused'});
-    else if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
-  }
-}, true);
 let TEMPOS_TRECHO={},MARCACAO={};
 function renderTextoLegendado(tr,audioId){TEMPOS_TRECHO[audioId]=tr.tempos||[];let pars=tr.texto.split(/\n\s*\n/);let html=pars.map((par,idx)=>`<span class="frase_${audioId}" onclick="saltarFrase('${audioId}',${idx})" style="cursor:pointer;border-radius:4px;padding:1px 2px;transition:background .3s">${par.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")}</span>`).join("<br><br>");if(tr.audio&&!tr.tempos)html+=`<div style="margin-top:12px;display:flex;gap:8px"><button onclick="iniciarMarcacao('${audioId}')" style="flex:1;padding:10px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold">⏱ Iniciar marcação</button><button onclick="marcarFrase('${audioId}')" style="flex:1;padding:10px;border:0;border-radius:10px;background:#d4a017;color:#000;font-weight:bold">Marcar parágrafo</button></div>`;return html;}
 function saltarFrase(id,idx){let t=TEMPOS_TRECHO[id]||[],a=document.getElementById(id);if(!a||t[idx]==null)return;a.currentTime=t[idx];a.play();}
