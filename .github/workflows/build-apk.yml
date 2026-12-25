@@ -47,6 +47,7 @@ jobs:
                   pathlib.Path(f).write_text(t)
                   print("servico corrigido:", f)
           print("manifesto atualizado")
+          print(p.read_text())
           PY
       - run: |
           cd android
