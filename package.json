@@ -1,5 +1,5 @@
 {
-  "name": "biblia-harpa-dicionario",
+  "name": "biblia-hinario-trechos",
   "version": "1.0.0",
   "scripts": { "build": "npx cap sync" },
   "dependencies": {
