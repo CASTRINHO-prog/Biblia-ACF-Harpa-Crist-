@@ -250,3 +250,24 @@ if(configLeitura.dark)document.body.classList.add("dark");
 setTimeout(()=>{inicio();},6000);
 let _mostraCapituloOriginal=mostraCapitulo;
 mostraCapitulo=function(nome,cap){localStorage.setItem("ultimaLeitura",JSON.stringify({livro:nome,cap:cap,versao:versaoAtual}));_mostraCapituloOriginal(nome,cap);};
+// ROLAGEM AUTOMÁTICA COM O ÁUDIO
+let rolagemPausadaAte = 0;
+document.addEventListener("touchstart", () => {
+  rolagemPausadaAte = Date.now() + 5000;
+}, { passive: true });
+
+setInterval(() => {
+  if (Date.now() < rolagemPausadaAte) return;
+  let audio = [...document.querySelectorAll("audio")].find(a => !a.paused && a.duration);
+  if (!audio) return;
+
+  let caixa = document.scrollingElement;
+  let telaEl = document.getElementById("tela");
+  if (telaEl && telaEl.scrollHeight > telaEl.clientHeight + 50) caixa = telaEl;
+
+  let maximo = caixa.scrollHeight - caixa.clientHeight;
+  if (maximo <= 0) return;
+
+  let destino = (audio.currentTime / audio.duration) * maximo;
+  caixa.scrollTop += (destino - caixa.scrollTop) * 0.08;
+}, 100);
