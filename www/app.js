@@ -271,3 +271,62 @@ setInterval(() => {
   let destino = (audio.currentTime / audio.duration) * maximo;
   caixa.scrollTop += (destino - caixa.scrollTop) * 0.08;
 }, 100);
+// PLAYER + LEGENDA NOS CAPÍTULOS
+let mostraCapituloOriginal = mostraCapitulo;
+mostraCapitulo = function (livro, n) {
+  mostraCapituloOriginal(livro, n);
+  let base = livro.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "_");
+  if (versaoAtual === "SEH") base += "_seh";
+  let nome = base + "-" + n;
+  let url = "https://castrinho-prog.github.io/castrinho-audios/capitulos/" + nome;
+
+  let versosEl = document.querySelectorAll(".zoom-text p");
+  versosEl.forEach((p, i) => { p.id = "versoCap" + i; p.style.borderRadius = "8px"; p.style.padding = "4px"; });
+
+  let player = document.createElement("div");
+  player.style.cssText = "position:sticky;top:0;background:#0f3d2e;color:#fff;padding:10px;border-radius:12px;margin-bottom:12px;z-index:5";
+  player.innerHTML = `
+    <div style="display:flex;align-items:center;gap:6px">
+      <button id="btnCapAnt" style="flex:1;border:0;border-radius:8px;padding:12px 0;background:#1b5e46;color:#fff;font-size:18px">⏮️</button>
+      <button id="btnCapMenos" style="flex:1;border:0;border-radius:8px;padding:12px 0;background:#1b5e46;color:#fff;font-weight:bold">-10s</button>
+      <button id="btnCapPlay" style="width:56px;height:56px;border:0;border-radius:50%;background:#fff;font-size:24px">▶</button>
+      <button id="btnCapMais" style="flex:1;border:0;border-radius:8px;padding:12px 0;background:#1b5e46;color:#fff;font-weight:bold">+10s</button>
+      <button id="btnCapSeg" style="flex:1;border:0;border-radius:8px;padding:12px 0;background:#1b5e46;color:#fff;font-size:18px">⏭️</button>
+    </div>
+    <span id="tempoCap" style="font-size:14px">0:00 / 0:00</span>
+    <input id="barraCap" type="range" min="0" max="100" value="0" style="width:100%;margin-top:4px">
+    <audio id="audioCap" src="${url}.opus" preload="metadata"></audio>`;
+  let h2 = tela.querySelector("h2");
+  if (h2) h2.after(player); else tela.prepend(player);
+
+  let audio = document.getElementById("audioCap");
+  let btn = document.getElementById("btnCapPlay");
+  let barra = document.getElementById("barraCap");
+  let tempo = document.getElementById("tempoCap");
+  let tempos = [], atual = -1;
+
+  fetch(url + ".json").then(r => r.ok ? r.json() : []).then(t => tempos = t).catch(() => {});
+  audio.onerror = () => player.style.display = "none";
+
+  btn.onclick = () => audio.paused ? audio.play() : audio.pause();
+  document.getElementById("btnCapMenos").onclick = () => audio.currentTime -= 10;
+  document.getElementById("btnCapMais").onclick = () => audio.currentTime += 10;
+  document.getElementById("btnCapAnt").onclick = () => { if (n > 1) mostraCapitulo(livro, n - 1); };
+  document.getElementById("btnCapSeg").onclick = () => { let l = getLivro(livro); if (l && l.capitulos[n + 1]) mostraCapitulo(livro, n + 1); };
+  barra.oninput = () => { if (audio.duration) audio.currentTime = barra.value / 100 * audio.duration; };
+
+  audio.ontimeupdate = () => {
+    rolagemPausadaAte = Date.now() + 60000;
+    btn.innerText = audio.paused ? "▶" : "⏸";
+    if (audio.duration) barra.value = audio.currentTime / audio.duration * 100;
+    tempo.innerText = formatarTempoGeral(audio.currentTime) + " / " + formatarTempoGeral(audio.duration);
+    let idx = -1;
+    tempos.forEach((t, i) => { if (audio.currentTime >= t) idx = i; });
+    if (idx !== atual) {
+      atual = idx;
+      versosEl.forEach((p, i) => p.style.background = i === atual ? "#FFEB3B" : "");
+      let el = document.getElementById("versoCap" + atual);
+      if (el && !audio.paused) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+};
