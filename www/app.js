@@ -164,17 +164,29 @@ function mostrarPerguntaQuiz(){if(quizAtual>=quizLista.length){mostrar(`<div cla
 function responderQuiz(i){if(i===quizLista[quizAtual].c)quizPontos++;quizAtual++;mostrarPerguntaQuiz();}
 // LEGENDAGEM
 // NOTIFICAÇÃO DO ÁUDIO
-function ligarNotificacao(audio, titulo) {
+function ligarNotificacao(audio, titulo, tipo) {
+  const MS = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
+  if (MS) {
+    MS.setMetadata({title: titulo, artist: 'Biblia CiSena / Biblia ACF', album: ''});
+    MS.setActionHandler({action:'play'}, () => audio.play());
+    MS.setActionHandler({action:'pause'}, () => audio.pause());
+    MS.setActionHandler({action:'seekbackward'}, () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+    MS.setActionHandler({action:'seekforward'}, () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
+    MS.setPlaybackState({playbackState:'playing'});
+    MS.setMetadata({title: titulo, artist: tipo || 'Biblia CiSena', album: ''});
+    return;
+  }
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
     title: titulo,
-    artist: 'Biblia CiSena / Bíblia ACF'
+    artist: 'Biblia CiSena / Biblia ACF'
   });
   navigator.mediaSession.playbackState = 'playing';
   navigator.mediaSession.setActionHandler('play', () => audio.play());
   navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-  navigator.mediaSession.setActionHandler('seekbackward', () => audio.currentTime -= 10);
-  navigator.mediaSession.setActionHandler('seekforward', () => audio.currentTime += 10);
+  navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+  navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
+  
 }
 document.addEventListener('play', function(e) {
   if (e.target.tagName === 'AUDIO') {
@@ -182,8 +194,10 @@ document.addEventListener('play', function(e) {
   }
 }, true);
 document.addEventListener('pause', function(e) {
-  if (e.target.tagName === 'AUDIO' && 'mediaSession' in navigator) {
-    navigator.mediaSession.playbackState = 'paused';
+  if (e.target.tagName === 'AUDIO') {
+    const MS = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
+    if (MS) MS.setPlaybackState({playbackState:'paused'});
+    else if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   }
 }, true);
 let TEMPOS_TRECHO={},MARCACAO={};
