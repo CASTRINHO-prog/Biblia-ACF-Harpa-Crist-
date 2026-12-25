@@ -42,8 +42,8 @@ jobs:
           print(glob.glob("node_modules/@jofr/capacitor-media-session/android/**/*.java", recursive=True))
           for f in glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True):
               t = pathlib.Path(f).read_text()
-              if "<service" in t and "foregroundServiceType" not in t:
-                  t = re.sub(r"(<service\b)", r'\1 android:foregroundServiceType="mediaPlayback"', t)
+              if 'android:name=".MediaSessionService"' in t:
+                  t = t.replace('android:name=".MediaSessionService"', 'android:name="io.github.jofr.capacitor.mediasessionplugin.MediaSessionService"')
                   pathlib.Path(f).write_text(t)
                   print("servico corrigido:", f)
           print("manifesto atualizado")
