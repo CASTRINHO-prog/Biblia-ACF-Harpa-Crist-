@@ -164,15 +164,18 @@ function mostrarPerguntaQuiz(){if(quizAtual>=quizLista.length){mostrar(`<div cla
 function responderQuiz(i){if(i===quizLista[quizAtual].c)quizPontos++;quizAtual++;mostrarPerguntaQuiz();}
 // LEGENDAGEM
 // NOTIFICAÇÃO DO ÁUDIO
-function ligarNotificacao(audio, titulo, tipo) {
+async function ligarNotificacao(audio, titulo, tipo) {
   const MS = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
   if (MS) {
-    MS.setMetadata({title: titulo, artist: tipo || 'Biblia CiSena', album: ''});
-    MS.setActionHandler({action:'play'}, () => audio.play());
-    MS.setActionHandler({action:'pause'}, () => audio.pause());
-    MS.setActionHandler({action:'seekbackward'}, () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
-    MS.setActionHandler({action:'seekforward'}, () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
-    MS.setPlaybackState({playbackState:'playing'});
+    try {
+      await MS.setActionHandler({action:'play'}, () => audio.play());
+      await MS.setActionHandler({action:'pause'}, () => audio.pause());
+      await MS.setActionHandler({action:'seekbackward'}, () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+      await MS.setActionHandler({action:'seekforward'}, () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
+      await MS.setMetadata({title: titulo, artist: tipo || 'Biblia CiSena', album: ''});
+      await new Promise(r => setTimeout(r, 600));
+      await MS.setPlaybackState({playbackState:'playing'});
+    } catch (e) { console.log('media session', e); }
     return;
   }
   if (!('mediaSession' in navigator)) return;
@@ -185,7 +188,6 @@ function ligarNotificacao(audio, titulo, tipo) {
   navigator.mediaSession.setActionHandler('pause', () => audio.pause());
   navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
   navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
-  
 }
 document.addEventListener('play', function(e) {
   if (e.target.tagName === 'AUDIO') {
