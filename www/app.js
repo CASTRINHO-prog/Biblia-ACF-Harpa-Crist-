@@ -191,21 +191,29 @@ a.load();
     }
     }catch(e){alert('Erro ao procurar guardado: '+e.message);}
 }
-async function descarregarAudio(audioId,url){
-  let btn=document.getElementById('btnDl_'+audioId);
-  if(btn)btn.innerText='⏳ A descarregar...';
-  try{
-    let resp=await fetch(url);
-    if(!resp.ok)throw new Error(resp.status);
-    let blob=await resp.blob();
-    await guardarAudioOffline(url,blob);
-    let confirma=await pegarAudioOffline(url);
-    alert('Descarregou: '+blob.size+' bytes\nGuardado e encontrado: '+(confirma?confirma.size+' bytes':'NÃO'));
-    document.getElementById(audioId).src=URL.createObjectURL(blob);
-    if(btn)btn.innerText='✓ Offline';
-  }catch(e){
-    if(btn)btn.innerText='⬇ Descarregar';
-    alert('Erro: '+e.message);
+async function descarregarAudio(audioId, url) {
+  let btn = document.getElementById('btnDl_' + audioId);
+  if (btn) { btn.innerText = '⏳ A descarregar...'; btn.disabled = true; }
+  try {
+    let resp = await fetch(url);
+    if (!resp.ok) throw new Error(resp.status);
+    let blob = await resp.blob();
+    // 1) guardar no telemóvel (pasta Downloads)
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = decodeURIComponent(url.split("/").pop().split("?")[0]);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // 2) cópia interna para tocar offline na app
+    await guardarAudioOffline(url, blob);
+    let confirma = await pegarAudioOffline(url);
+    if (!confirma) throw new Error("não guardou");
+    document.getElementById(audioId).src = URL.createObjectURL(blob);
+    if (btn) { btn.innerText = '✓ Offline'; btn.disabled = true; }
+  } catch (e) {
+    if (btn) { btn.innerText = '⬇ Descarregar'; btn.disabled = false; }
+    alert('Erro: ' + e.message);
   }
 }
 function abrirTemaBranham(id){let tema=(pegarGlobal("TEMAS_BRANHAM")||[]).find(t=>t.id===id);if(!tema)return;temaBranhamAberto=id;esconderPlayerHino();pararAudiosTrecho();let html=`<div class="letra-topo"><button class="btn-voltar" onclick="telaBranham()">← Voltar</button></div><div style="font-size:22px;font-weight:bold;color:#0f3d2e;margin-bottom:16px">${tema.titulo}</div>`;tema.trechos.forEach((tr,j)=>{let audioId="audio_"+tema.id+"_"+j;html+=`<div style="background:#f7f7f7;border-radius:12px;padding:14px;margin-bottom:12px"><div class="zoom-text" style="font-size:16px;line-height:1.6">${renderTextoLegendado(tr,audioId)}</div>`;if(tr.audio)html+=`<div style="margin:14px 0 6px 0"><audio id="${audioId}" src="${tr.audio.replace(/^audios\//,'https://castrinho-prog.github.io/castrinho-audios/')}" preload="metadata" data-titulo="${tema.titulo}" data-tipo="Trecho" ontimeupdate="atualizarPlayerTrecho('${audioId}');pintarFraseAtual('${audioId}')" onloadedmetadata="atualizarPlayerTrecho('${audioId}')" onended="pararPlayerTrecho('${audioId}')"></audio><div style="display:flex;align-items:center;gap:10px"><input type="range" id="barra_${audioId}" value="0" min="0" max="100" step="0.1" onpointerdown="this.dataset.arrastando=1" onpointerup="delete this.dataset.arrastando" onchange="pularParaTrecho('${audioId}',this.value);delete this.dataset.arrastando" style="flex:1;accent-color:#0f3d2e;cursor:pointer"><span id="tempo_${audioId}" style="font-size:14px;color:#555;min-width:70px;text-align:right">0:00</span></div><div style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px"><button onclick="recuar10Trecho('${audioId}')" style="background:#e53935;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:18px;font-weight:bold">-10</button><button id="btnPlay_${audioId}" onclick="tocarPararTrecho('${audioId}')" style="background:#a31621;color:#fff;border:0;width:64px;height:64px;border-radius:50%;font-size:26px;display:flex;align-items:center;justify-content:center">▶</button><button onclick="avancar10Trecho('${audioId}')" style="background:#e53935;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:18px;font-weight:bold">+10</button><button id="btnDl_${audioId}" onclick="descarregarAudio('${audioId}','${urlAudio(tr.audio)}')" style="background:#0f3d2e;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:bold">⬇ Descarregar</button></div></div>`;html+=`<hr style="border:0;border-top:1px solid #ddd;margin:12px 0"><div style="font-size:13px;color:#777;font-style:italic">${tr.referencia}</div></div>`;});if(tema.verTambem){html+=`<div style="font-size:16px;font-weight:bold;margin:20px 0 8px 0">Ver também:</div>`+tema.verTambem.map(v=>`<div style="background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5">${v}</div>`).join("");}tela.innerHTML=html+`<div style="height:6.5cm"></div>`;titulo.innerText="BRANHAM";tema.trechos.forEach((tr,j)=>{if(tr.audio)prepararAudioOffline("audio_"+tema.id+"_"+j,urlAudio(tr.audio));});window.scrollTo(0,0);}
