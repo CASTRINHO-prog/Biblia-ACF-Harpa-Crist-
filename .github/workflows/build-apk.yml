@@ -25,7 +25,7 @@ jobs:
       - name: Permissoes de audio em segundo plano
         run: |
           python3 - << 'PY'
-          import pathlib, re, glob
+          import pathlib, glob
           p = pathlib.Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
           perms = """
@@ -37,23 +37,19 @@ jobs:
           if "FOREGROUND_SERVICE_MEDIA_PLAYBACK" not in s:
               s = s.replace("<application", perms + "    <application", 1)
               p.write_text(s)
-          print("manifestos do plugin:", glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True))
-          print(pathlib.Path("node_modules/@jofr/capacitor-media-session/android/src/main/AndroidManifest.xml").read_text())
-          for f in glob.glob("node_modules/@jofr/capacitor-media-session/android/**/*.java", recursive=True):
-              print(f); print(pathlib.Path(f).read_text())
-              for f in glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True):
-                  t = pathlib.Path(f).read_text()
+          for f in glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True):
+              t = pathlib.Path(f).read_text()
               if 'android:name=".MediaSessionService"' in t:
                   t = t.replace('android:name=".MediaSessionService"', 'android:name="io.github.jofr.capacitor.mediasessionplugin.MediaSessionService"')
                   pathlib.Path(f).write_text(t)
                   print("servico corrigido:", f)
           print("manifesto atualizado")
-          print(p.read_text())
           PY
       - run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+      - run: cat android/app/build/intermediates/merged_manifest/debug/AndroidManifest.xml
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
