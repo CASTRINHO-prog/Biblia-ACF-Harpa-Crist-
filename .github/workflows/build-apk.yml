@@ -22,10 +22,10 @@ jobs:
       - run: npm install -D typescript
       - run: npx cap add android || true
       - run: npx cap sync android
-      - name: Permissoes de audio em segundo plano
+            - name: Permissoes de audio em segundo plano
         run: |
           python3 - << 'PY'
-          import pathlib
+          import pathlib, re, glob
           p = pathlib.Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
           perms = """
@@ -37,6 +37,12 @@ jobs:
           if "FOREGROUND_SERVICE_MEDIA_PLAYBACK" not in s:
               s = s.replace("<application", perms + "    <application", 1)
               p.write_text(s)
+          for f in glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True):
+              t = pathlib.Path(f).read_text()
+              if "<service" in t and "foregroundServiceType" not in t:
+                  t = re.sub(r"(<service\b)", r'\1 android:foregroundServiceType="mediaPlayback"', t)
+                  pathlib.Path(f).write_text(t)
+                  print("servico corrigido:", f)
           print("manifesto atualizado")
           PY
       - run: |
