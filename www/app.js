@@ -167,19 +167,18 @@ function responderQuiz(i){if(i===quizLista[quizAtual].c)quizPontos++;quizAtual++
 function ligarNotificacao(audio, titulo, tipo) {
   const MS = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
   if (MS) {
-    MS.setMetadata({title: titulo, artist: 'Biblia CiSena / Biblia ACF', album: ''});
+    MS.setMetadata({title: titulo, artist: tipo || 'Biblia CiSena', album: ''});
     MS.setActionHandler({action:'play'}, () => audio.play());
     MS.setActionHandler({action:'pause'}, () => audio.pause());
     MS.setActionHandler({action:'seekbackward'}, () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
     MS.setActionHandler({action:'seekforward'}, () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
     MS.setPlaybackState({playbackState:'playing'});
-    MS.setMetadata({title: titulo, artist: tipo || 'Biblia CiSena', album: ''});
     return;
   }
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
     title: titulo,
-    artist: 'Biblia CiSena / Biblia ACF'
+    artist: 'Biblia CiSena'
   });
   navigator.mediaSession.playbackState = 'playing';
   navigator.mediaSession.setActionHandler('play', () => audio.play());
@@ -190,7 +189,7 @@ function ligarNotificacao(audio, titulo, tipo) {
 }
 document.addEventListener('play', function(e) {
   if (e.target.tagName === 'AUDIO') {
-    ligarNotificacao(e.target, e.target.dataset.titulo || 'Trecho / Hino');
+        ligarNotificacao(e.target, e.target.dataset.titulo || 'Biblia CiSena', e.target.dataset.tipo);
   }
 }, true);
 document.addEventListener('pause', function(e) {
