@@ -344,7 +344,7 @@ mostraCapitulo = function (livro, n) {
   let tempos = [], atual = -1;
 
   fetch(url + ".json").then(r => r.ok ? r.json() : []).then(t => tempos = t).catch(() => {});
-  audio.onerror = () => player.style.display = "none";
+  (async()=>{let b=await pegarDoTelemovel(url+".opus");if(b)audio.src=URL.createObjectURL(b);else{try{let r=await fetch(url+".opus");if(r.ok)await guardarNoTelemovel(url+".opus",await r.blob());}catch(e){}}})();
 
   btn.onclick = () => audio.paused ? audio.play() : audio.pause();
   document.getElementById("btnCapMenos").onclick = () => audio.currentTime -= 10;
