@@ -263,7 +263,7 @@ function mostrarLetraHino(n){let x=hinario.find(a=>a.n===n);if(!x){mostrar("<p>H
 function verHino(n){mostrarLetraHino(n);}
 function formatarHino(t){return formatarLetraHinario(t);}
 // PLAYER HINO
-let BASE_AUDIO_HINOS="https://castrinho-prog.github.io/castrinho-audios/",hinoAtualNumero=null;
+let BASE_AUDIO_HINOS="https://castrinho-prog.github.io/castrinho-audios/hinos/",hinoAtualNumero=null;
 function slugHino(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
 function mostrarPlayerHino(){let p=document.getElementById("playerHino");if(p)p.style.display="block";}
 function esconderPlayerHino(){let p=document.getElementById("playerHino");if(p)p.style.display="none";let a=document.getElementById("audioHino");if(a)try{a.pause();}catch(e){}let b=document.getElementById("btnPlayHino");if(b)b.innerText="▶";}
