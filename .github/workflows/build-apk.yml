@@ -22,7 +22,7 @@ jobs:
       - run: npm install -D typescript
       - run: npx cap add android || true
       - run: npx cap sync android
-            - name: Permissoes de audio em segundo plano
+      - name: Permissoes de audio em segundo plano
         run: |
           python3 - << 'PY'
           import pathlib, re, glob
