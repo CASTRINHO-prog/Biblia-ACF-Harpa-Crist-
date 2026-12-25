@@ -15,7 +15,7 @@ E crente jamais deve se casar com incrédulo, sob circunstância alguma. Deve se
 Mas Acabe fez este mal. E sem dúvida que Jezabel era uma bela mulher. E ele gostou da aparência dela, em vez de o que ela era. É aí que muitas pessoas cometem o mesmo erro até hoje.
 
 E ela trouxe idolatria à nação, entre o povo. E o povo, os sacerdotes, seus ministros, caíram vítimas dessa grande demanda popular.`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/principiosdecasamento1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/trechos/principiosdecasamento1.opus",
         tempos: [0, 53.3, 86.4, 125.9, 147.2, 187.4],
         referencia: "Esteja Certo De Deus, § 4-8"
       }
@@ -88,7 +88,7 @@ Se um papa morre, eles elegem outro; um papa morre, eles levantam outro.
 Não se pode receber a marca da besta e então adorar a Cristo ou estar com Ele.
 
 “Mas aquele que adorar a besta ou a imagem da besta, será atormentado na presença de Deus e na presença dos santos anjos.” Isso é o que o Senhor diz a respeito disto.`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/besta.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/trechos/besta.opus",
         tempos: [0, 16.6, 50.4, 63.2, 78.1, 93.2, 113.9, 139.6, 154.6, 181, 205.8, 236.9, 255.7, 275.4, 283.8, 305.2, 314.3, 347.2, 369.3, 380.1, 389.2, 415.7, 427, 452.3, 464.6],
         referencia: "A Marca da Besta - 13/05/1954, § 43-44, 124, 184-185, 194-199"
       }
@@ -111,7 +111,7 @@ Cristo, sendo o precursor, logo, de nossa salvação, veio à terra; e para ser 
 Note. Logo, Ele nasceu em humildade, bem numa mangedoura. Escarneceram Dele; como você seria, ou alguma outra pessoa que O serve.
 
 Porém enquanto estava na terra, Ele, “o Qual não fazia acepção de pessoas,” Ele amou a todos. Ele, Ele curou a todos. Ele abençoou a todos. Ele fazia o bem aonde quer que Ele fosse. Ele deu Sua vida como um sacrifício; morreu, foi sepultado. Ressuscitado, ascendeu ao alto, como o precursor para nós.`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/melquisedeque1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/trechos/melquisedeque1.opus",
         tempos: [0, 37.6, 49.9, 77.7, 116.9, 139.3],
         referencia: "Melquisedeque, o Grande Príncipe e Rei - 09/01/1955, § 114-115, 117-119"
       }
@@ -136,7 +136,7 @@ E sendo ungidos com Meu Azeite, eles têm o vinho da alegria, porque conhecem Mi
 Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida natural. Era disso que estavam vivendo. Mas, simbolizando; Espírito, Azeite; e a alegria do vinho.
 
 “Essa Vida espiritual, não danifiques Isso. Deixa-A!” Em outras palavras: “Roma, não toques Nela! É Minha! Isso pertence a Mim!”`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite2.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/trechos/vinhoeazeite2.opus",
         tempos: [0, 64, 118.8, 133.8, 171.3, 216.6, 248.1],
         referencia: "O Terceiro Selo - 20/03/1963, § 328-329, 330-333"
       },
@@ -150,7 +150,7 @@ Agora verificamos, ele pesou e cobrou por isso, exatamente: trigo, natural, vida
 O Azeite, como o tomamos em símbolo, significa o Espírito Santo. Está vendo? Vinho é o… e azeite, estão ligados, na Bíblia, à adoração. Está vendo? E o vinho, como colocamos, foi aí que obtive a ideia: “O estímulo.” O vinho estimula. E o vinho, em seu antítipo do seu natural, do estímulo, é a revelação.
 
 Agora pense. O que estimula a Igreja? A revelação. Está vendo? Assim, vinho, o vinho novo, seria… Agora observe. O azeite e o vinho andavam juntos, no sacrifício; andavam juntos, na adoração da igreja. Agora note, juntos, ligados.`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/vinhoeazeite3.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/trechos/vinhoeazeite3.opus",
         tempos: [0, 14.1, 35.3, 46.1, 97],
         referencia: "Perguntas e Respostas Sobre os Selos - 24/03/1963, § 102-105"
       }
@@ -193,7 +193,7 @@ Pois é tão mal tirar a vida de um bebezinho que não tem dois meses, quanto é
 Notem. Agora, é errado fazer isso. Agora, aquele é o bebê ali. É uma vida, pois o primeiro germe de vida está nele, o qual será a única vida que entrará… deixa outros espíritos entrarem nele.
 
 Então o bebê é gerado. Seus pequenos músculos tremem e saltam e se contorcem assim.`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos1.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/trechos/metodoscontraceptivos1.opus",
         tempos: [23.4, 56.8, 84.5, 96.1],
         referencia: "Perguntas e Respostas (Tendo a Lei a Sombra) - 16/05/1954, § 42-43"
       },
@@ -209,7 +209,7 @@ Queria saber hoje, quando centenas de bebezinhos são jogados nos rios e fossas,
 Hoje, quando uísque e cerveja, e vida noturna e tudo mais estão clamando. E até o púlpito ficou tão fraco que estão com medo de dizer algo. Jeová, vais permitir que tal absurdo prossiga? Ele responderá um dia. Oh, sua ira é terrível quando vem. Sim, senhor.
 
 Mulheres saindo e fazendo do olho de seu bebê um cinzeiro em que jogar as cinzas, e tudo mais. E as pessoas levam seus bebês a salões de cerveja, garotinhos e garotinhas de seis ou oito anos sentando-se, bebendo, e coisas assim. E a nação legalizando isso, e: “Está bem.”`,
-        audio: "https://castrinho-prog.github.io/castrinho-audios/metodoscontraceptivos2.opus",
+        audio: "https://castrinho-prog.github.io/castrinho-audios/trechos/metodoscontraceptivos2.opus",
         tempos: [23.4, 52.4, 71.5, 102.4, 145.8, 180],
         referencia: "Ensinando Sobre Moisés - 13/05/1956, § 23, 143"
       },
