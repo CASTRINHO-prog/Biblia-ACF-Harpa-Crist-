@@ -239,7 +239,7 @@ async function tocarPararTrecho(id){
     // 1) procurar primeiro no dispositivo (cópia interna)
     if(a.src.startsWith("http")){
       try{
-        let blob=await pegarAudioOffline(a.src);
+        let blob=await pegarDoTelemovel(a.src)||await pegarAudioOffline(a.src);
         if(blob){a.src=URL.createObjectURL(blob);a.load();}
       }catch(e){}
     }
