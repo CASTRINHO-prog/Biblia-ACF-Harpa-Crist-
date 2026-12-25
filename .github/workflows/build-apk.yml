@@ -39,6 +39,7 @@ jobs:
               p.write_text(s)
           print("manifestos do plugin:", glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True))
           print(pathlib.Path("node_modules/@jofr/capacitor-media-session/android/src/main/AndroidManifest.xml").read_text())
+          print(glob.glob("node_modules/@jofr/capacitor-media-session/android/**/*.java", recursive=True))
           for f in glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True):
               t = pathlib.Path(f).read_text()
               if "<service" in t and "foregroundServiceType" not in t:
