@@ -37,6 +37,7 @@ jobs:
           if "FOREGROUND_SERVICE_MEDIA_PLAYBACK" not in s:
               s = s.replace("<application", perms + "    <application", 1)
               p.write_text(s)
+          print("manifestos do plugin:", glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True))
           for f in glob.glob("node_modules/@jofr/**/AndroidManifest.xml", recursive=True):
               t = pathlib.Path(f).read_text()
               if "<service" in t and "foregroundServiceType" not in t:
