@@ -191,6 +191,25 @@ a.load();
     }
     }catch(e){alert('Erro ao procurar guardado: '+e.message);}
 }
+// FICHEIROS NO TELEMÓVEL (Capacitor Filesystem)
+function nomeFicheiroUrl(url){return url.replace(/^https?:\/\/[^/]+\//,'').replace(/\//g,'_');}
+function blobParaBase64(blob){return new Promise((ok,erro)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=erro;r.readAsDataURL(blob);});}
+async function guardarNoTelemovel(url,blob){
+  let FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;
+  if(!FS)return false;
+  await FS.writeFile({path:'BibliaAudios/'+nomeFicheiroUrl(url),data:await blobParaBase64(blob),directory:'DOCUMENTS',recursive:true});
+  return true;
+}
+async function pegarDoTelemovel(url){
+  let FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;
+  if(!FS)return null;
+  try{
+    let r=await FS.readFile({path:'BibliaAudios/'+nomeFicheiroUrl(url),directory:'DOCUMENTS'});
+    let bin=atob(r.data),bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return new Blob([bytes],{type:'audio/ogg'});
+  }catch(e){return null;}
+}
 async function descarregarAudio(audioId, url) {
   let btn = document.getElementById('btnDl_' + audioId);
   if (btn) { btn.innerText = '⏳ A descarregar...'; btn.disabled = true; }
@@ -198,13 +217,7 @@ async function descarregarAudio(audioId, url) {
     let resp = await fetch(url);
     if (!resp.ok) throw new Error(resp.status);
     let blob = await resp.blob();
-    // 1) guardar no telemóvel (pasta Downloads)
-    let a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = decodeURIComponent(url.split("/").pop().split("?")[0]);
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+        await guardarNoTelemovel(url, blob);
     // 2) cópia interna para tocar offline na app
     await guardarAudioOffline(url, blob);
     let confirma = await pegarAudioOffline(url);
