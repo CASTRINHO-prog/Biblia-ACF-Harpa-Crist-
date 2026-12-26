@@ -257,6 +257,9 @@ async function uriNoTelemovel(url){
   let blob=await pegarDoTelemovel(url);
   return blob?URL.createObjectURL(blob):null;
 }
+document.addEventListener('play', e => { let AP = pluginAudio(); if (AP && e.target.tagName === 'AUDIO') AP.mostrarNotificacao({titulo: 'Bíblia & Hinário & Trechos', tocando: true}); }, true);
+document.addEventListener('pause', e => { let AP = pluginAudio(); if (AP && e.target.tagName === 'AUDIO') AP.mostrarNotificacao({titulo: 'Bíblia & Hinário & Trechos', tocando: false}); }, true);
+document.addEventListener('ended', e => { let AP = pluginAudio(); if (AP && e.target.tagName === 'AUDIO') AP.esconderNotificacao(); }, true);
 
 async function descarregarAudio(audioId, url) {
   let btn = document.getElementById('btnDl_' + audioId);
