@@ -220,7 +220,8 @@ async function uriNoTelemovel(url){
     alert('Achou: '+caminho+' ('+st.size+' bytes)\n'+r.uri);
     let p=await FS.requestPermissions();alert('Permissão: '+JSON.stringify(p));
     let a=document.querySelector('audio');a.onerror=()=>alert('Erro audio: '+(a.error&&a.error.code)+' '+a.src);a.onloadedmetadata=()=>alert('Carregou: '+a.duration);
-    let f=await Capacitor.Plugins.Filesystem.readFile({path:r.uri.split('/Documents/')[1],directory:'DOCUMENTS'});let bin=atob(f.data);let bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:'audio/ogg; codecs=opus'}));
+    let f=await FS.readFile({path:caminho,directory:'DOCUMENTS'});alert('Leu: '+f.data.length);
+    let bin=atob(f.data);let bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:'audio/ogg; codecs=opus'}));
   }catch(e){alert('Não leu: '+caminho+'\n'+e.message);return null;}
 }
 
