@@ -410,7 +410,7 @@ mostraCapitulo = function (livro, n) {
   btnDl.onclick=()=>descarregarAudio("audioCap",url+".opus");
   (async()=>{let local=await uriNoTelemovel(url+".opus");if(local){audio.src=local;btnDl.innerText="✓ No telemóvel";btnDl.disabled=true;}})();
   
-  btn.onclick = () => audio.paused ? audio.play() : audio.pause();
+  btn.onclick = () => { if (!audio.paused) { audio.pause(); return; } if (audio.src.startsWith('blob:') || audio.error) { audio.src = url + '.opus'; audio.load(); } audio.play().catch(e => alert('Erro play: ' + e.message + '\n' + audio.src)); };
   document.getElementById("btnCapMenos").onclick = () => audio.currentTime -= 10;
   document.getElementById("btnCapMais").onclick = () => audio.currentTime += 10;
   document.getElementById("btnCapAnt").onclick = () => { if (n > 1) mostraCapitulo(livro, n - 1); };
