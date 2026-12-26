@@ -219,6 +219,7 @@ async function uriNoTelemovel(url){
     let r=await FS.getUri({path:caminho,directory:'DOCUMENTS'});
     alert('Achou: '+caminho+' ('+st.size+' bytes)\n'+r.uri);
     let p=await FS.requestPermissions();alert('Permissão: '+JSON.stringify(p));
+    let a=document.querySelector('audio');a.onerror=()=>alert('Erro audio: '+(a.error&&a.error.code)+' '+a.src);a.onloadedmetadata=()=>alert('Carregou: '+a.duration);
     return Capacitor.convertFileSrc(r.uri);
   }catch(e){alert('Não leu: '+caminho+'\n'+e.message);return null;}
 }
