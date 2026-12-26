@@ -11,6 +11,12 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -116,5 +122,35 @@ public class AudioPublicoPlugin extends Plugin {
             r.put("uri", uri.toString());
             call.resolve(r);
         } catch (Exception e) { call.reject(e.getMessage()); }
+    }
+        @PluginMethod
+    public void mostrarNotificacao(PluginCall call) {
+        String titulo = call.getString("titulo", "Bíblia & Hinário & Trechos");
+        boolean tocando = call.getBoolean("tocando", true);
+        Context ctx = getContext();
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(new NotificationChannel("reproducao", "Reprodução", NotificationManager.IMPORTANCE_LOW));
+        }
+        Intent abrir = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+        PendingIntent pi = PendingIntent.getActivity(ctx, 0, abrir, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26
+            ? new Notification.Builder(ctx, "reproducao")
+            : new Notification.Builder(ctx);
+        Notification n = b.setContentTitle(titulo)
+            .setContentText(tocando ? "A reproduzir" : "Em pausa")
+            .setSmallIcon(tocando ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause)
+            .setOngoing(true)
+            .setContentIntent(pi)
+            .build();
+        nm.notify(1, n);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void esconderNotificacao(PluginCall call) {
+        NotificationManager nm = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
+        nm.cancel(1);
+        call.resolve();
     }
 }
