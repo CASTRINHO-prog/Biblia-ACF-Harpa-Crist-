@@ -358,7 +358,7 @@ mostraCapitulo = function (livro, n) {
     </div>
     <span id="tempoCap" style="font-size:14px">0:00 / 0:00</span>
     <input id="barraCap" type="range" min="0" max="100" value="0" style="width:100%;margin-top:4px">
-    <audio id="audioCap" src="${url}.opus" preload="metadata"></audio>`;
+    <audio id="audioCap" src="${url}.opus" preload="none"></audio>`;
   let h2 = tela.querySelector("h2");
   if (h2) h2.after(player); else tela.prepend(player);
 
@@ -369,8 +369,8 @@ mostraCapitulo = function (livro, n) {
   let tempos = [], atual = -1;
 
   fetch(url + ".json").then(r => r.ok ? r.json() : []).then(t => tempos = t).catch(() => {});
-  (async()=>{let b=await pegarDoTelemovel(url+".opus");if(b)audio.src=URL.createObjectURL(b);else{try{let r=await fetch(url+".opus");if(r.ok)await guardarNoTelemovel(url+".opus",await r.blob());}catch(e){}}})();
-
+  (async()=>{let local=await uriNoTelemovel(url+".opus");if(local)audio.src=local;})();
+  
   btn.onclick = () => audio.paused ? audio.play() : audio.pause();
   document.getElementById("btnCapMenos").onclick = () => audio.currentTime -= 10;
   document.getElementById("btnCapMais").onclick = () => audio.currentTime += 10;
