@@ -21,6 +21,7 @@ if "AudioPublicoPlugin" not in s:
 mani = "android/app/src/main/AndroidManifest.xml"
 s = open(mani).read()
 perms = """    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 """
