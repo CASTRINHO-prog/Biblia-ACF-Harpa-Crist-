@@ -212,13 +212,14 @@ async function pegarDoTelemovel(url){
 }
 async function uriNoTelemovel(url){
   let FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;
-  if(!FS)return null;
+  if(!FS){alert('Sem ponte Filesystem');return null;}
+  let caminho='BibliaAudios/'+nomeFicheiroUrl(url);
   try{
-    let caminho='BibliaAudios/'+nomeFicheiroUrl(url);
-    await FS.stat({path:caminho,directory:'DOCUMENTS'});
+    let st=await FS.stat({path:caminho,directory:'DOCUMENTS'});
     let r=await FS.getUri({path:caminho,directory:'DOCUMENTS'});
+    alert('Achou: '+caminho+' ('+st.size+' bytes)\n'+r.uri);
     return Capacitor.convertFileSrc(r.uri);
-  }catch(e){return null;}
+  }catch(e){alert('Não leu: '+caminho+'\n'+e.message);return null;}
 }
 
 async function descarregarAudio(audioId, url) {
@@ -356,7 +357,7 @@ mostraCapitulo = function (livro, n) {
       <button id="btnCapMais" style="flex:1;border:0;border-radius:8px;padding:12px 0;background:#1b5e46;color:#fff;font-weight:bold">+10s</button>
       <button id="btnCapSeg" style="flex:1;border:0;border-radius:8px;padding:12px 0;background:#1b5e46;color:#fff;font-size:18px">⏭️</button>
     </div>
-    <span id="tempoCap" style="font-size:14px">0:00 / 0:00</span>
+    <span id="tempoCap" style="font-size:14px">0:00 / 0:00</span><button id="btnDl_audioCap" style="float:right;border:0;border-radius:8px;padding:6px 12px;background:#1b5e46;color:#fff">⬇ Descarregar</button>
     <input id="barraCap" type="range" min="0" max="100" value="0" style="width:100%;margin-top:4px">
     <audio id="audioCap" src="${url}.opus" preload="none"></audio>`;
   let h2 = tela.querySelector("h2");
@@ -369,7 +370,9 @@ mostraCapitulo = function (livro, n) {
   let tempos = [], atual = -1;
 
   fetch(url + ".json").then(r => r.ok ? r.json() : []).then(t => tempos = t).catch(() => {});
-  (async()=>{let local=await uriNoTelemovel(url+".opus");if(local)audio.src=local;})();
+  let btnDl=document.getElementById("btnDl_audioCap");
+  btnDl.onclick=()=>descarregarAudio("audioCap",url+".opus");
+  (async()=>{let local=await uriNoTelemovel(url+".opus");if(local){audio.src=local;btnDl.innerText="✓ No telemóvel";btnDl.disabled=true;}})();
   
   btn.onclick = () => audio.paused ? audio.play() : audio.pause();
   document.getElementById("btnCapMenos").onclick = () => audio.currentTime -= 10;
