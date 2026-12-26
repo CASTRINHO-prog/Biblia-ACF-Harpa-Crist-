@@ -226,6 +226,37 @@ async function uriNoTelemovel(url){
     let src=ctx.createBufferSource();src.buffer=dec;src.connect(ctx.destination);src.start();return null;
   }catch(e){alert('Não leu: '+caminho+'\n'+e.message);return null;}
 }
+// FICHEIROS PÚBLICOS (Music/BibliaAudios, modelo A Mesa)
+function pluginAudio(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AudioPublico;}
+async function acharNoTelemovel(url){
+  let AP=pluginAudio(); if(!AP) return null;
+  await AP.pedirPermissao();
+  let r=await AP.listar({pasta:'BibliaAudios'});
+  let nome=nomeFicheiroUrl(url);
+  return (r.ficheiros||[]).find(f=>f.nome===nome)||null;
+}
+async function guardarNoTelemovel(url,blob){
+  let AP=pluginAudio(); if(!AP) return false;
+  try{
+    await AP.pedirPermissao();
+    await AP.guardar({pasta:'BibliaAudios',nome:nomeFicheiroUrl(url),base64:await blobParaBase64(blob)});
+    return true;
+  }catch(e){alert('Não guardou: '+e.message);return false;}
+}
+async function pegarDoTelemovel(url){
+  let AP=pluginAudio(); if(!AP) return null;
+  try{
+    let f=await acharNoTelemovel(url); if(!f) return null;
+    let r=await AP.ler({uri:f.uri});
+    let bin=atob(r.base64),bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return new Blob([bytes],{type:'audio/ogg'});
+  }catch(e){return null;}
+}
+async function uriNoTelemovel(url){
+  let blob=await pegarDoTelemovel(url);
+  return blob?URL.createObjectURL(blob):null;
+}
 
 async function descarregarAudio(audioId, url) {
   let btn = document.getElementById('btnDl_' + audioId);
