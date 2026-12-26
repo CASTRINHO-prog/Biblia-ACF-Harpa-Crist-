@@ -218,6 +218,7 @@ async function uriNoTelemovel(url){
     let st=await FS.stat({path:caminho,directory:'DOCUMENTS'});
     let r=await FS.getUri({path:caminho,directory:'DOCUMENTS'});
     alert('Achou: '+caminho+' ('+st.size+' bytes)\n'+r.uri);
+    let p=await FS.requestPermissions();alert('Permissão: '+JSON.stringify(p));
     let dados=await FS.readFile({path:r.uri});
     let bin=atob(dados.data);let bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
