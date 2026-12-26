@@ -210,20 +210,45 @@ async function pegarDoTelemovel(url){
     return new Blob([bytes],{type:'audio/ogg'});
   }catch(e){return null;}
 }
+async function uriNoTelemovel(url){
+  let FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;
+  if(!FS)return null;
+  try{
+    let caminho='BibliaAudios/'+nomeFicheiroUrl(url);
+    await FS.stat({path:caminho,directory:'DOCUMENTS'});
+    let r=await FS.getUri({path:caminho,directory:'DOCUMENTS'});
+    return Capacitor.convertFileSrc(r.uri);
+  }catch(e){return null;}
+}
+
 async function descarregarAudio(audioId, url) {
   let btn = document.getElementById('btnDl_' + audioId);
-  if (btn) { btn.innerText = '⏳ A descarregar...'; btn.disabled = true; }
+  let audio = document.getElementById(audioId);
   try {
+    // 1) Já está no telemóvel? Usa e não baixa nada.
+    let local = await uriNoTelemovel(url);
+    if (local) {
+      if (audio) audio.src = local;
+      if (btn) { btn.innerText = '✓ No telemóvel'; btn.disabled = true; }
+      return;
+    }
+    // 2) Está na cópia interna antiga? Migra para o telemóvel.
+    let interno = await pegarAudioOffline(url);
+    if (interno) {
+      await guardarNoTelemovel(url, interno);
+      if (audio) audio.src = URL.createObjectURL(interno);
+      if (btn) { btn.innerText = '✓ No telemóvel'; btn.disabled = true; }
+      return;
+    }
+    // 3) Última alternativa: baixar.
+    if (btn) { btn.innerText = '⏳ A descarregar...'; btn.disabled = true; }
     let resp = await fetch(url);
     if (!resp.ok) throw new Error(resp.status);
     let blob = await resp.blob();
-        await guardarNoTelemovel(url, blob);
-    // 2) cópia interna para tocar offline na app
-    await guardarAudioOffline(url, blob);
-    let confirma = await pegarAudioOffline(url);
-    if (!confirma) throw new Error("não guardou");
-    document.getElementById(audioId).src = URL.createObjectURL(blob);
-    if (btn) { btn.innerText = '✓ Offline'; btn.disabled = true; }
+    let guardou = await guardarNoTelemovel(url, blob);
+    if (!guardou) await guardarAudioOffline(url, blob); // sem ponte, fica na gaveta
+    if (audio) audio.src = URL.createObjectURL(blob);
+    if (btn) { btn.innerText = guardou ? '✓ No telemóvel' : '✓ Offline'; btn.disabled = true; }
   } catch (e) {
     if (btn) { btn.innerText = '⬇ Descarregar'; btn.disabled = false; }
     alert('Erro: ' + e.message);
