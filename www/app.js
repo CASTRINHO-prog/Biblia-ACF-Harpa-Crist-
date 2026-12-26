@@ -220,7 +220,7 @@ async function uriNoTelemovel(url){
     alert('Achou: '+caminho+' ('+st.size+' bytes)\n'+r.uri);
     let p=await FS.requestPermissions();alert('Permissão: '+JSON.stringify(p));
     let a=document.querySelector('audio');a.onerror=()=>alert('Erro audio: '+(a.error&&a.error.code)+' '+a.src);a.onloadedmetadata=()=>alert('Carregou: '+a.duration);
-    let resp=await fetch(Capacitor.convertFileSrc(r.uri));alert('Fetch: '+resp.status);
+    alert('URI: '+r.uri+'\nConvertido: '+Capacitor.convertFileSrc(r.uri));let resp=await fetch(Capacitor.convertFileSrc(r.uri));alert('Fetch: '+resp.status);
     let buf=await resp.arrayBuffer();alert('Bytes: '+buf.byteLength);
     let ctx=new (window.AudioContext||window.webkitAudioContext)();let dec=await ctx.decodeAudioData(buf);alert('Decodificou: '+dec.duration+'s');
     let src=ctx.createBufferSource();src.buffer=dec;src.connect(ctx.destination);src.start();return null;
