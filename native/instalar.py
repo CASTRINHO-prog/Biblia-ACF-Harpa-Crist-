@@ -25,7 +25,6 @@ perms = """    <uses-permission android:name="android.permission.READ_MEDIA_AUDI
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 """
 if "READ_MEDIA_AUDIO" not in s:
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     s = s.replace("<application", perms + "    <application", 1)
     open(mani, "w").write(s)
 
