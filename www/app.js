@@ -257,8 +257,50 @@ async function uriNoTelemovel(url){
   let blob=await pegarDoTelemovel(url);
   return blob?URL.createObjectURL(blob):null;
 }
-document.addEventListener('play', e => { let AP = pluginAudio(); if (AP && e.target.tagName === 'AUDIO') AP.mostrarNotificacao({titulo: 'Bíblia & Hinário & Trechos', tocando: true}); }, true);
-document.addEventListener('pause', e => { let AP = pluginAudio(); if (AP && e.target.tagName === 'AUDIO') AP.mostrarNotificacao({titulo: 'Bíblia & Hinário & Trechos', tocando: false}); }, true);
+let audioAtualMidia = null, ultimoEnvioMidia = 0;
+function enviarNotificacao(a) {
+  let AP = pluginAudio(); if (!AP || !a) return;
+  registarBotoesMidia();
+  AP.mostrarNotificacao({
+    titulo: a.dataset.titulo || 'Bíblia & Hinário & Trechos',
+    tipo: a.dataset.tipo || '',
+    tocando: !a.paused,
+    posicao: a.currentTime || 0,
+    duracao: (isFinite(a.duration) ? a.duration : 0)
+  });
+}
+function registarBotoesMidia() {
+  let AP = pluginAudio(); if (!AP || AP._botoesMidia) return;
+  AP._botoesMidia = 1;
+  AP.addListener('botaoMidia', d => {
+    let a = audioAtualMidia; if (!a) return;
+    let tipo = a.dataset.tipo;
+    if (d.acao.endsWith('PLAY_PAUSE')) {
+      if (tipo === 'Hino') togglePlayHino();
+      else if (tipo === 'Trecho') tocarPararTrecho(a.id);
+      else { let b = document.getElementById('btnCapPlay'); if (b) b.click(); }
+    } else {
+      let dir = d.acao.endsWith('PROXIMO') ? 1 : -1;
+      if (tipo === 'Hino') {
+        if (dir > 0) hinoSeguinte(); else hinoAnterior();
+        setTimeout(() => { let h = document.getElementById('audioHino'); if (h && h.paused) togglePlayHino(); }, 300);
+      } else if (tipo === 'Capítulo') {
+        let b = document.getElementById(dir > 0 ? 'btnCapSeg' : 'btnCapAnt');
+        if (b) b.click();
+        setTimeout(() => { let c = document.getElementById('audioCap'); if (c && c.paused) { let p = document.getElementById('btnCapPlay'); if (p) p.click(); } }, 300);
+      } else if (tipo === 'Trecho') {
+        let lista = [...document.querySelectorAll('audio[data-tipo="Trecho"]')];
+        let alvo = lista[lista.indexOf(a) + dir];
+        if (alvo) tocarPararTrecho(alvo.id);
+      }
+    }
+  });
+}
+document.addEventListener('play', e => { if (e.target.tagName === 'AUDIO') { audioAtualMidia = e.target; enviarNotificacao(e.target); } }, true);
+document.addEventListener('pause', e => { if (e.target.tagName === 'AUDIO' && !e.target.ended) enviarNotificacao(e.target); }, true);
+document.addEventListener('loadedmetadata', e => { if (e.target.tagName === 'AUDIO' && e.target === audioAtualMidia) enviarNotificacao(e.target); }, true);
+document.addEventListener('seeked', e => { if (e.target.tagName === 'AUDIO' && e.target === audioAtualMidia) enviarNotificacao(e.target); }, true);
+document.addEventListener('timeupdate', e => { if (e.target.tagName === 'AUDIO' && e.target === audioAtualMidia && Date.now() - ultimoEnvioMidia > 5000) { ultimoEnvioMidia = Date.now(); enviarNotificacao(e.target); } }, true);
 document.addEventListener('ended', e => { let AP = pluginAudio(); if (AP && e.target.tagName === 'AUDIO') AP.esconderNotificacao(); }, true);
 
 async function descarregarAudio(audioId, url) {
@@ -398,7 +440,7 @@ mostraCapitulo = function (livro, n) {
     </div>
     <span id="tempoCap" style="font-size:14px">0:00 / 0:00</span><button id="btnDl_audioCap" style="float:right;border:0;border-radius:8px;padding:6px 12px;background:#1b5e46;color:#fff">⬇ Descarregar</button>
     <input id="barraCap" type="range" min="0" max="100" value="0" style="width:100%;margin-top:4px">
-    <audio id="audioCap" src="${url}.opus" preload="none"></audio>`;
+    <audio id="audioCap" src="${url}.opus" preload="none" data-titulo="${nomeExibir(livro)} - ${n}" data-tipo="Capítulo"></audio>`;
   let h2 = tela.querySelector("h2");
   if (h2) h2.after(player); else tela.prepend(player);
 
