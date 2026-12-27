@@ -35,7 +35,7 @@ import java.io.OutputStream;
 
 @CapacitorPlugin(name = "AudioPublico")
 public class AudioPublicoPlugin extends Plugin {
-        static AudioPublicoPlugin instancia;
+    static AudioPublicoPlugin instancia;
     static MediaSession sessao;
 
     @Override
@@ -149,7 +149,7 @@ public class AudioPublicoPlugin extends Plugin {
             call.resolve(r);
         } catch (Exception e) { call.reject(e.getMessage()); }
     }
-        @PluginMethod
+    @PluginMethod
     public void mostrarNotificacao(PluginCall call) {
         String titulo = call.getString("titulo", "Bíblia & Hinário & Trechos");
         String tipo = call.getString("tipo", "");
