@@ -1,5 +1,5 @@
 // data/2samuel.js - Bloco 1: II Samuel 1 a 5 - ACF
-var SAMUEL2 = {
+var SEGUNDO_SAMUEL = {
   nome: "II Samuel",
   capitulos: {
     "1": { versos: [
