@@ -24,9 +24,23 @@ perms = """    <uses-permission android:name="android.permission.READ_MEDIA_AUDI
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 """
 if "READ_MEDIA_AUDIO" not in s:
     s = s.replace("<application", perms + "    <application", 1)
-    open(mani, "w").write(s)
+
+recetor = """        <receiver android:name=".AudioPublicoPlugin$Recetor" android:exported="false">
+            <intent-filter>
+                <action android:name="com.tuabiblia.app.ANTERIOR" />
+                <action android:name="com.tuabiblia.app.PLAY_PAUSE" />
+                <action android:name="com.tuabiblia.app.PROXIMO" />
+            </intent-filter>
+        </receiver>
+"""
+if "AudioPublicoPlugin$Recetor" not in s:
+    s = s.replace("</application>", recetor + "    </application>", 1)
+
+open(mani, "w").write(s)
 
 print("Plugin AudioPublico instalado")
