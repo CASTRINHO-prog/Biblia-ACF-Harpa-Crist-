@@ -2,6 +2,10 @@ package com.tuabiblia.app;
 
 import android.Manifest;
 import android.content.ContentValues;
+import android.content.BroadcastReceiver;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
@@ -31,6 +35,28 @@ import java.io.OutputStream;
 
 @CapacitorPlugin(name = "AudioPublico")
 public class AudioPublicoPlugin extends Plugin {
+        static AudioPublicoPlugin instancia;
+    static MediaSession sessao;
+
+    @Override
+    public void load() { instancia = this; }
+
+    public static class Recetor extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context ctx, Intent i) {
+            if (instancia == null) return;
+            JSObject d = new JSObject();
+            d.put("acao", i.getAction());
+            instancia.notifyListeners("botaoMidia", d);
+        }
+    }
+
+    private PendingIntent botao(String acao, int codigo) {
+        Intent i = new Intent(acao);
+        i.setPackage(getContext().getPackageName());
+        return PendingIntent.getBroadcast(getContext(), codigo, i,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
 
     @PluginMethod
     public void pedirPermissao(PluginCall call) {
@@ -126,22 +152,53 @@ public class AudioPublicoPlugin extends Plugin {
         @PluginMethod
     public void mostrarNotificacao(PluginCall call) {
         String titulo = call.getString("titulo", "Bíblia & Hinário & Trechos");
+        String tipo = call.getString("tipo", "");
         boolean tocando = call.getBoolean("tocando", true);
+        long posicao = (long) (call.getDouble("posicao", 0.0) * 1000);
+        long duracao = (long) (call.getDouble("duracao", 0.0) * 1000);
         Context ctx = getContext();
+
+        if (sessao == null) sessao = new MediaSession(ctx, "AudioPublico");
+        sessao.setMetadata(new MediaMetadata.Builder()
+            .putString(MediaMetadata.METADATA_KEY_TITLE, titulo)
+            .putString(MediaMetadata.METADATA_KEY_ARTIST, tipo)
+            .putLong(MediaMetadata.METADATA_KEY_DURATION, duracao)
+            .build());
+        sessao.setPlaybackState(new PlaybackState.Builder()
+            .setState(tocando ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
+                posicao, tocando ? 1f : 0f)
+            .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE
+                | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS
+                | PlaybackState.ACTION_SEEK_TO)
+            .build());
+        sessao.setActive(true);
+
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel("reproducao", "Reprodução", NotificationManager.IMPORTANCE_LOW));
+            nm.createNotificationChannel(new NotificationChannel(
+                "reproducao", "Reprodução", NotificationManager.IMPORTANCE_LOW));
         }
         Intent abrir = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
-        PendingIntent pi = PendingIntent.getActivity(ctx, 0, abrir, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent pi = PendingIntent.getActivity(ctx, 0, abrir,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26
             ? new Notification.Builder(ctx, "reproducao")
             : new Notification.Builder(ctx);
         Notification n = b.setContentTitle(titulo)
-            .setContentText(tocando ? "A reproduzir" : "Em pausa")
+            .setContentText(tipo)
             .setSmallIcon(tocando ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause)
-            .setOngoing(true)
+            .setOngoing(tocando)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(pi)
+            .addAction(android.R.drawable.ic_media_previous, "Anterior",
+                botao("com.tuabiblia.app.ANTERIOR", 1))
+            .addAction(tocando ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
+                tocando ? "Pausa" : "Play", botao("com.tuabiblia.app.PLAY_PAUSE", 2))
+            .addAction(android.R.drawable.ic_media_next, "Próximo",
+                botao("com.tuabiblia.app.PROXIMO", 3))
+            .setStyle(new Notification.MediaStyle()
+                .setMediaSession(sessao.getSessionToken())
+                .setShowActionsInCompactView(0, 1, 2))
             .build();
         nm.notify(1, n);
         call.resolve();
