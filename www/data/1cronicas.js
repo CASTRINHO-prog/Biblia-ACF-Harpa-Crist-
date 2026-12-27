@@ -1,5 +1,5 @@
 // data/1cronicas.js - Bloco 1: I Crônicas 1 a 5 - ACF
-var CRONICAS1 = {
+var PRIMEIRO_CRONICAS = {
   nome: "I Crônicas",
   capitulos: {
     "1": { versos: [
