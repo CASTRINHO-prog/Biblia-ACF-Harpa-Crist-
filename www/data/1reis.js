@@ -1,5 +1,5 @@
 // data/1reis.js - Bloco 1: I Reis 1 a 5 - ACF
-var REIS1 = {
+var PRIMEIRO_REIS = {
   nome: "I Reis",
   capitulos: {
     "1": { versos: [
