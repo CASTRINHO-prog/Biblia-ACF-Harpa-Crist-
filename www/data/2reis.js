@@ -529,8 +529,7 @@ var REIS2 = {
       "Mas ao Senhor vosso Deus temereis, e ele vos livrará das mãos de todos os vossos inimigos.",
       "Porém eles não deram ouvidos; antes fizeram segundo o seu primeiro costume.",
       "Assim estas nações temiam ao Senhor, e serviam as suas imagens de escultura; também seus filhos, e os filhos de seus filhos, até ao dia de hoje, fazem como fizeram seus pais."
-      ]
-   }, cabecalhos: [] },
+      ], cabecalhos: [] },
     "18": { versos: [
       "E sucedeu que, no terceiro ano de Oséias, filho de Elá, rei de Israel, começou a reinar Ezequias, filho de Acaz, rei de Judá.",
       "Tinha vinte e cinco anos quando começou a reinar, e reinou vinte e nove anos em Jerusalém; e era o nome de sua mãe Abi, filha de Zacarias.",
@@ -569,8 +568,7 @@ var REIS2 = {
       "Quais são, de todos os deuses das terras, os que livraram a sua terra da minha mão, para que o Senhor livrasse a Jerusalém da minha mão?",
       "Porém o povo se calou, e não lhe respondeu palavra; porque havia mandado do rei, dizendo: Não lhe respondereis.",
       "Então Eliaquim, filho de Hilquias, o mordomo, e Sebna, o escrivão, e Joá, filho de Asafe, o cronista, vieram a Ezequias com as vestes rasgadas, e lhe contaram as palavras de Rabsaqué."
-    ]
-     }, cabecalhos: [] },
+    ], cabecalhos: [] },
     "19": { versos: [
       "E sucedeu que, ouvindo o rei Ezequias, rasgou as suas vestes, e se cobriu de saco, e entrou na casa do Senhor.",
       "E enviou a Eliaquim, o mordomo, e a Sebna, o escrivão, e os anciãos dos sacerdotes, cobertos de sacos, ao profeta Isaías, filho de Amoz.",
