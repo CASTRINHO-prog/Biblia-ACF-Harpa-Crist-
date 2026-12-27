@@ -1,5 +1,5 @@
 // data/2cronicas.js - Bloco 1: II Crônicas 1 a 5 - ACF - ABRE O LIVRO, NÃO FECHAR
-var CRONICAS2 = {
+var SEGUNDO_CRONICAS = {
   nome: "II Crônicas",
   capitulos: {
     "1": { versos: [
