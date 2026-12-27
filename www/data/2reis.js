@@ -1,5 +1,5 @@
 // data/2reis.js - Bloco 1: II Reis 1 a 5 - ACF
-var REIS2 = {
+var SEGUNDO_REIS = {
   nome: "II Reis",
   capitulos: {
     "1": { versos: [
