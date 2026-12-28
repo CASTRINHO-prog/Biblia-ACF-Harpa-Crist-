@@ -423,7 +423,7 @@ mostraCapitulo = function (livro, n) {
   let base = livro.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "_");
   if (versaoAtual === "SEH") base += "_seh";
   let nome = base + "-" + n;
-  let url = "https://castrinho-prog.github.io/castrinho-audios/capitulos/" + nome;
+  let url = "https://castrinho-prog.github.io/Capitulos/" + nome;
 
   let versosEl = document.querySelectorAll(".zoom-text p");
   versosEl.forEach((p, i) => { p.id = "versoCap" + i; p.style.borderRadius = "8px"; p.style.padding = "4px"; });
