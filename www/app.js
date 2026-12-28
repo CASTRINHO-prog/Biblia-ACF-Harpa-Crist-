@@ -233,7 +233,7 @@ async function acharNoTelemovel(url){
   await AP.pedirPermissao();
   let r=await AP.listar({pasta:'BibliaAudios'});
   let nome=nomeFicheiroUrl(url);
-  return (r.ficheiros||[]).find(f=>f.nome===nome)||null;
+  return (r.ficheiros||[]).find(f=>f.nome===nome&&f.tamanho>=10000)||null;
 }
 async function guardarNoTelemovel(url,blob){
   let AP=pluginAudio(); if(!AP) return false;
