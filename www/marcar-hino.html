@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcar Hino</title>
+<style>
+body{font-family:Arial;margin:0;padding:14px;padding-bottom:210px}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+.linha{padding:12px;border-radius:10px;background:#f7f7f7;margin:6px 0;font-size:17px;cursor:pointer}
+.linha.refrao{background:#fff3d6}
+.linha.proxima{outline:3px solid #b71c1c;background:#ffe9e9}
+#barra{position:fixed;left:0;right:0;bottom:0;background:#0f3d2e;color:#fff;padding:10px;z-index:9}
+#barra button{border:0;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:bold;margin:3px}
+#btnPlay{background:#b71c1c;color:#fff;width:64px;height:64px;border-radius:50%;font-size:26px}
+#btnMarcar{background:#d4a017;color:#000;padding:16px 22px;font-size:18px}
+#tempo{font-size:18px;font-weight:bold}
+#saida{width:100%;height:140px;margin-top:10px}
+</style>
+</head>
+<body>
+<h2>🎵 Marcar hino</h2>
+<select id="selHino" onchange="abrirHino()"></select>
+<p>Carrega no play. A linha vermelha é a próxima: quando ela começar a ser cantada, carrega ✔ MARCAR.</p>
+<div id="letra"></div>
+<textarea id="saida" readonly placeholder="O JSON aparece aqui"></textarea>
+<div>
+<button onclick="copiar()">📋 Copiar JSON</button>
+<button onclick="baixar()">⬇ Baixar ficheiro</button>
+</div>
+
+<div id="barra">
+<span id="tempo">0:00 / 0:00</span>
+<span id="conta" style="float:right"></span>
+<div style="text-align:center">
+<button onclick="saltar(-5)">-5</button>
+<button id="btnPlay" onclick="playPausa()">▶</button>
+<button onclick="saltar(5)">+5</button>
+<button onclick="velocidade()" id="btnVel">1x</button>
+</div>
+<div style="text-align:center">
+<button id="btnMarcar" onclick="marcarProxima()">✔ MARCAR</button>
+<button onclick="desfazer()">↩ Desfazer</button>
+<button onclick="limpar()">🗑 Limpar</button>
+</div>
+<audio id="audio" preload="metadata" style="width:100%"></audio>
+</div>
+
+<script src="data/hinario.js"></script>
+<script>
+let bruto=window.HINARIO_DATA||window.HINARIO||window.HARPA_DATA||window.HARPA||window.HINOS||[];
+let hinos=bruto.map((h,i)=>({n:h.numero||h.n||h.id||i+1,t:h.titulo||h.t||h.nome,l:h.letra||h.l||h.texto||""}));
+let atual=null,marcas=[],proxima=0;
+function slug(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+((s%60)<10?"0":"")+(s%60);}
+let sel=document.getElementById("selHino");
+sel.innerHTML=hinos.map(h=>`<option value="${h.n}">${h.t}</option>`).join("");
+
+function abrirHino(){
+  atual=hinos.find(h=>h.n==sel.value); marcas=[]; proxima=0;
+  let a=document.getElementById("audio");
+  let base="https://castrinho-prog.github.io/Hinos/hino-"+slug(atual.t);
+  a.src=base+".opus";
+  a.onerror=function(){ if(!a.src.endsWith(".mp3")){a.src=base+".mp3";a.load();} };
+  a.load();
+  let refrao=false,html="";
+  atual.l.split("\n").forEach(linha=>{
+    let x=linha.trim();
+    if(!x){refrao=false;html+="<hr>";return;}
+    if(/^coro[:\s]*$/i.test(x)||/^refr[aã]o[:\s]*$/i.test(x)){refrao=true;html+=`<div style="font-weight:bold;color:#a31621">Refrão</div>`;return;}
+    x=x.replace(/^\d+[\.\)]\s*/,"");
+    html+=`<div class="linha${refrao?" refrao":""}" onclick="marcar(this)">${x}</div>`;
+  });
+  document.getElementById("letra").innerHTML=html;
+  atualizar(); pintarProxima();
+}
+function pintarProxima(){
+  let linhas=document.querySelectorAll(".linha");
+  linhas.forEach(e=>e.classList.remove("proxima"));
+  if(linhas[proxima]){
+    linhas[proxima].classList.add("proxima");
+    linhas[proxima].scrollIntoView({block:"center",behavior:"smooth"});
+  }
+}
+function marcarProxima(){
+  let linhas=document.querySelectorAll(".linha");
+  if(!linhas[proxima])return;
+  marcar(linhas[proxima]);
+  proxima++;
+  pintarProxima();
+}
+function marcar(el){
+  let a=document.getElementById("audio");
+  marcas.push({t:Math.round(a.currentTime*10)/10,texto:el.innerText});
+  atualizar();
+}
+function desfazer(){marcas.pop();if(proxima>0)proxima--;pintarProxima();atualizar();}
+function limpar(){if(confirm("Apagar todas as marcas?")){marcas=[];proxima=0;pintarProxima();atualizar();}}
+function atualizar(){
+  document.getElementById("conta").innerText=marcas.length+" marcas";
+  let ordenadas=[...marcas].sort((a,b)=>a.t-b.t);
+  document.getElementById("saida").value=JSON.stringify({hino:atual?atual.n:null,titulo:atual?atual.t:"",linhas:ordenadas},null,1);
+}
+function playPausa(){
+  let a=document.getElementById("audio"),b=document.getElementById("btnPlay");
+  if(a.paused){a.play();b.innerText="⏸";}else{a.pause();b.innerText="▶";}
+}
+function saltar(s){let a=document.getElementById("audio");a.currentTime=Math.max(0,a.currentTime+s);}
+function velocidade(){
+  let a=document.getElementById("audio");
+  a.playbackRate=a.playbackRate===1?0.75:1;
+  document.getElementById("btnVel").innerText=a.playbackRate+"x";
+}
+function copiar(){let s=document.getElementById("saida");s.select();navigator.clipboard.writeText(s.value);alert("Copiado");}
+function baixar(){
+  let blob=new Blob([document.getElementById("saida").value],{type:"application/json"});
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="hino-"+slug(atual.t)+".json";
+  a.click();
+}
+setInterval(()=>{
+  let a=document.getElementById("audio");
+  document.getElementById("tempo").innerText=fmt(a.currentTime)+" / "+fmt(a.duration);
+},250);
+abrirHino();
+</script>
+</body>
+</html>
