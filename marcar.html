@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcar legendas</title>
+<style>
+body{font-family:sans-serif;margin:16px;background:#111;color:#eee}
+input,button{font-size:18px;padding:10px;margin:4px}
+#marcar{width:100%;height:110px;font-size:26px;background:#c90;color:#000;border:0;border-radius:14px}
+.v{padding:8px;border-radius:8px;opacity:.55}
+.v.atual{background:#c90;color:#000;opacity:1}
+.v.feito{opacity:1}
+audio{width:100%}
+</style></head><body>
+<h2>Marcar legendas</h2>
+<input id="livro" value="mateus_seh" size="14">
+<input id="cap" type="number" value="15" style="width:70px">
+<button onclick="carregar()">Carregar</button>
+<p id="estado"></p>
+<audio id="audio" controls></audio>
+<button id="marcar" onclick="marcar()">▶ MARCAR VERSÍCULO</button>
+<div>
+<button onclick="desfazer()">↩ Desfazer</button>
+<button onclick="baixar()">⬇ Baixar JSON</button>
+<button onclick="copiar()">Copiar JSON</button>
+</div>
+<div id="versos"></div>
+<script>
+const DADOS="https://raw.githubusercontent.com/CASTRINHO-prog/Biblia-ACF-Harpa-Crist-/main/www/data/";
+const AUDIOS="https://castrinho-prog.github.io/castrinho-audios/capitulos/";
+let versos=[],tempos=[],i=0,nome="";
+const $=id=>document.getElementById(id);
+async function carregar(){
+  const livro=$("livro").value.trim(),cap=$("cap").value.trim();
+  nome=livro+"-"+cap; tempos=[]; i=0;
+  $("estado").textContent="A carregar texto...";
+  try{
+    const txt=await (await fetch(DADOS+livro+".js")).text();
+    const m=txt.match(/var\s+(\w+)\s*=/);
+    const livroObj=eval(txt+";"+m[1]);
+    versos=livroObj.capitulos[cap].versos;
+  }catch(e){ $("estado").textContent="Não encontrei esse livro/capítulo."; return; }
+  $("audio").src=AUDIOS+nome+".opus";
+  $("versos").innerHTML=versos.map((v,n)=>'<div class="v" id="v'+n+'"><b>'+(n+1)+'</b> '+v+'</div>').join("");
+  pintar();
+  $("estado").textContent=nome+": "+versos.length+" versículos. Toca play e marca cada início.";
+}
+function pintar(){
+  versos.forEach((_,n)=>{
+    const el=$("v"+n); if(!el)return;
+    el.className="v"+(n<i?" feito":n===i?" atual":"");
+  });
+  const el=$("v"+i); if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+  $("marcar").textContent=i>=versos.length?"✔ TERMINADO":"▶ MARCAR VERSÍCULO "+(i+1);
+}
+function marcar(){
+  if(i>=versos.length)return;
+  tempos[i]=Math.round($("audio").currentTime*10)/10;
+  i++; pintar();
+  if(i>=versos.length)$("estado").textContent="Pronto. Baixa o JSON e mete-o na pasta capitulos.";
+}
+function desfazer(){ if(i>0){i--;tempos.length=i;pintar();} }
+function json(){ return JSON.stringify(tempos); }
+function baixar(){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([json()],{type:"application/json"}));
+  a.download=nome+".json"; a.click();
+}
+async function copiar(){ await navigator.clipboard.writeText(json()); $("estado").textContent="JSON copiado: "+json(); }
+</script></body></html>
