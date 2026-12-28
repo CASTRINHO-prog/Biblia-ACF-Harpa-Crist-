@@ -479,3 +479,33 @@ mostraCapitulo = function (livro, n) {
     }
   };
 };
+// LEGENDA DO HINO
+let legendaHino=[],linhaPintada=-1;
+function renderLetraHino(l){
+  let refrao=false,html="";
+  String(l||"").split("\n").forEach(linha=>{
+    let x=linha.trim();
+    if(!x){refrao=false;html+="<br>";return;}
+    if(/^coro[:\s]*$/i.test(x)||/^refr[aã]o[:\s]*$/i.test(x)){refrao=true;html+=`<div style="font-weight:bold;color:#a31621">Refrão</div>`;return;}
+    x=x.replace(/^\d+[\.\)]\s*/,"");
+    html+=`<div class="linha-hino" style="padding:4px 8px;border-radius:8px;${refrao?"color:#7a5b00":""}">${x}</div>`;
+  });
+  return html;
+}
+async function carregarLegendaHino(nome){
+  legendaHino=[];linhaPintada=-1;
+  try{
+    let r=await fetch(BASE_AUDIO_HINOS+"hino-"+nome+".json");
+    if(r.ok){let d=await r.json();legendaHino=d.linhas||[];}
+  }catch(e){}
+}
+function pintarLinhaHino(tempo){
+  if(!legendaHino.length)return;
+  let i=-1;
+  legendaHino.forEach((l,j)=>{if(tempo>=l.t)i=j;});
+  if(i===linhaPintada)return;
+  linhaPintada=i;
+  let linhas=document.querySelectorAll(".linha-hino");
+  linhas.forEach((e,j)=>{e.style.background=j===i?"#ffe9a8":"";e.style.fontWeight=j===i?"bold":"";});
+  if(linhas[i])linhas[i].scrollIntoView({block:"center",behavior:"smooth"});
+}
