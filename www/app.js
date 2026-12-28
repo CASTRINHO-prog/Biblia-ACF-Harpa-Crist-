@@ -327,6 +327,7 @@ async function descarregarAudio(audioId, url) {
     let resp = await fetch(url);
     if (!resp.ok) throw new Error(resp.status);
     let blob = await resp.blob();
+    if (blob.size < 10000) throw new Error('ficheiro demasiado pequeno (' + blob.size + ' B), nao foi guardado');
     let guardou = await guardarNoTelemovel(url, blob);
     if (!guardou) await guardarAudioOffline(url, blob); // sem ponte, fica na gaveta
     if (audio) audio.src = URL.createObjectURL(blob);
