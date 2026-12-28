@@ -494,15 +494,21 @@ function renderLetraHino(l){
 }
 async function carregarLegendaHino(nome){
   legendaHino=[];linhaPintada=-1;
+  let aviso=document.getElementById("avisoAudio");
   try{
-    let r=await fetch(BASE_AUDIO_HINOS+"hino-"+nome+".json");
-    if(r.ok){let d=await r.json();legendaHino=d.linhas||[];}
-  }catch(e){}
+    let r=await fetch(BASE_AUDIO_HINOS+"hino-"+nome+".json",{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    let d=await r.json();
+    legendaHino=Array.isArray(d)?d:(d.linhas||[]);
+    if(!legendaHino.length)throw new Error("JSON sem linhas");
+  }catch(e){
+    if(aviso){aviso.style.display="block";aviso.innerText="Legenda nao carregou: "+e.message;}
+  }
 }
 function pintarLinhaHino(tempo){
   if(!legendaHino.length)return;
   let i=-1;
-  legendaHino.forEach((l,j)=>{if(tempo>=l.t)i=j;});
+  legendaHino.forEach((l,j)=>{if(tempo>=Number(l.t))i=j;});
   if(i===linhaPintada)return;
   linhaPintada=i;
   let linhas=document.querySelectorAll(".linha-hino");
