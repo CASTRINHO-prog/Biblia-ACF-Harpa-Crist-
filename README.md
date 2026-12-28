@@ -1,4 +1,4 @@
-# Bíblia ACF - Harpa Cristã - Dicionário Bíblico
+# Bíblia & Hinário & Trechos
 
 App offline para Android.
 
