@@ -175,7 +175,7 @@ function telaBranham(){esconderPlayerHino();pararAudiosTrecho();tela.innerHTML=`
 function listarTemasBranham(filtro){let lista=(pegarGlobal("TEMAS_BRANHAM")||[]).filter(t=>t.titulo.toLowerCase().includes(filtro.toLowerCase()));let el=document.getElementById("listaTemasBranham");if(!el)return;el.innerHTML=lista.length?lista.map(t=>`<div class="card" onclick="abrirTemaBranham('${t.id}')" style="font-weight:bold;font-size:17px">${t.titulo} <span style="float:right;color:#0f3d2e">›</span></div>`).join(""):"<div style='text-align:center;color:#777;padding:20px'>Nenhum tema encontrado.</div>";}
 function filtrarTemasBranham(v){listarTemasBranham(v);}
 // ÁUDIO OFFLINE
-function urlAudio(a){return a.replace(/^audios\//,'https://castrinho-prog.github.io/castrinho-audios/');}
+function urlAudio(a){return a.replace(/^audios\/(trechos\/)?/,'https://castrinho-prog.github.io/Trechos/');}
 function bdAudios(){return new Promise((ok,erro)=>{let r=indexedDB.open('audiosOffline',1);r.onupgradeneeded=()=>r.result.createObjectStore('audios');r.onsuccess=()=>ok(r.result);r.onerror=()=>erro(r.error);});}
 async function guardarAudioOffline(url,blob){let bd=await bdAudios();return new Promise((ok,erro)=>{let tx=bd.transaction('audios','readwrite');tx.objectStore('audios').put(blob,url);tx.oncomplete=ok;tx.onerror=()=>erro(tx.error);});}
 async function pegarAudioOffline(url){let bd=await bdAudios();return new Promise((ok,erro)=>{let p=bd.transaction('audios').objectStore('audios').get(url);p.onsuccess=()=>ok(p.result||null);p.onerror=()=>erro(p.error);});}
