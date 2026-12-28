@@ -52,8 +52,8 @@ public class AudioPublicoPlugin extends Plugin {
     }
 
     private PendingIntent botao(String acao, int codigo) {
-        Intent i = new Intent(acao);
-        i.setPackage(getContext().getPackageName());
+        Intent i = new Intent(getContext(), Recetor.class);
+        i.setAction(acao);
         return PendingIntent.getBroadcast(getContext(), codigo, i,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
