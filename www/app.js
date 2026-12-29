@@ -508,3 +508,260 @@ function pintarLinhaHino(tempo){
   linhas.forEach((e,j)=>{e.style.background=j===i?"#ffe9a8":"";e.style.fontWeight=j===i?"bold":"";});
   if(linhas[i])linhas[i].scrollIntoView({block:"center",behavior:"smooth"});
 }
+// QUIZZES POR NÍVEIS
+let quizAtual=0, quizPontos=0, quizLista=[], quizNivel=1, quizRespostas=[];
+const QUIZ_BASE=[
+["Quem construiu a arca?","Noé","Moisés","Abraão","Jacó"],
+["Quem libertou Israel do Egipto?","Moisés","Josué","Samuel","Elias"],
+["Quantos dias durou a criação até ao descanso?","7","5","6","10"],
+["Quem foi o primeiro homem?","Adão","Caim","Sete","Enoque"],
+["Quem foi a primeira mulher?","Eva","Sara","Rebeca","Raquel"],
+["Quem matou Golias?","Davi","Saul","Jónatas","Sansão"],
+["Quem recebeu os Dez Mandamentos?","Moisés","Arão","Josué","Calebe"],
+["Qual é o primeiro livro da Bíblia?","Génesis","Êxodo","Levítico","Salmos"],
+["Qual é o último livro da Bíblia?","Apocalipse","Judas","Hebreus","Daniel"],
+["Onde nasceu Jesus?","Belém","Nazaré","Jerusalém","Cafarnaum"],
+["Quem baptizou Jesus?","João Baptista","Pedro","Paulo","André"],
+["Quantos apóstolos escolheu Jesus?","12","10","7","70"],
+["Quem negou Jesus três vezes?","Pedro","Judas","Tomé","João"],
+["Quem traiu Jesus?","Judas Iscariotes","Pedro","Pilatos","Caifás"],
+["Quem escreveu muitos salmos?","Davi","Salomão","Asafe","Moisés"],
+["Quem foi o homem mais sábio?","Salomão","Davi","José","Daniel"],
+["Quem foi lançado na cova dos leões?","Daniel","Jeremias","Ezequiel","Jonas"],
+["Quem foi engolido por um grande peixe?","Jonas","Pedro","Paulo","Timóteo"],
+["Quem sonhou com uma escada para o céu?","Jacó","José","Isaque","Abraão"],
+["Quem foi vendido pelos irmãos?","José","Benjamim","Judá","Rúben"],
+["Qual era a mulher de Abraão?","Sara","Agar","Quetura","Ló"],
+["Quem era o pai de Isaque?","Abraão","Terá","Naor","Ló"],
+["Quem atravessou o Jordão com Israel?","Josué","Moisés","Calebe","Gideão"],
+["Quem derrubou os muros de Jericó com trombetas?","Josué","Sansão","Gideão","Jephthah"],
+["Quem tinha força no cabelo?","Sansão","Absalão","Esaú","Golias"],
+["Quem foi a mãe de Samuel?","Ana","Penina","Rute","Noemi"],
+["Quem ungiu Davi rei?","Samuel","Natã","Eli","Saul"],
+["Quem foi o primeiro rei de Israel?","Saul","Davi","Salomão","Roboão"],
+["Quem construiu o templo em Jerusalém?","Salomão","Davi","Zorobabel","Herodes"],
+["Quem desafiou os profetas de Baal no Carmelo?","Elias","Eliseu","Isaías","Jeremias"],
+["Quem sucedeu Elias?","Eliseu","Obadias","Micaías","Amós"],
+["Quem foi levado ao céu num redemoinho?","Elias","Enoque","Moisés","Eliseu"],
+["Quem escreveu o livro de Lamentações?","Jeremias","Isaías","Ezequiel","Daniel"],
+["Qual rainha salvou o seu povo?","Ester","Vasti","Jezabel","Atalia"],
+["Quem voltou com Noemi para Belém?","Rute","Orfa","Mara","Tamar"],
+["Quem era o marido de Rute depois?","Boaz","Elimeleque","Malom","Quiliom"],
+["Quantos livros tem a Bíblia protestante?","66","73","39","27"],
+["Quantos livros tem o Antigo Testamento?","39","27","46","66"],
+["Quantos livros tem o Novo Testamento?","27","39","21","33"],
+["Quem escreveu a carta aos Romanos?","Paulo","Pedro","João","Tiago"],
+["Quem escreveu o Apocalipse?","João","Paulo","Pedro","Judas"],
+["Quem duvidou da ressurreição até ver?","Tomé","Filipe","André","Mateus"],
+["Quem era cobrador de impostos e apóstolo?","Mateus","Zaqueu","Bartimeu","Nicodemos"],
+["Quem subiu a uma árvore para ver Jesus?","Zaqueu","Mateus","Lázaro","Simão"],
+["Quem Jesus ressuscitou em Betânia?","Lázaro","Jairo","Tabita","Êutico"],
+["Quantos pães havia na multiplicação para os cinco mil?","5","7","2","12"],
+["Quantos peixes havia nessa multiplicação?","2","5","7","3"],
+["Onde Jesus transformou água em vinho?","Caná","Betânia","Nazaré","Jericó"],
+["Quem era a mãe de Jesus?","Maria","Isabel","Marta","Ana"],
+["Quem era o pai adotivo de Jesus?","José","Zacarias","Joaquim","Eli"]
+];
+function montarNivel(n){
+  let lista=[];
+  for(let i=0;i<10;i++){
+    let b=QUIZ_BASE[( (n-1)*10 + i) % QUIZ_BASE.length];
+    let opcoes=[b[1],b[2],b[3],b[4]];
+    let rot=(n+i)%4;
+    opcoes=opcoes.slice(rot).concat(opcoes.slice(0,rot));
+    lista.push({p:b[0],o:opcoes,c:opcoes.indexOf(b[1])});
+  }
+  return lista;
+}
+function menuQuizzes(){
+  let h=`<p>Escolhe o nível. Cada nível tem 10 perguntas.</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">`;
+  for(let n=1;n<=20;n++){
+    let feito=localStorage.getItem("quizNivel"+n);
+    h+=`<button onclick="iniciarNivelQuiz(${n})" style="padding:18px 0;border:0;border-radius:12px;background:${feito?"#0f3d2e":"#e8e8e8"};color:${feito?"#fff":"#0f3d2e"};font-weight:bold">Nível ${n}${feito?`<br><small>${feito}/10</small>`:""}</button>`;
+  }
+  mostrar(h+"</div>","QUIZZES");
+}
+function iniciarNivelQuiz(n){
+  quizNivel=n; quizLista=montarNivel(n);
+  quizAtual=0; quizPontos=0; quizRespostas=[];
+  mostrarPerguntaQuiz();
+}
+function mostrarPerguntaQuiz(){
+  if(quizAtual>=quizLista.length){
+    localStorage.setItem("quizNivel"+quizNivel,quizPontos);
+    let certas=quizRespostas.filter(r=>r.certa);
+    let erradas=quizRespostas.filter(r=>!r.certa);
+    let h=`<div class="card" style="text-align:center;padding:24px"><div style="font-size:40px">🏆</div><h3>Nível ${quizNivel} terminado</h3><p>✅ Certas: <b>${certas.length}</b> &nbsp; ❌ Erradas: <b>${erradas.length}</b></p></div>`;
+    h+=`<h3>✅ Respostas certas (${certas.length})</h3>`;
+    h+=certas.length?certas.map(r=>`<div class="card"><b>${r.p}</b><br>Resposta: ${r.dada}</div>`).join(""):"<p>Nenhuma.</p>";
+    h+=`<h3>❌ Respostas erradas (${erradas.length})</h3>`;
+    h+=erradas.length?erradas.map(r=>`<div class="card"><b>${r.p}</b><br>A tua resposta: ${r.dada}<br>Resposta certa: <b>${r.correta}</b></div>`).join(""):"<p>Nenhuma. Perfeito!</p>";
+    h+=`<button onclick="menuQuizzes()" style="width:100%;padding:14px;border:0;border-radius:10px;background:#0f3d2e;color:#fff;font-weight:bold;margin-top:12px">Voltar aos níveis</button>`;
+    if(quizNivel<20)h+=`<button onclick="iniciarNivelQuiz(${quizNivel+1})" style="width:100%;padding:14px;border:0;border-radius:10px;background:#e8e8e8;color:#0f3d2e;font-weight:bold;margin-top:8px">Nível seguinte</button>`;
+    mostrar(h,"QUIZZES"); return;
+  }
+  let q=quizLista[quizAtual];
+  mostrar(`<p>Nível ${quizNivel} · Pergunta ${quizAtual+1} de ${quizLista.length}</p><h3>${q.p}</h3>`+
+    q.o.map((op,i)=>`<button onclick="responderQuiz(${i})" style="display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#e8e8e8;font-size:16px;text-align:left">${"ABCD"[i]}. ${op}</button>`).join(""),"QUIZZES");
+}
+function responderQuiz(i){
+  let q=quizLista[quizAtual];
+  let certa=i===q.c;
+  if(certa)quizPontos++;
+  quizRespostas.push({p:q.p,dada:q.o[i],correta:q.o[q.c],certa:certa});
+  quizAtual++; mostrarPerguntaQuiz();
+}
+QUIZ_BASE.push(
+["Quem era o irmão de Moisés?","Arão","Calebe","Josué","Coré"],
+["Quem era a irmã de Moisés?","Miriã","Débora","Séfora","Hulda"],
+["Como se chamava a mulher de Moisés?","Séfora","Miriã","Zípora","Asenate"],
+["Em que monte Moisés recebeu a lei?","Sinai","Carmelo","Nebo","Gerizim"],
+["Quantas pragas caíram sobre o Egipto?","10","7","12","5"],
+["Qual foi a última praga do Egipto?","Morte dos primogénitos","Trevas","Gafanhotos","Granizo"],
+["Que mar se abriu para Israel passar?","Mar Vermelho","Mar Morto","Mar da Galileia","Mediterrâneo"],
+["O que caiu do céu para alimentar Israel no deserto?","Maná","Codornizes apenas","Pão de cevada","Figos"],
+["Quantos anos Israel andou no deserto?","40","20","7","70"],
+["Quem eram os dois espias fiéis?","Josué e Calebe","Nadabe e Abiú","Eleazar e Itamar","Gade e Aser"],
+["Quantos espias foram enviados a Canaã?","12","2","10","7"],
+["Quem foi a prostituta que escondeu os espias?","Raabe","Dalila","Tamar","Gômer"],
+["Que rio Israel atravessou para entrar em Canaã?","Jordão","Eufrates","Nilo","Jaboque"],
+["Quantos dias rodearam Jericó?","7","3","6","40"],
+["Quem era a juíza de Israel?","Débora","Jael","Ana","Hulda"],
+["Quem venceu os midianitas com 300 homens?","Gideão","Sansão","Jephthah","Baraque"],
+["Quem fez um voto precipitado como juiz?","Jephthah","Gideão","Sansão","Eli"],
+["Quem cortou o cabelo de Sansão?","Dalila","Jael","Mical","Abigail"],
+["Quem era o sogro de Moisés?","Jetro","Labão","Potifar","Reuel filho"],
+["Quem vendeu a primogenitura por um prato?","Esaú","Jacó","Ismael","Caim"],
+["Quem era o gémeo de Jacó?","Esaú","Isaque","Labão","José"],
+["Quantas tribos tinha Israel?","12","10","7","13"],
+["Quem era o filho mais novo de Jacó?","Benjamim","José","Judá","Dã"],
+["Quem era a mãe de José e Benjamim?","Raquel","Lia","Bila","Zilpa"],
+["Quem interpretou os sonhos de Faraó?","José","Daniel","Moisés","Arão"],
+["Quantos anos de fartura José anunciou?","7","3","5","10"],
+["Quem foi lançado na cova pelos irmãos?","José","Benjamim","Judá","Simeão"],
+["Quem matou Abel?","Caim","Sete","Lameque","Enoque"],
+["Quem andou com Deus e foi levado?","Enoque","Noé","Sete","Matusalém"],
+["Quem viveu mais anos na Bíblia?","Matusalém","Noé","Adão","Jarede"],
+["Quantos anos viveu Matusalém?","969","930","950","777"],
+["Quantos filhos teve Noé?","3","2","4","7"],
+["Como se chamavam os filhos de Noé?","Sem, Cam e Jafé","Sem, Cam e Canaã","Jafé, Cam e Arfaxade","Sem, Jafé e Nimrod"],
+["Onde a arca repousou?","Montes de Ararate","Monte Sinai","Monte Carmelo","Monte Moriá"],
+["Que sinal Deus pôs depois do dilúvio?","Arco-íris","Estrela","Coluna de fogo","Pomba"],
+["Quem tentou construir uma torre até ao céu?","Os homens de Babel","Os egípcios","Os filisteus","Os assírios"],
+["Quem era o pai de Abraão?","Terá","Naor","Harã","Serugue"],
+["Quem foi com Abraão para Canaã?","Ló","Ismael","Eliezer","Naor"],
+["Que cidade foi destruída com fogo e enxofre?","Sodoma","Nínive","Babilónia","Tiro"],
+["Quem virou estátua de sal?","A mulher de Ló","Sara","Agar","Raquel"],
+["Quem era o filho de Agar?","Ismael","Isaque","Esaú","Midiã"],
+["Em que monte Abraão ia sacrificar Isaque?","Moriá","Sinai","Carmelo","Ebal"],
+["Quem era a mulher de Isaque?","Rebeca","Raquel","Lia","Basemate"],
+["Quem enganou Isaque para receber a bênção?","Jacó","Esaú","Labão","José"],
+["Com quem Jacó lutou até ao amanhecer?","Um anjo de Deus","Esaú","Labão","Um leão"],
+["Que nome Jacó recebeu depois da luta?","Israel","Edom","Peniel","Betel"],
+["Quantas mulheres Jacó teve?","2","1","3","4"],
+["Quem era o pai de Raquel e Lia?","Labão","Betuel","Naor","Terá"],
+["Quem era o rei que perseguiu Davi?","Saul","Absalão","Salomão","Aquis"],
+["Quem era o grande amigo de Davi?","Jónatas","Abner","Joabe","Abiatar"],
+["Quem era o general de Davi?","Joabe","Abner","Amasa","Benaia"],
+["Com quem Davi pecou?","Bate-Seba","Abigail","Mical","Abisague"],
+["Quem repreendeu Davi pelo pecado?","Natã","Gade","Samuel","Aías"],
+["Quem era o filho rebelde de Davi?","Absalão","Adonias","Salomão","Amnom"],
+["Quem pediu sabedoria a Deus?","Salomão","Davi","Ezequias","Josias"],
+["Que rainha visitou Salomão?","Rainha de Sabá","Rainha de Tiro","Ester","Vasti"],
+["Quem dividiu o reino depois de Salomão?","Roboão e Jeroboão","Acabe e Josafá","Jeú e Atalia","Ezequias e Manassés"],
+["Quem era o rei ímpio casado com Jezabel?","Acabe","Jeroboão","Omri","Jeorão"],
+["Quem matou Jezabel?","Jeú","Elias","Eliseu","Acazias"],
+["Quem curou Naamã da lepra?","Eliseu","Elias","Isaías","Gehazi"],
+["Quem era o servo de Eliseu?","Gehazi","Obadias","Jonas","Amós"],
+["Quem pregou a Nínive?","Jonas","Naum","Obadias","Miqueias"],
+["Quem viu o vale de ossos secos?","Ezequiel","Daniel","Jeremias","Isaías"],
+["Quem viu a escada de anjos em sonho outra vez no NT?","Natanael ouviu de Jesus","Pedro","Paulo","Estêvão"],
+["Quem foi o rei que viu a escrita na parede?","Belsazar","Nabucodonosor","Dario","Ciro"],
+["Quem interpretou a escrita na parede?","Daniel","José","Esdras","Neemias"],
+["Quem reconstruiu os muros de Jerusalém?","Neemias","Esdras","Zorobabel","Ageu"],
+["Quem liderou o regresso do exílio e ensinou a lei?","Esdras","Neemias","Mardoqueu","Zacarias"],
+["Quem era o primo de Ester?","Mardoqueu","Hamã","Assuero","Hegai"],
+["Quem quis exterminar os judeus no tempo de Ester?","Hamã","Hamã filho","Senaqueribe","Antíoco"],
+["Quem sofreu sem ter pecado, no livro com o seu nome?","Jó","Asafe","Hemã","Etã"],
+["Quem eram os amigos de Jó?","Elifaz, Bildade e Zofar","Elifaz, Eliú e Bildade apenas","Zofar, Eliú e Asafe","Bildade, Hemã e Zofar"],
+["Quantos capítulos tem o livro de Salmos?","150","100","120","73"],
+["Qual é o salmo do pastor?","Salmo 23","Salmo 1","Salmo 51","Salmo 91"],
+["Qual é o salmo mais longo?","Salmo 119","Salmo 78","Salmo 89","Salmo 106"],
+["Quem escreveu Provérbios na maior parte?","Salomão","Davi","Agur","Lemuel"],
+["Qual livro fala que tudo é vaidade?","Eclesiastes","Provérbios","Jó","Cantares"],
+["Quem foi o profeta chorão?","Jeremias","Isaías","Oseias","Joel"],
+["Quem casou com Gômer por ordem de Deus?","Oseias","Amós","Miqueias","Sofonias"],
+["Quem era pastor e profeta de Tecoa?","Amós","Obadias","Naum","Habacuque"],
+["Quem anunciou o nascimento de Jesus em Belém?","Miqueias","Isaías","Zacarias","Malaquias"],
+["Quem anunciou a virgem que conceberia?","Isaías","Jeremias","Daniel","Ezequiel"],
+["Qual é o último profeta do Antigo Testamento?","Malaquias","Zacarias","Ageu","Joel"],
+["Quem era o pai de João Baptista?","Zacarias","Simeão","José","Anás"],
+["Quem era a mãe de João Baptista?","Isabel","Maria","Ana","Marta"],
+["Quem segurou o menino Jesus no templo e louvou?","Simeão","Zacarias","Nicodemos","Gamaliel"],
+["Quem eram os magos guiados por quê?","Uma estrela","Uma nuvem","Um anjo visível","Um sonho apenas"],
+["Para onde José fugiu com Jesus menino?","Egipto","Síria","Galileia","Samaria"],
+["Em que cidade Jesus cresceu?","Nazaré","Belém","Cafarnaum","Caná"],
+["Quantos anos tinha Jesus quando ficou no templo?","12","10","15","7"],
+["Quem era o irmão de Pedro?","André","Tiago","João","Filipe"],
+["Quem eram os filhos de Zebedeu?","Tiago e João","Pedro e André","Tiago e Judas","Filipe e Bartolomeu"],
+["Quem Jesus chamou de pedra?","Pedro","João","Tiago","André"],
+["Quem era o discípulo amado?","João","Pedro","Tiago","Tomé"],
+["Quantos dias Jesus jejuou no deserto?","40","30","7","3"],
+["Quem tentou Jesus no deserto?","Satanás","Herodes","Pilatos","Caifás"],
+["Qual foi o primeiro milagre de Jesus?","Água em vinho","Cura do cego","Multiplicação dos pães","Andar sobre o mar"],
+["Quem andou sobre as águas com Jesus?","Pedro","João","Tiago","André"],
+["Quem era a irmã de Marta e Lázaro?","Maria","Salomé","Joana","Susana"],
+["Quem ungiu os pés de Jesus com perfume?","Maria de Betânia","Marta","Maria Madalena apenas","A samaritana"],
+["Com quem Jesus falou junto ao poço?","A mulher samaritana","Nicodemos","A viúva de Naim","Maria Madalena"],
+["Quem foi de noite falar com Jesus?","Nicodemos","José de Arimateia","Gamaliel","Zaqueu"],
+["Quantos leprosos Jesus curou de uma vez?","10","1","7","5"],
+["Quantos voltaram para agradecer?","1","10","3","5"],
+["Quem era o cego curado em Jericó?","Bartimeu","Timeu","Lázaro","Malco"],
+["Em que animal Jesus entrou em Jerusalém?","Um jumentinho","Um cavalo","Um camelo","Uma mula adulta"],
+["O que Jesus lavou aos discípulos?","Os pés","As mãos","A cabeça","As sandálias apenas"],
+["Onde Jesus orou antes de ser preso?","Getsêmani","Monte das Oliveiras apenas","Betânia","Templo"],
+["Quem cortou a orelha do servo do sumo sacerdote?","Pedro","João","Tiago","Judas"],
+["Como se chamava esse servo?","Malco","Simão","Barrabás","José"],
+["Quem foi solto em lugar de Jesus?","Barrabás","Simão Cireneu","José de Arimateia","Nicodemos"],
+["Quem carregou a cruz de Jesus?","Simão Cireneu","Pedro","João","José"],
+["Quem pediu o corpo de Jesus?","José de Arimateia","Nicodemos","Pilatos","Caifás"],
+["Quem foi a primeira a ver Jesus ressuscitado?","Maria Madalena","Maria mãe de Jesus","Joana","Salomé"],
+["Quantos dias depois da ressurreição Jesus subiu ao céu?","40","3","7","50"],
+["Em que dia desceu o Espírito Santo?","Pentecostes","Páscoa","Tabernáculos","Expiação"],
+["Quem pregou no Pentecostes?","Pedro","Paulo","Estêvão","Tiago"],
+["Quantas pessoas se converteram no Pentecostes?","Cerca de 3000","500","120","5000"],
+["Quem foi o primeiro mártir cristão?","Estêvão","Tiago","Antipas","Paulo"],
+["Quem guardava as roupas dos que apedrejavam Estêvão?","Saulo","Barnabé","Silas","Timóteo"],
+["Onde Saulo se converteu?","Caminho de Damasco","Jerusalém","Antioquia","Tarso"],
+["Quem baptizou Saulo?","Ananias","Barnabé","Pedro","Filipe"],
+["Quem baptizou o eunuco etíope?","Filipe","Pedro","Paulo","João"],
+["Quem foi libertado da prisão por um anjo?","Pedro","Paulo","Silas","João Marcos"],
+["Com quem Paulo cantou na prisão em Filipos?","Silas","Barnabé","Timóteo","Lucas"],
+["Quem era o companheiro de Paulo na primeira viagem?","Barnabé","Silas","Timóteo","Tito"],
+["Quem escreveu o livro de Actos?","Lucas","Paulo","João","Marcos"],
+["Quem escreveu o evangelho mais curto?","Marcos","Mateus","Lucas","João"],
+["Quem era médico e evangelista?","Lucas","Demas","Epafras","Tíquico"],
+["Quantas cartas de Paulo há no Novo Testamento?","13","10","14 contando Hebreus","7"],
+["Quem era a avó de Timóteo?","Lóide","Eunice","Priscila","Febe"],
+["Quem era a mãe de Timóteo?","Eunice","Lóide","Cláudia","Pérside"],
+["Quem eram Priscila e Áquila?","Casal que ajudou Paulo","Irmãos de Pedro","Filhos de Zebedeu","Sacerdotes"],
+["Onde Paulo pregou sobre o Deus desconhecido?","Atenas","Corinto","Éfeso","Roma"],
+["Em que ilha Paulo naufragou?","Malta","Creta","Chipre","Patmos"],
+["Em que ilha João estava exilado?","Patmos","Malta","Creta","Samos"],
+["Quantas igrejas são citadas no Apocalipse?","7","12","4","10"],
+["Quem é o Cordeiro de Deus?","Jesus","João Baptista","Isaías","Moisés"],
+["Qual é o fruto do Espírito citado primeiro?","Amor","Alegria","Paz","Fé"],
+["Quantos frutos do Espírito são listados em Gálatas 5?","9","7","12","5"],
+["Qual é a armadura de Deus em Efésios 6?","Cinto, couraça, calçado, escudo, capacete e espada","Só escudo e espada","Capacete e lança","Couraça e arco"],
+["Quem disse: eu e a minha casa serviremos ao Senhor?","Josué","Samuel","Davi","Elias"],
+["Quem disse: eis-me aqui, envia-me a mim?","Isaías","Jeremias","Moisés","Samuel"],
+["Quem ouviu Deus chamar três vezes em criança?","Samuel","Davi","Jeremias","Timóteo"],
+["Quem era o sacerdote que criou Samuel?","Eli","Abiatar","Zadoque","Fineias"],
+["Quem roubou do despojo de Jericó?","Acã","Coré","Datã","Abirão"],
+["Quem se rebelou contra Moisés e foi engolido pela terra?","Coré","Acã","Balaão","Miriã"],
+["Quem foi contratado para amaldiçoar Israel?","Balaão","Balaque","Moisés","Arão"],
+["Que animal falou com Balaão?","Uma jumenta","Um cavalo","Um camelo","Uma ovelha"],
+["Quem era o rei de Moabe que chamou Balaão?","Balaque","Eglom","Og","Seom"],
+["Quem matou Eglom, rei de Moabe?","Eúde","Sangar","Gideão","Sansão"],
+["Quem matou Sísera com uma estaca?","Jael","Débora","Dalila","Mical"]
+);
