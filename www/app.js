@@ -191,55 +191,28 @@ a.load();
     }
     }catch(e){alert('Erro ao procurar guardado: '+e.message);}
 }
-// FICHEIROS NO TELEMÓVEL (Capacitor Filesystem)
+// OS 6 ENDEREÇOS: 3 no site, 3 no telemóvel (Music/BibliaAudios)
+const SITE_TRECHOS='https://castrinho-prog.github.io/Trechos/';
+const SITE_HINOS='https://castrinho-prog.github.io/Hinos/';
+const SITE_CAPITULOS='https://castrinho-prog.github.io/Capitulos/';
+const PASTA_TELEMOVEL='BibliaAudios';
+// Trechos/x.opus -> Trechos_x.opus | Hinos/hino-x.opus -> Hinos_hino-x.opus | Capitulos/x.opus -> Capitulos_x.opus
 function nomeFicheiroUrl(url){return url.replace(/^https?:\/\/[^/]+\//,'').replace(/\//g,'_');}
 function blobParaBase64(blob){return new Promise((ok,erro)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=erro;r.readAsDataURL(blob);});}
-async function guardarNoTelemovel(url,blob){
-  let FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;
-  if(!FS)return false;
-  await FS.writeFile({path:'BibliaAudios/'+nomeFicheiroUrl(url),data:await blobParaBase64(blob),directory:'DOCUMENTS',recursive:true});
-  return true;
-}
-async function pegarDoTelemovel(url){
-  let FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;
-  if(!FS)return null;
-  try{
-    let r=await FS.readFile({path:'BibliaAudios/'+nomeFicheiroUrl(url),directory:'DOCUMENTS'});
-    let bin=atob(r.data),bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    return new Blob([bytes],{type:'audio/ogg'});
-  }catch(e){return null;}
-}
-async function uriNoTelemovel(url){
-  let FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;
-  if(!FS){alert('Sem ponte Filesystem');return null;}
-  let caminho='BibliaAudios/'+nomeFicheiroUrl(url);
-  try{
-    let st=await FS.stat({path:caminho,directory:'DOCUMENTS'});
-    let r=await FS.getUri({path:caminho,directory:'DOCUMENTS'});
-    alert('Achou: '+caminho+' ('+st.size+' bytes)\n'+r.uri);
-    let p=await FS.requestPermissions();alert('Permissão: '+JSON.stringify(p));
-    let a=document.querySelector('audio');a.onerror=()=>alert('Erro audio: '+(a.error&&a.error.code)+' '+a.src);a.onloadedmetadata=()=>alert('Carregou: '+a.duration);
-    alert('URI: '+r.uri+'\nConvertido: '+Capacitor.convertFileSrc(r.uri));let resp=await fetch(Capacitor.convertFileSrc(r.uri));alert('Fetch: '+resp.status);
-    let buf=await resp.arrayBuffer();alert('Bytes: '+buf.byteLength);
-    let ctx=new (window.AudioContext||window.webkitAudioContext)();let dec=await ctx.decodeAudioData(buf);alert('Decodificou: '+dec.duration+'s');
-    let src=ctx.createBufferSource();src.buffer=dec;src.connect(ctx.destination);src.start();return null;
-  }catch(e){alert('Não leu: '+caminho+'\n'+e.message);return null;}
-}
-// FICHEIROS PÚBLICOS (Music/BibliaAudios, modelo A Mesa)
 function pluginAudio(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AudioPublico;}
 async function acharNoTelemovel(url){
   let AP=pluginAudio(); if(!AP) return null;
   await AP.pedirPermissao();
-  let r=await AP.listar({pasta:'BibliaAudios'});
+  let r=await AP.listar({pasta:PASTA_TELEMOVEL});
   let nome=nomeFicheiroUrl(url);
-  return (r.ficheiros||[]).find(f=>f.nome===nome&&f.tamanho>=10000)||null;
+  let minimo=/\.json$/i.test(nome)?10:10000;
+  return (r.ficheiros||[]).find(f=>f.nome===nome&&f.tamanho>=minimo)||null;
 }
 async function guardarNoTelemovel(url,blob){
   let AP=pluginAudio(); if(!AP) return false;
   try{
     await AP.pedirPermissao();
-    await AP.guardar({pasta:'BibliaAudios',nome:nomeFicheiroUrl(url),base64:await blobParaBase64(blob)});
+    await AP.guardar({pasta:PASTA_TELEMOVEL,nome:nomeFicheiroUrl(url),base64:await blobParaBase64(blob)});
     return true;
   }catch(e){alert('Não guardou: '+e.message);return false;}
 }
@@ -250,7 +223,25 @@ async function pegarDoTelemovel(url){
     let r=await AP.ler({uri:f.uri});
     let bin=atob(r.base64),bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    return new Blob([bytes],{type:'audio/ogg'});
+    return new Blob([bytes],{type:/\.json$/i.test(url)?'application/json':'audio/ogg'});
+  }catch(e){return null;}
+}
+async function uriNoTelemovel(url){
+  let blob=await pegarDoTelemovel(url);
+  return blob?URL.createObjectURL(blob):null;
+}
+// Legenda: telemóvel primeiro, site só se não estiver, e guarda depois de buscar
+async function pegarJson(url){
+  try{
+    let blob=await pegarDoTelemovel(url);
+    if(blob)return JSON.parse(await blob.text());
+  }catch(e){}
+  try{
+    let r=await fetch(url,{cache:'no-store'});
+    if(!r.ok)return null;
+    let texto=await r.text();
+    guardarNoTelemovel(url,new Blob([texto],{type:'application/json'}));
+    return JSON.parse(texto);
   }catch(e){return null;}
 }
 async function uriNoTelemovel(url){
