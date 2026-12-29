@@ -765,3 +765,55 @@ QUIZ_BASE.push(
 ["Quem matou Eglom, rei de Moabe?","Eúde","Sangar","Gideão","Sansão"],
 ["Quem matou Sísera com uma estaca?","Jael","Débora","Dalila","Mical"]
 );
+// NOTAS DO CAPÍTULO
+function chaveNotas(){return "notas_"+livroAtual+"_"+capAtual+"_"+versaoAtual;}
+function formatarNotas(texto){
+  return texto.split("\n").map(linha=>{
+    let l=linha.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    let m=l.match(/^\s*(v\d+:)\s*(.+?)\s*(?:→|-&gt;|->)\s*(.*)$/i);
+    if(m)return `<div style="margin:6px 0"><span style="color:#ff0000;font-weight:bold">${m[1]}</span> <span style="color:#000;font-weight:bold">${m[2]}</span> <span style="color:#666">→ ${m[3]}</span></div>`;
+    return l.trim()?`<div style="margin:6px 0;color:#666">${l}</div>`:"";
+  }).join("");
+}
+function guardarNotas(){
+  let ta=document.getElementById("notasTexto");
+  if(ta)localStorage.setItem(chaveNotas(),ta.value);
+  mostrarNotas();
+}
+function editarNotas(){
+  document.getElementById("notasVista").style.display="none";
+  document.getElementById("notasEditar").style.display="block";
+  document.getElementById("notasTexto").focus();
+}
+function mostrarNotas(){
+  let vista=document.getElementById("notasVista");
+  let ed=document.getElementById("notasEditar");
+  if(!vista||!ed)return;
+  let texto=localStorage.getItem(chaveNotas())||"";
+  vista.innerHTML=texto?formatarNotas(texto):'<span style="color:#999">Sem notas neste capítulo. Toca em Editar para escrever.</span>';
+  vista.style.display="block"; ed.style.display="none";
+}
+let _mostraCapituloNotas=mostraCapitulo;
+mostraCapitulo=function(livro,n){
+  _mostraCapituloNotas(livro,n);
+  let versos=document.querySelector(".zoom-text");
+  if(!versos||document.getElementById("campoNotas"))return;
+  let texto=(localStorage.getItem(chaveNotas())||"").replace(/</g,"&lt;");
+  let div=document.createElement("div");
+  div.id="campoNotas";
+  div.style.cssText="margin-top:18px;border:2px solid #0f3d2e;border-radius:18px;padding:14px;background:#fff";
+  div.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:#0f3d2e">📝 Notas do capítulo</b>
+      <button onclick="editarNotas()" style="border:0;border-radius:10px;background:#e8e8e8;color:#0f3d2e;font-weight:bold;padding:8px 14px">Editar</button>
+    </div>
+    <div id="notasVista" style="font-size:17px;line-height:1.5"></div>
+    <div id="notasEditar" style="display:none">
+      <textarea id="notasTexto" rows="8" placeholder="v2: palavra → definição&#10;v7: palavra → definição" style="width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:14px;padding:12px;font-size:16px">${texto}</textarea>
+      <button onclick="guardarNotas()" style="width:100%;margin-top:8px;padding:13px;border:0;border-radius:12px;background:#0f3d2e;color:#fff;font-weight:bold">Guardar notas</button>
+    </div>`;
+  let telaEl=document.getElementById("tela");
+  telaEl.appendChild(div);
+  setTimeout(()=>{let t=document.getElementById("tela"),c=document.getElementById("campoNotas");if(t&&c)t.appendChild(c);},1000);
+  mostrarNotas();
+};
