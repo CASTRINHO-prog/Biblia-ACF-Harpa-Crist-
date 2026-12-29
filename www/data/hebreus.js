@@ -149,7 +149,7 @@ cabecalhos: [
 {titulo:"A Esperança como Âncora da Alma", ref:"-", ate:20}
 ],
 notas: {
-  v6: "vitupério → outros manuscritos dizem «nudez»"
+  "v6: vitupério → outros manuscritos dizem «nudez»"
 }
 },
 7: {
