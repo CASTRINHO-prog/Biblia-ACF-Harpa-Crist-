@@ -105,26 +105,33 @@ public class AudioPublicoPlugin extends Plugin {
     }
 
     private void recolher(JSArray arr, boolean json, String pasta) {
-        String[] proj = {"_id", "_display_name", "_size"};
-        String sel; String[] args;
-        if (Build.VERSION.SDK_INT >= 29) {
-            sel = "relative_path LIKE ?";
-            args = new String[]{caminho(json, pasta) + "%"};
-        } else {
-            sel = "_data LIKE ?";
-            args = new String[]{"%/" + caminho(json, pasta) + "/%"};
-        }
-        Cursor c = getContext().getContentResolver().query(coleccao(json), proj, sel, args, null);
-        if (c != null) {
-            while (c.moveToNext()) {
-                JSObject o = new JSObject();
-                o.put("nome", c.getString(1));
-                o.put("tamanho", c.getLong(2));
-                o.put("uri", Uri.withAppendedPath(coleccao(json),
-                    String.valueOf(c.getLong(0))).toString());
-                arr.put(o);
+        try {
+            String[] proj = {"_id", "_display_name", "_size"};
+            String sel; String[] args;
+            if (json) {
+                sel = "_display_name LIKE ?";
+                args = new String[]{"%.json"};
+            } else if (Build.VERSION.SDK_INT >= 29) {
+                sel = "relative_path LIKE ?";
+                args = new String[]{caminho(json, pasta) + "%"};
+            } else {
+                sel = "_data LIKE ?";
+                args = new String[]{"%/" + caminho(json, pasta) + "/%"};
             }
-            c.close();
+            Cursor c = getContext().getContentResolver().query(coleccao(json), proj, sel, args, null);
+            if (c != null) {
+                while (c.moveToNext()) {
+                    JSObject o = new JSObject();
+                    o.put("nome", c.getString(1));
+                    o.put("tamanho", c.getLong(2));
+                    o.put("uri", Uri.withAppendedPath(coleccao(json),
+                        String.valueOf(c.getLong(0))).toString());
+                    arr.put(o);
+                }
+                c.close();
+            }
+        } catch (Exception e) {
+            // uma colecção falhar não pode deitar a outra abaixo
         }
     }
 
@@ -132,10 +139,8 @@ public class AudioPublicoPlugin extends Plugin {
     public void listar(PluginCall call) {
         String pasta = call.getString("pasta", "");
         JSArray arr = new JSArray();
-        try {
-            recolher(arr, false, pasta);
-            recolher(arr, true, pasta);
-        } catch (Exception e) { call.reject(e.getMessage()); return; }
+        recolher(arr, false, pasta);
+        recolher(arr, true, pasta);
         JSObject r = new JSObject();
         r.put("ficheiros", arr);
         call.resolve(r);
