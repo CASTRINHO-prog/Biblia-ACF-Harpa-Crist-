@@ -30,7 +30,6 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 
@@ -43,7 +42,6 @@ public class AudioPublicoPlugin extends Plugin {
     @Override
     public void load() {
         instancia = this;
-        // Registar o recetor em código: sem isto os botões da notificação não chegam a lado nenhum
         recetor = new BroadcastReceiver() {
             @Override
             public void onReceive(Context ctx, Intent i) { enviarAcao(i.getAction()); }
@@ -92,9 +90,42 @@ public class AudioPublicoPlugin extends Plugin {
         call.resolve(r);
     }
 
-    // Colecção geral de ficheiros: apanha .opus e .json na mesma pasta
-    private Uri coleccao() {
-        return MediaStore.Files.getContentUri("external");
+    private boolean ehJson(String nome) {
+        return nome != null && nome.toLowerCase().endsWith(".json");
+    }
+
+    // Audio vive em Music/pasta, legenda vive em Documents/pasta
+    private Uri coleccao(boolean json) {
+        return json ? MediaStore.Files.getContentUri("external")
+                    : MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+    }
+
+    private String caminho(boolean json, String pasta) {
+        return (json ? "Documents/" : "Music/") + pasta;
+    }
+
+    private void recolher(JSArray arr, boolean json, String pasta) {
+        String[] proj = {"_id", "_display_name", "_size"};
+        String sel; String[] args;
+        if (Build.VERSION.SDK_INT >= 29) {
+            sel = "relative_path LIKE ?";
+            args = new String[]{caminho(json, pasta) + "%"};
+        } else {
+            sel = "_data LIKE ?";
+            args = new String[]{"%/" + caminho(json, pasta) + "/%"};
+        }
+        Cursor c = getContext().getContentResolver().query(coleccao(json), proj, sel, args, null);
+        if (c != null) {
+            while (c.moveToNext()) {
+                JSObject o = new JSObject();
+                o.put("nome", c.getString(1));
+                o.put("tamanho", c.getLong(2));
+                o.put("uri", Uri.withAppendedPath(coleccao(json),
+                    String.valueOf(c.getLong(0))).toString());
+                arr.put(o);
+            }
+            c.close();
+        }
     }
 
     @PluginMethod
@@ -102,28 +133,8 @@ public class AudioPublicoPlugin extends Plugin {
         String pasta = call.getString("pasta", "");
         JSArray arr = new JSArray();
         try {
-            String[] proj = {MediaStore.Files.FileColumns._ID,
-                MediaStore.Files.FileColumns.DISPLAY_NAME, MediaStore.Files.FileColumns.SIZE};
-            String sel; String[] args;
-            if (Build.VERSION.SDK_INT >= 29) {
-                sel = MediaStore.Files.FileColumns.RELATIVE_PATH + " LIKE ?";
-                args = new String[]{"Music/" + pasta + "%"};
-            } else {
-                sel = MediaStore.Files.FileColumns.DATA + " LIKE ?";
-                args = new String[]{"%/Music/" + pasta + "/%"};
-            }
-            Cursor c = getContext().getContentResolver().query(coleccao(), proj, sel, args, null);
-            if (c != null) {
-                while (c.moveToNext()) {
-                    JSObject o = new JSObject();
-                    o.put("nome", c.getString(1));
-                    o.put("tamanho", c.getLong(2));
-                    o.put("uri", Uri.withAppendedPath(coleccao(),
-                        String.valueOf(c.getLong(0))).toString());
-                    arr.put(o);
-                }
-                c.close();
-            }
+            recolher(arr, false, pasta);
+            recolher(arr, true, pasta);
         } catch (Exception e) { call.reject(e.getMessage()); return; }
         JSObject r = new JSObject();
         r.put("ficheiros", arr);
@@ -151,26 +162,23 @@ public class AudioPublicoPlugin extends Plugin {
         try {
             String pasta = call.getString("pasta", "");
             String nome = call.getString("nome");
+            boolean json = ehJson(nome);
             byte[] dados = Base64.decode(call.getString("base64"), Base64.DEFAULT);
             Uri uri;
             if (Build.VERSION.SDK_INT >= 29) {
-                // Apagar o anterior com o mesmo nome, para nao criar copias "(1)"
-                getContext().getContentResolver().delete(coleccao(),
-                    MediaStore.Files.FileColumns.DISPLAY_NAME + "=? AND "
-                    + MediaStore.Files.FileColumns.RELATIVE_PATH + " LIKE ?",
-                    new String[]{nome, "Music/" + pasta + "%"});
+                getContext().getContentResolver().delete(coleccao(json),
+                    "_display_name=? AND relative_path LIKE ?",
+                    new String[]{nome, caminho(json, pasta) + "%"});
                 ContentValues v = new ContentValues();
-                v.put(MediaStore.Files.FileColumns.DISPLAY_NAME, nome);
-                v.put(MediaStore.Files.FileColumns.MIME_TYPE,
-                    nome.toLowerCase().endsWith(".json") ? "application/json" : "audio/ogg");
-                v.put(MediaStore.Files.FileColumns.RELATIVE_PATH, "Music/" + pasta);
-                uri = getContext().getContentResolver().insert(coleccao(), v);
+                v.put("_display_name", nome);
+                v.put("mime_type", json ? "application/json" : "audio/ogg");
+                v.put("relative_path", caminho(json, pasta));
+                uri = getContext().getContentResolver().insert(coleccao(json), v);
             } else {
                 File dir = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_MUSIC), pasta);
+                    json ? Environment.DIRECTORY_DOCUMENTS : Environment.DIRECTORY_MUSIC), pasta);
                 dir.mkdirs();
-                File f = new File(dir, nome);
-                uri = Uri.fromFile(f);
+                uri = Uri.fromFile(new File(dir, nome));
             }
             OutputStream out = getContext().getContentResolver().openOutputStream(uri);
             out.write(dados); out.close();
@@ -191,7 +199,6 @@ public class AudioPublicoPlugin extends Plugin {
 
         if (sessao == null) {
             sessao = new MediaSession(ctx, "AudioPublico");
-            // Sem Callback, os controlos do sistema (bloqueio, auscultadores) nao fazem nada
             sessao.setCallback(new MediaSession.Callback() {
                 @Override public void onPlay() { enviarAcao("com.tuabiblia.app.PLAY_PAUSE"); }
                 @Override public void onPause() { enviarAcao("com.tuabiblia.app.PLAY_PAUSE"); }
