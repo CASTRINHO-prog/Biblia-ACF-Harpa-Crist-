@@ -21,6 +21,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -37,23 +38,37 @@ import java.io.OutputStream;
 public class AudioPublicoPlugin extends Plugin {
     static AudioPublicoPlugin instancia;
     static MediaSession sessao;
+    private BroadcastReceiver recetor;
 
     @Override
-    public void load() { instancia = this; }
-
-    public static class Recetor extends BroadcastReceiver {
-        @Override
-        public void onReceive(Context ctx, Intent i) {
-            if (instancia == null) return;
-            JSObject d = new JSObject();
-            d.put("acao", i.getAction());
-            instancia.notifyListeners("botaoMidia", d);
+    public void load() {
+        instancia = this;
+        // Registar o recetor em código: sem isto os botões da notificação não chegam a lado nenhum
+        recetor = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context ctx, Intent i) { enviarAcao(i.getAction()); }
+        };
+        IntentFilter filtro = new IntentFilter();
+        filtro.addAction("com.tuabiblia.app.ANTERIOR");
+        filtro.addAction("com.tuabiblia.app.PLAY_PAUSE");
+        filtro.addAction("com.tuabiblia.app.PROXIMO");
+        if (Build.VERSION.SDK_INT >= 33) {
+            getContext().registerReceiver(recetor, filtro, Context.RECEIVER_EXPORTED);
+        } else {
+            getContext().registerReceiver(recetor, filtro);
         }
     }
 
+    private void enviarAcao(String acao) {
+        if (acao == null) return;
+        JSObject d = new JSObject();
+        d.put("acao", acao);
+        notifyListeners("botaoMidia", d);
+    }
+
     private PendingIntent botao(String acao, int codigo) {
-        Intent i = new Intent(getContext(), Recetor.class);
-        i.setAction(acao);
+        Intent i = new Intent(acao);
+        i.setPackage(getContext().getPackageName());
         return PendingIntent.getBroadcast(getContext(), codigo, i,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
@@ -66,9 +81,20 @@ public class AudioPublicoPlugin extends Plugin {
         boolean ok = ContextCompat.checkSelfPermission(getContext(), perm)
             == PackageManager.PERMISSION_GRANTED;
         if (!ok) ActivityCompat.requestPermissions(getActivity(), new String[]{perm}, 777);
+        if (Build.VERSION.SDK_INT >= 33
+            && ContextCompat.checkSelfPermission(getContext(), Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(getActivity(),
+                new String[]{Manifest.permission.POST_NOTIFICATIONS}, 778);
+        }
         JSObject r = new JSObject();
         r.put("granted", ok);
         call.resolve(r);
+    }
+
+    // Colecção geral de ficheiros: apanha .opus e .json na mesma pasta
+    private Uri coleccao() {
+        return MediaStore.Files.getContentUri("external");
     }
 
     @PluginMethod
@@ -76,25 +102,23 @@ public class AudioPublicoPlugin extends Plugin {
         String pasta = call.getString("pasta", "");
         JSArray arr = new JSArray();
         try {
-            String[] proj = {MediaStore.Audio.Media._ID,
-                MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.SIZE};
+            String[] proj = {MediaStore.Files.FileColumns._ID,
+                MediaStore.Files.FileColumns.DISPLAY_NAME, MediaStore.Files.FileColumns.SIZE};
             String sel; String[] args;
             if (Build.VERSION.SDK_INT >= 29) {
-                sel = MediaStore.Audio.Media.RELATIVE_PATH + " LIKE ?";
+                sel = MediaStore.Files.FileColumns.RELATIVE_PATH + " LIKE ?";
                 args = new String[]{"Music/" + pasta + "%"};
             } else {
-                sel = MediaStore.Audio.Media.DATA + " LIKE ?";
+                sel = MediaStore.Files.FileColumns.DATA + " LIKE ?";
                 args = new String[]{"%/Music/" + pasta + "/%"};
             }
-            Cursor c = getContext().getContentResolver().query(
-                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, proj, sel, args, null);
+            Cursor c = getContext().getContentResolver().query(coleccao(), proj, sel, args, null);
             if (c != null) {
                 while (c.moveToNext()) {
                     JSObject o = new JSObject();
                     o.put("nome", c.getString(1));
                     o.put("tamanho", c.getLong(2));
-                    o.put("uri", Uri.withAppendedPath(
-                        MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+                    o.put("uri", Uri.withAppendedPath(coleccao(),
                         String.valueOf(c.getLong(0))).toString());
                     arr.put(o);
                 }
@@ -111,6 +135,7 @@ public class AudioPublicoPlugin extends Plugin {
         try {
             InputStream in = getContext().getContentResolver()
                 .openInputStream(Uri.parse(call.getString("uri")));
+            if (in == null) { call.reject("ficheiro nao abriu"); return; }
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[65536]; int n;
             while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
@@ -129,12 +154,17 @@ public class AudioPublicoPlugin extends Plugin {
             byte[] dados = Base64.decode(call.getString("base64"), Base64.DEFAULT);
             Uri uri;
             if (Build.VERSION.SDK_INT >= 29) {
+                // Apagar o anterior com o mesmo nome, para nao criar copias "(1)"
+                getContext().getContentResolver().delete(coleccao(),
+                    MediaStore.Files.FileColumns.DISPLAY_NAME + "=? AND "
+                    + MediaStore.Files.FileColumns.RELATIVE_PATH + " LIKE ?",
+                    new String[]{nome, "Music/" + pasta + "%"});
                 ContentValues v = new ContentValues();
-                v.put(MediaStore.Audio.Media.DISPLAY_NAME, nome);
-                v.put(MediaStore.Audio.Media.MIME_TYPE, "audio/ogg");
-                v.put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/" + pasta);
-                uri = getContext().getContentResolver().insert(
-                    MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, v);
+                v.put(MediaStore.Files.FileColumns.DISPLAY_NAME, nome);
+                v.put(MediaStore.Files.FileColumns.MIME_TYPE,
+                    nome.toLowerCase().endsWith(".json") ? "application/json" : "audio/ogg");
+                v.put(MediaStore.Files.FileColumns.RELATIVE_PATH, "Music/" + pasta);
+                uri = getContext().getContentResolver().insert(coleccao(), v);
             } else {
                 File dir = new File(Environment.getExternalStoragePublicDirectory(
                     Environment.DIRECTORY_MUSIC), pasta);
@@ -149,6 +179,7 @@ public class AudioPublicoPlugin extends Plugin {
             call.resolve(r);
         } catch (Exception e) { call.reject(e.getMessage()); }
     }
+
     @PluginMethod
     public void mostrarNotificacao(PluginCall call) {
         String titulo = call.getString("titulo", "Bíblia & Hinário & Trechos");
@@ -158,7 +189,16 @@ public class AudioPublicoPlugin extends Plugin {
         long duracao = (long) (call.getDouble("duracao", 0.0) * 1000);
         Context ctx = getContext();
 
-        if (sessao == null) sessao = new MediaSession(ctx, "AudioPublico");
+        if (sessao == null) {
+            sessao = new MediaSession(ctx, "AudioPublico");
+            // Sem Callback, os controlos do sistema (bloqueio, auscultadores) nao fazem nada
+            sessao.setCallback(new MediaSession.Callback() {
+                @Override public void onPlay() { enviarAcao("com.tuabiblia.app.PLAY_PAUSE"); }
+                @Override public void onPause() { enviarAcao("com.tuabiblia.app.PLAY_PAUSE"); }
+                @Override public void onSkipToNext() { enviarAcao("com.tuabiblia.app.PROXIMO"); }
+                @Override public void onSkipToPrevious() { enviarAcao("com.tuabiblia.app.ANTERIOR"); }
+            });
+        }
         sessao.setMetadata(new MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, titulo)
             .putString(MediaMetadata.METADATA_KEY_ARTIST, tipo)
@@ -208,6 +248,7 @@ public class AudioPublicoPlugin extends Plugin {
     public void esconderNotificacao(PluginCall call) {
         NotificationManager nm = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
         nm.cancel(1);
+        if (sessao != null) sessao.setActive(false);
         call.resolve();
     }
 }
