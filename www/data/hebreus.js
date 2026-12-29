@@ -145,9 +145,12 @@ versos: [
 "onde Jesus, nosso precursor, entrou por nós, feito eternamente sumo sacerdote, segundo a ordem de Melquisedeque."
 ],
 cabecalhos: [
-{titulo:"Prosseguir até à Perfeição", ref:"-", ate:8},
+{titulo:"Perfeição", ref:"-", ate:8},
 {titulo:"A Esperança como Âncora da Alma", ref:"-", ate:20}
-]
+],
+notas: {
+  v6: "vitupério → outros manuscritos dizem «nudez»"
+}
 },
 7: {
 versos: [
