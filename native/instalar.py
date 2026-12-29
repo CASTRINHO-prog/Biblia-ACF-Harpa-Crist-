@@ -11,6 +11,7 @@ if "AudioPublicoPlugin" not in s:
         "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;")
     s = re.sub(r"(public class MainActivity extends BridgeActivity \{)",
         r"""\1
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(AudioPublicoPlugin.class);
@@ -29,18 +30,6 @@ perms = """    <uses-permission android:name="android.permission.READ_MEDIA_AUDI
 """
 if "READ_MEDIA_AUDIO" not in s:
     s = s.replace("<application", perms + "    <application", 1)
-
-recetor = """        <receiver android:name=".AudioPublicoPlugin$Recetor" android:exported="false">
-            <intent-filter>
-                <action android:name="com.tuabiblia.app.ANTERIOR" />
-                <action android:name="com.tuabiblia.app.PLAY_PAUSE" />
-                <action android:name="com.tuabiblia.app.PROXIMO" />
-            </intent-filter>
-        </receiver>
-"""
-if "AudioPublicoPlugin$Recetor" not in s:
-    s = s.replace("</application>", recetor + "    </application>", 1)
-
 open(mani, "w").write(s)
 
 print("Plugin AudioPublico instalado")
