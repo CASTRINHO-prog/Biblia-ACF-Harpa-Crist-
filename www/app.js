@@ -273,14 +273,16 @@ function registarBotoesMidia() {
   let AP = pluginAudio(); if (!AP || AP._botoesMidia) return;
   AP._botoesMidia = 1;
   AP.addListener('botaoMidia', d => {
-    let a = audioAtualMidia; if (!a) return;
+    let acao = String((d && (d.acao || d.action || d.tipo)) || '').toUpperCase();
+    let a = audioAtualMidia || document.querySelector('audio[data-tipo]');
+    if (!a) return;
     let tipo = a.dataset.tipo;
-    if (d.acao.endsWith('PLAY_PAUSE')) {
+    if (acao.includes('PLAY') || acao.includes('PAUSE')) {
       if (tipo === 'Hino') togglePlayHino();
       else if (tipo === 'Trecho') tocarPararTrecho(a.id);
       else { let b = document.getElementById('btnCapPlay'); if (b) b.click(); }
-    } else {
-      let dir = d.acao.endsWith('PROXIMO') ? 1 : -1;
+    } else if (acao.includes('PROX') || acao.includes('NEXT') || acao.includes('ANT') || acao.includes('PREV')) {
+      let dir = (acao.includes('PROX') || acao.includes('NEXT')) ? 1 : -1;
       if (tipo === 'Hino') {
         if (dir > 0) hinoSeguinte(); else hinoAnterior();
         setTimeout(() => { let h = document.getElementById('audioHino'); if (h && h.paused) togglePlayHino(); }, 300);
@@ -306,30 +308,31 @@ document.addEventListener('ended', e => { let AP = pluginAudio(); if (AP && e.ta
 async function descarregarAudio(audioId, url) {
   let btn = document.getElementById('btnDl_' + audioId);
   let audio = document.getElementById(audioId);
+  let urlJson = url.replace(/\.opus$/, '.json');
   try {
-    // 1) Já está no telemóvel? Usa e não baixa nada.
     let local = await uriNoTelemovel(url);
     if (local) {
       if (audio) audio.src = local;
       if (btn) { btn.innerText = '✓ No telemóvel'; btn.disabled = true; }
+      pegarJson(urlJson);
       return;
     }
-    // 2) Está na cópia interna antiga? Migra para o telemóvel.
     let interno = await pegarAudioOffline(url);
     if (interno) {
       await guardarNoTelemovel(url, interno);
       if (audio) audio.src = URL.createObjectURL(interno);
       if (btn) { btn.innerText = '✓ No telemóvel'; btn.disabled = true; }
+      pegarJson(urlJson);
       return;
     }
-    // 3) Última alternativa: baixar.
     if (btn) { btn.innerText = '⏳ A descarregar...'; btn.disabled = true; }
     let resp = await fetch(url);
     if (!resp.ok) throw new Error(resp.status);
     let blob = await resp.blob();
     if (blob.size < 10000) throw new Error('ficheiro demasiado pequeno (' + blob.size + ' B), nao foi guardado');
     let guardou = await guardarNoTelemovel(url, blob);
-    if (!guardou) await guardarAudioOffline(url, blob); // sem ponte, fica na gaveta
+    if (!guardou) await guardarAudioOffline(url, blob);
+    pegarJson(urlJson);
     if (audio) audio.src = URL.createObjectURL(blob);
     if (btn) { btn.innerText = guardou ? '✓ No telemóvel' : '✓ Offline'; btn.disabled = true; }
   } catch (e) {
@@ -375,11 +378,11 @@ let BASE_AUDIO_HINOS="https://castrinho-prog.github.io/Hinos/",hinoAtualNumero=n
 function slugHino(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
 function mostrarPlayerHino(){let p=document.getElementById("playerHino");if(p)p.style.display="block";}
 function esconderPlayerHino(){let p=document.getElementById("playerHino");if(p)p.style.display="none";let a=document.getElementById("audioHino");if(a)try{a.pause();}catch(e){}let b=document.getElementById("btnPlayHino");if(b)b.innerText="▶";}
-function carregarAudioHino(n){hinoAtualNumero=n;let a=document.getElementById("audioHino"),aviso=document.getElementById("avisoAudio"),btn=document.getElementById("btnPlayHino"),barra=document.getElementById("barraAudio"),tEl=document.getElementById("tempoRestante");if(!a)return;if(aviso)aviso.style.display="none";if(btn)btn.innerText="▶";if(barra)barra.value=0;if(tEl)tEl.innerText="0:00";let hino=hinario.find(x=>x.n===n),nome=hino?slugHino(hino.t):String(n);a.src=BASE_AUDIO_HINOS+"hino-"+nome+".mp3";a.dataset.url=a.src;let bd=document.getElementById("btnDl_audioHino");if(bd){bd.innerText="⬇ Descarregar";bd.disabled=false;}a.dataset.titulo=hino?hino.t:"Hino "+n;a.dataset.tipo="Hino";a.load();carregarLegendaHino(nome);let tentou=false;a.onerror=function(){if(!tentou){tentou=true;a.src=BASE_AUDIO_HINOS+"hino-"+nome+".opus";a.dataset.url=a.src;a.load();return;}if(aviso){aviso.style.display="block";aviso.innerText="Nao foi encontrado um audio para este hino.";}if(tEl)tEl.innerText="0:00";};}
+function carregarAudioHino(n){hinoAtualNumero=n;let a=document.getElementById("audioHino"),aviso=document.getElementById("avisoAudio"),btn=document.getElementById("btnPlayHino"),barra=document.getElementById("barraAudio"),tEl=document.getElementById("tempoRestante");if(!a)return;if(aviso)aviso.style.display="none";if(btn)btn.innerText="▶";if(barra)barra.value=0;if(tEl)tEl.innerText="0:00";let hino=hinario.find(x=>x.n===n),nome=hino?slugHino(hino.t):String(n);a.src=SITE_HINOS+"hino-"+nome+".opus";a.dataset.url=a.src;let bd=document.getElementById("btnDl_audioHino");if(bd){bd.innerText="⬇ Descarregar";bd.disabled=false;uriNoTelemovel(a.dataset.url).then(u=>{if(u&&hinoAtualNumero===n){bd.innerText="✓ No telemóvel";bd.disabled=true;}});}a.dataset.titulo=hino?hino.t:"Hino "+n;a.dataset.tipo="Hino";a.load();carregarLegendaHino(nome);a.onerror=function(){if(aviso){aviso.style.display="block";aviso.innerText="Nao foi encontrado um audio para este hino.";}if(tEl)tEl.innerText="0:00";};}
 document.addEventListener("DOMContentLoaded",()=>{let a=document.getElementById("audioHino");if(!a)return;a.addEventListener("timeupdate",()=>{let b=document.getElementById("barraAudio");if(a.duration&&b&&!b.dataset.arrastando)b.value=(a.currentTime/a.duration)*100;let t=document.getElementById("tempoRestante");if(a.duration&&t)t.innerText=formatarTempoGeral(a.currentTime)+" / "+formatarTempoGeral(a.duration);pintarLinhaHino(a.currentTime);});a.addEventListener("loadedmetadata",()=>{let t=document.getElementById("tempoRestante");if(t)t.innerText="0:00 / "+formatarTempoGeral(a.duration);});a.addEventListener("ended",()=>{let b=document.getElementById("btnPlayHino");if(b)b.innerText="▶";});});
 function saltarAudio(p){let a=document.getElementById("audioHino");if(a&&a.duration)a.currentTime=(p/100)*a.duration;}
 function descarregarHino(){let a=document.getElementById("audioHino");if(a&&a.dataset.url)descarregarAudio("audioHino",a.dataset.url);}
-async function togglePlayHino(){let a=document.getElementById("audioHino"),btn=document.getElementById("btnPlayHino");if(!a||!a.src)return;pararAudiosTrecho();if(a.paused){if(a.src.startsWith("http")){try{let blob=await pegarDoTelemovel(a.src)||await pegarDoTelemovel(a.src.replace(/\.mp3$/,".opus"))||await pegarAudioOffline(a.src);if(blob){a.src=URL.createObjectURL(blob);a.load();}}catch(e){}}a.play().catch(()=>{let av=document.getElementById("avisoAudio");if(av){av.style.display="block";av.innerText="Hino sem áudio";}});if(btn)btn.innerText="⏹";}else{a.pause();if(btn)btn.innerText="▶";}}
+async function togglePlayHino(){let a=document.getElementById("audioHino"),btn=document.getElementById("btnPlayHino");if(!a||!a.src)return;pararAudiosTrecho();if(a.paused){if(a.src.startsWith("http")){try{let blob=await pegarDoTelemovel(a.src)||await pegarAudioOffline(a.src);if(blob){a.src=URL.createObjectURL(blob);a.load();}}catch(e){}}a.play().catch(()=>{let av=document.getElementById("avisoAudio");if(av){av.style.display="block";av.innerText="Hino sem áudio";}});if(btn)btn.innerText="⏹";}else{a.pause();if(btn)btn.innerText="▶";}}
 function recuar10Hino(){let a=document.getElementById("audioHino");if(a)a.currentTime=Math.max(0,a.currentTime-10);}
 function avancar10Hino(){let a=document.getElementById("audioHino");if(a&&a.duration)a.currentTime=Math.min(a.duration,a.currentTime+10);}
 function hinoAnterior(){let o=[...hinario].sort((a,b)=>a.n-b.n),i=o.findIndex(x=>x.n===hinoAtualNumero);if(i>0)mostrarLetraHino(o[i-1].n);}
@@ -452,7 +455,7 @@ mostraCapitulo = function (livro, n) {
   let tempo = document.getElementById("tempoCap");
   let tempos = [], atual = -1;
 
-  fetch(url + ".json").then(r => r.ok ? r.json() : []).then(t => tempos = t).catch(() => {});
+  pegarJson(url + ".json").then(t => tempos = Array.isArray(t) ? t : (t && t.linhas ? t.linhas.map(l => Number(l.t)) : [])).catch(() => {});
   let btnDl=document.getElementById("btnDl_audioCap");
   btnDl.onclick=()=>descarregarAudio("audioCap",url+".opus");
   (async()=>{let local=await uriNoTelemovel(url+".opus");if(local){audio.src=local;btnDl.innerText="✓ No telemóvel";btnDl.disabled=true;}})();
@@ -496,9 +499,8 @@ async function carregarLegendaHino(nome){
   legendaHino=[];linhaPintada=-1;
   let aviso=document.getElementById("avisoAudio");
   try{
-    let r=await fetch(BASE_AUDIO_HINOS+"hino-"+nome+".json",{cache:"no-store"});
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    let d=await r.json();
+    let d=await pegarJson(SITE_HINOS+"hino-"+nome+".json");
+    if(!d)throw new Error("sem legenda no telemovel nem no site");
     legendaHino=Array.isArray(d)?d:(d.linhas||[]);
     if(!legendaHino.length)throw new Error("JSON sem linhas");
   }catch(e){
