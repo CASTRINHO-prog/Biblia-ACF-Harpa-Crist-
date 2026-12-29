@@ -1,11 +1,8 @@
 name: Build APK
-
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
+    branches: [main]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,16 +14,18 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+      - uses: android-actions/setup-android@v3
       - run: npm install
       - run: npm install -D typescript
       - run: npx cap add android || true
       - run: npx cap sync android
+      - run: npx @capacitor/assets generate --android --iconBackgroundColor '#00000000' --iconBackgroundColorDark '#00000000'
       - name: Instalar plugin AudioPublico
         run: python3 native/instalar.py
-    
-      - run: |
-          cd android
+      - name: Compilar APK
+        working-directory: android
+        run: |
           chmod +x gradlew
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
