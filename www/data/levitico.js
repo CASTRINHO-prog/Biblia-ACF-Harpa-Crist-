@@ -1,6 +1,6 @@
 const LEVITICO = {
 nome: "Levítico",
-prefacio: "",
+prefacio: "O livro de Levítico apresenta as leis que Deus deu a Israel para viver como povo santo diante d'Ele. Descreve os sacrifícios, o sacerdócio de Arão e dos seus filhos, as festas do Senhor e as regras de pureza. O seu tema central está em Levítico 19:2: 'Santos sereis, porque eu, o Senhor vosso Deus, sou santo.' Levítico ensina que aproximar-se de Deus exige santidade, e aponta para Cristo, o sacrifício perfeito.",
 capitulos: {
 1: {
 versos: [
