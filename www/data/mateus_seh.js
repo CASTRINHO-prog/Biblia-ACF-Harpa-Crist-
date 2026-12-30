@@ -3,7 +3,10 @@ var MATEUS_SEH = {
   prefacio: "",
   capitulos: {
     "1": {
-      cabecalhos: [],
+      cabecalhos: [
+        "verso 1: Makolo a Yezu",
+        "verso 18: Kubalwa kwa Yezu"
+      ],
       versos: [
         "Bukhu ya makolo a Yezu Krixtu, Mwana wa Davidi, mwana wa Abrahamu.",
         "Abrahamu abala Izaki, Izaki abala Yakobo, Yakobo abala Yuda na abale ace;",
