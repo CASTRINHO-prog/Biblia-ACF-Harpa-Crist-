@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Converter</title></head>
+<body style="font-family:Arial;padding:20px">
+<h2>Os 4 livros</h2>
+<p id="estado">A carregar a ACF...</p>
+<div id="botoes"></div>
+<script>
+let livros=[
+ {i:1,var:"EXODO",nome:"Êxodo",ficheiro:"exodo.js"},
+ {i:2,var:"LEVITICO",nome:"Levítico",ficheiro:"levitico.js"},
+ {i:3,var:"NUMEROS",nome:"Números",ficheiro:"numeros.js"},
+ {i:4,var:"DEUTERONOMIO",nome:"Deuteronómio",ficheiro:"deuteronomio.js"}
+];
+fetch("https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.json")
+.then(r=>r.json())
+.then(biblia=>{
+ document.getElementById("estado").innerText="Pronto. Toca num livro de cada vez:";
+ livros.forEach(l=>{
+  let b=document.createElement("button");
+  b.innerText="Descarregar "+l.ficheiro;
+  b.style="display:block;width:100%;padding:16px;margin:10px 0;font-size:17px;border-radius:12px";
+  b.onclick=()=>{
+   let caps={};
+   biblia[l.i].chapters.forEach((versos,n)=>{
+    caps[n+1]={versos:versos,cabecalhos:[]};
+   });
+   let texto="var "+l.var+"="+JSON.stringify({nome:l.nome,capitulos:caps})+";";
+   let a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([texto],{type:"text/javascript"}));
+   a.download=l.ficheiro;
+   a.click();
+  };
+  document.getElementById("botoes").appendChild(b);
+ });
+})
+.catch(e=>{
+ document.getElementById("estado").innerText="Erro: "+e.message;
+});
+</script>
+</body></html>
