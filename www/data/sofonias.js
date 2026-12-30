@@ -1,0 +1,65 @@
+// data/sofonias.js - Sofonias 1 a 3 - ACF
+var SOFONIAS = {
+  nome: "Sofonias",
+  capitulos: {
+    "1": { versos: [
+      "A palavra do Senhor, que veio a Sofonias, filho de Cusi, filho de Gedalias, filho de Amarias, filho de Ezequias, nos dias de Josias, filho de Amom, rei de Judá.",
+      "Eu destruirei totalmente todas as coisas de sobre a face da terra, diz o Senhor.",
+      "Destruirei os homens e os animais, destruirei as aves do céu e os peixes do mar, e os tropeços com os ímpios; e exterminarei os homens de sobre a face da terra, diz o Senhor.",
+      "E estenderei a minha mão contra Judá, e contra todos os habitantes de Jerusalém, e exterminarei deste lugar o resto de Baal, e o nome dos sacerdotes dos ídolos, juntamente com os sacerdotes;",
+      "E os que sobre os telhados adoram o exército do céu; e os que adoram ao Senhor, e juram por ele, e juram por Malcã;",
+      "E os que deixam de seguir ao Senhor, e os que não buscam ao Senhor, nem perguntam por ele.",
+      "Cala-te diante do Senhor Deus, porque o dia do Senhor está perto; porque o Senhor preparou o sacrifício, e santificou os seus convidados.",
+      "E acontecerá que, no dia do sacrifício do Senhor, castigarei os príncipes, e os filhos do rei, e todos os que se vestem de vestes estranhas.",
+      "Castigarei também naquele dia a todos aqueles que saltam sobre o umbral, que enchem a casa dos seus senhores de violência e de engano.",
+      "E naquele dia, diz o Senhor, far-se-á ouvir uma voz de clamor desde a porta do peixe, e um uivo desde a segunda parte, e grande quebrantamento desde os outeiros.",
+      "Uivai, habitantes de Mactes, porque todo o povo de Canaã está arruinado; todos os que pesam prata são destruídos.",
+      "E há de ser que, naquele tempo, esquadrinharei a Jerusalém com lanternas, e castigarei os homens que estão assentados sobre as suas fezes, que dizem no seu coração: O Senhor não faz bem, nem faz mal.",
+      "Por isso serão os seus bens saqueados, e as suas casas serão assoladas; e edificarão casas, mas não habitarão nelas; e plantarão vinhas, mas não beberão o seu vinho.",
+      "O grande dia do Senhor está perto, sim, está perto, e se apressa muito; amarga é a voz do dia do Senhor; clamará ali o poderoso.",
+      "Aquele dia será um dia de indignação, dia de tribulação e de angústia, dia de alvoroço e de assolação, dia de trevas e de escuridão, dia de nuvens e de densas trevas,",
+      "Dia de trombeta e de alarido contra as cidades fortificadas e contra as torres altas.",
+      "E angustiarei os homens, que andarão como cegos, porque pecaram contra o Senhor; e o seu sangue se derramará como pó, e a sua carne como esterco.",
+      "Nem a sua prata nem o seu ouro os poderá livrar no dia da indignação do Senhor, mas pelo fogo do seu zelo toda esta terra será consumida, porque certamente fará de repente destruição total de todos os moradores da terra."
+    ], cabecalhos: [] },
+    "2": { versos: [
+      "Congregai-vos, sim, congregai-vos, ó nação que não tem desejo;",
+      "Antes que saia o decreto, e o dia passe como a palha; antes que venha sobre vós a ira do Senhor, sim, antes que venha sobre vós o dia da ira do Senhor.",
+      "Buscai ao Senhor, vós todos os mansos da terra, que tendes posto por obra o seu juízo; buscai a justiça, buscai a mansidão; pode ser que sejais escondidos no dia da ira do Senhor.",
+      "Porque Gaza será desamparada, e Asquelom assolada; Asdode ao meio-dia será expelida, e Ecrom será desarraigada.",
+      "Ai dos habitantes da costa do mar, a nação dos quereteus! A palavra do Senhor será contra vós, ó Canaã, terra dos filisteus; e eu vos destruirei, até que não haja morador.",
+      "E a costa do mar será de pastos e cabanas para os pastores, e currais para os rebanhos.",
+      "E será a costa para o restante da casa de Judá; ali apascentarão; à tarde deitar-se-ão nas casas de Asquelom; porque o Senhor seu Deus os visitará, e reconduzirá os seus cativos.",
+      "Eu ouvi o escárnio de Moabe, e os vitupérios dos filhos de Amom, com que escarneceram do meu povo, e se engrandeceram contra o seu termo.",
+      "Portanto, vivo eu, diz o Senhor dos Exércitos, o Deus de Israel, que Moabe será como Sodoma, e os filhos de Amom como Gomorra, campo de urtigas e poço de sal, e assolação perpétua; o restante do meu povo os saqueará, e o restante do meu povo os possuirá.",
+      "Isso terão em recompensa da sua soberba, porque escarneceram, e se engrandeceram contra o povo do Senhor dos Exércitos.",
+      "O Senhor será terrível para eles, porque emagrecerá todos os deuses da terra; e todos o adorarão, cada um desde o seu lugar, e todas as ilhas das nações.",
+      "Também vós, ó etíopes, sereis mortos pela minha espada.",
+      "Estenderá também a sua mão contra o norte, e destruirá a Assíria, e fará de Nínive uma assolação, e terra seca como o deserto.",
+      "E no meio dela repousarão os rebanhos, todos os animais dos povos; e o pelicano e o ouriço morarão nos seus capitéis; a sua voz cantará nas janelas, a assolação estará no limiar, quando tiver descoberto a sua obra de cedro.",
+      "Esta é a cidade alegre, que habita despreocupada, que diz no seu coração: Eu sou, e fora de mim não há outra. Como se tornou em desolação, em pousada de animais! Qualquer que passar por ela assobiará, e meneará a sua mão."
+    ], cabecalhos: [] },
+    "3": { versos: [
+      "Ai da rebelde e manchada, da cidade opressora!",
+      "Não obedeceu à sua voz, não aceitou o castigo; não confiou no Senhor; nem se aproximou do seu Deus.",
+      "Os seus príncipes são leões rugidores no meio dela; os seus juízes são lobos da tarde, que não deixam os ossos para o outro dia.",
+      "Os seus profetas são levianos, homens pérfidos; os seus sacerdotes profanam o santuário, e fazem violência à lei.",
+      "O Senhor é justo no meio dela; ele não comete iniqüidade; cada manhã traz o seu juízo à luz; nunca falta; mas o perverso não conhece a vergonha.",
+      "Exterminei as nações, as suas torres estão assoladas; fiz desertas as suas praças, a ponto de não passar ninguém por elas; as suas cidades foram destruídas, de modo que ninguém há, nem morador algum.",
+      "Eu dizia: Certamente me temerás, e aceitarás a correção, e assim a sua morada não seria destruída, conforme tudo aquilo com que a visitei; mas eles se levantaram de madrugada, corromperam todas as suas obras.",
+      "Portanto, esperai-me a mim, diz o Senhor, no dia em que eu me levantar para o despojo; porque o meu juízo é ajuntar as nações, e congregar os reinos, para sobre eles derramar a minha indignação, e todo o ardor da minha ira; porque toda esta terra será consumida pelo fogo do meu zelo.",
+      "Porque então darei uma linguagem pura aos povos, para que todos invoquem o nome do Senhor, para que o sirvam com um mesmo ombro.",
+      "Dalém dos rios da Etiópia os meus zelosos adoradores, que constituem a filha dos meus dispersos, me trarão sacrifício.",
+      "Naquele dia não te envergonharás de nenhuma das tuas obras, com que transgrediste contra mim; porque então tirarei do meio de ti os que exultam na tua soberba, e tu nunca mais te ensoberbecerás no meu monte santo.",
+      "Mas deixarei no meio de ti um povo humilde e pobre; e eles confiarão no nome do Senhor.",
+      "O restante de Israel não cometerá iniqüidade, nem falará mentira, e na sua boca não se achará língua enganosa; mas serão apascentados, e deitar-se-ão, e não haverá quem os espante.",
+      "Canta alegremente, ó filha de Sião; rejubila, ó Israel; regozija-te, e exulta de todo o coração, ó filha de Jerusalém.",
+      "O Senhor afastou os teus juízos, exterminou o teu inimigo; o Senhor, o rei de Israel, está no meio de ti; tu não verás mais mal algum.",
+      "Naquele dia se dirá a Jerusalém: Não temas, ó Sião, não se enfraqueçam as tuas mãos.",
+      "O Senhor teu Deus está no meio de ti, poderoso para te salvar; ele se deleitará em ti com alegria; calar-se-á por seu amor, regozijar-se-á em ti com júbilo.",
+      "Os entristecidos por causa da assembléia, eu os congregarei, os que são de ti, para os quais o opróbrio foi um peso.",
+      "Eis que naquele tempo procederei contra todos os que te afligem, e salvarei a que coxeia, e recolherei a que foi expulsa; e lhes darei louvor e fama em toda a terra em que foram envergonhados.",
+      "Naquele tempo vos farei voltar, e vos recolherei; certamente vos darei fama e louvor, entre todos os povos da terra, quando eu tornar atrás os vossos cativos diante dos vossos olhos, diz o Senhor."
+    ], cabecalhos: [] }
+  }
+};
