@@ -40,6 +40,41 @@ var MATEUS_SEH = {
         "v24: Ninga mudam'pangira→ «ninga pidalonga»",
         "v25: Mwana wa otombo → «mwana wakutoma»"
         ]
-    }
+    },
+    "2": {
+      cabecalhos: [
+        {titulo:"Adziwisi a ku mabulukiro a dzuwa", ref:"-", ate:12},
+        {titulo:"Kuthawa mpaka ku Jipita", ref:"-", ate:16}
+      ],
+      versos: [
+"Pa kumala kubalwa Yezu, mu Belemu wa ku Yudeya, mu ndzizi wa mpfumu Herodi, abwera adziwisi* a ku mabulukiro a dzuwa, mpaka ku Yerusalema,",
+"mbati: “Ali kupi ule adabalwa mpfumu wa ayudeya? Thangwi tawona nyenyezi yace ku mabulukiro a dzuwa, mbatibwera, kudzam'lambira*”",
+"Mphapo mpfumu Herodi, na kupibva, adzuzumika napyo, pabodzi na Yerusalema wonse-ene.",
+"Na tenepa, agumanya* akulu a anyantsembe, na alembi a mbumba*, mbaabvunza kuti ndi kupi kukhapfuna balwa Krixtu.",
+"Iwo mbam'panga: “Mu Belemu wa ku Yudeya”; thangwi pyalembwa tenepa na mulongeri:",
+"Mphapo iwe Belemu, dziko ya mu Yudeya, siwe wang'ono tayu pakati pa midzinda ya mu Yuda. Thangwi mas iwe anadza buluka N'tsologoleri, anadza kumbiza* mbumba tanga ya Izraeli.",
+"Na tenepa, Herodi, aacemera m'cibiso-biso, mbaasanya* kuti ukhali maka-maka ndzizi wanchi udaawonekera nyenyezi.",
+"Mbaatuma mpaka Belemu, mbati: Ndokoni, bvunzisani mphole-mphole thangwi yace khambwani*; mphapo mukam'gumana, ndidziwiseni towera ndikamulambirembo.",
+"Pa kumala iwo kum'bva mpfumu, abuluka;  na tenepa, nyenyezi ikhadawona Iwo ku mabulukiro a dzuwa ikhayenda kutsogolo kwawo, mpaka kuti, pidafika Iwo, nyenyezi yalimira pale pakhali khambwani*.",
+"Na tenepa, Iwo, na kuwona nyenyezi atsanzaya kakamwe na kukomerwa.",
+"Pidapita Iwo m'nyumba, am'gumana khambwani na Mariya, mai wace, mbam'godamira, mbam'lambira; mbafungula bokosi* yawo, mbam'perekera* oro, insensu, na mira*.",
+"Na tenepa, na kucenjezwa mu ndota, na lutso ya Mulungu, kuti alekebve kubwerera kuli Herodi, ayenda kudziko kwawo na njira inango.",
+"Pidabuluka iwo, adzabwera anju wa MBUYA kuli Zuze, mu ndota, mbati: “Lamuka, mbukwata khambwani* pabodzi na mai wace, mbauthawira ku Jipita, mbaupitiriza kweneko mpaka ine ndakupanga; thangwi Herodi anati am'sake khambwani* kuti amuphe.",
+"Iye mbalamuka, camatsiku, mbukwata kwata khambwani pabodzi na mai wace, mbayenda ku Jipita.",
+"Akhala kwekule mpaka kupfa Kwa Herodi, towera kukwaniriswa pidalonga mulongeri, kubuluka kwa MBUYA, kuti: “Ndacemera mwana wanga kubuluka ku Jipita.”",
+"Mphapo Herodi, na kuwona kuti anyengetwa na adziwisi, ayipirwa napyo kakamwe, mbaphesa akhambwani wonse-ene, ninga Mu ndzizi ukhadasanya iye adziwisi."
+],
+notas: [
+"v1: Adziwisi → awa akhapfunza pya nyenyezi na pidzindikiro pya kudzulu",
+"v2: Lambira → “kupemphera”, “namata” peno “godamira”",
+"v4: Gumanya → mu malongero anango, “acemeresa”",
+"v4: Mbumba → “mwinji wa anthu”",
+"v6: Kumbiza → mu malongero anango, “tsogolera”",
+"v7: Sanya m'cibiso-biso→ pa vesi ixi, pisalongera “aacemeresa pakhundu”",
+"v8, 9, 13: Khambwani → “mwana wang'ono kakamwe”",
+"v11: Bokosi → “mule munakoyerwa mpfuma”",
+"v11: am'perekera → Mu malongero anango “am'patsa”"
+]
+},
   }
 };
