@@ -1,6 +1,6 @@
 const DEUTERONOMIO = {
 nome: "Deuteronómio",
-prefacio: "",
+prefacio: "O livro de Deuteronómio traz os últimos discursos de Moisés ao povo de Israel, antes de entrar na Terra Prometida. Moisés recorda tudo o que Deus fez, repete a Lei e exorta o povo a amar e obedecer ao Senhor de todo o coração. É neste livro que está o grande mandamento: 'Amarás, pois, ao Senhor teu Deus de todo o teu coração, e de toda a tua alma, e de todas as tuas forças' (Deuteronómio 6:5). Termina com a morte de Moisés e a passagem da liderança para Josué.",
 capitulos: {
 1: {
 versos: [
