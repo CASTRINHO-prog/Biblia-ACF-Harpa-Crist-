@@ -1,6 +1,6 @@
 const NUMEROS = {
 nome: "Números",
-prefacio: "",
+prefacio: "O livro de Números regista a jornada de Israel pelo deserto, desde o monte Sinai até às planícies de Moabe, às portas da Terra Prometida. Por causa da incredulidade e da murmuração, aquela geração vagueou quarenta anos no deserto. Mesmo assim, Deus permaneceu fiel, sustentando o povo com maná, água e a Sua presença. Números é um aviso contra a incredulidade e uma prova da paciência e da fidelidade de Deus.",
 capitulos: {
 1: {
 versos: [
