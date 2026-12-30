@@ -1,6 +1,6 @@
 const EXODO = {
 nome: "Êxodo",
-prefacio: "",
+prefacio: "O livro de Êxodo conta a libertação do povo de Israel da escravidão no Egito. Deus levanta Moisés, envia as dez pragas sobre Faraó e abre o Mar Vermelho para o Seu povo passar. No monte Sinai, Deus entrega os Dez Mandamentos e faz uma aliança com Israel, ordenando também a construção do tabernáculo, onde a Sua presença habitaria no meio do povo. Êxodo mostra que o Deus que liberta é o mesmo que guia, sustenta e santifica o Seu povo.",
 capitulos: {
 1: {
 versos: [
