@@ -22,13 +22,20 @@ fetch("https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.j
   b.innerText="Descarregar "+l.ficheiro;
   b.style="display:block;width:100%;padding:16px;margin:10px 0;font-size:17px;border-radius:12px";
   b.onclick=()=>{
-   let caps={};
-   biblia[l.i].chapters.forEach((versos,n)=>{
-    caps[n+1]={versos:versos,cabecalhos:[]};
+   let caps=biblia[l.i].chapters;
+   let t="const "+l.var+" = {\n";
+   t+="nome: "+JSON.stringify(l.nome)+",\n";
+   t+="prefacio: \"\",\n";
+   t+="capitulos: {\n";
+   caps.forEach((versos,n)=>{
+    t+=(n+1)+": {\nversos: [\n";
+    t+=versos.map(v=>JSON.stringify(v)).join(",\n");
+    t+="\n],\ncabecalhos: [\n]\n}";
+    t+=(n<caps.length-1?",\n":"\n");
    });
-   let texto="var "+l.var+"="+JSON.stringify({nome:l.nome,capitulos:caps})+";";
+   t+="}\n};\n";
    let a=document.createElement("a");
-   a.href=URL.createObjectURL(new Blob([texto],{type:"text/javascript"}));
+   a.href=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));
    a.download=l.ficheiro;
    a.click();
   };
