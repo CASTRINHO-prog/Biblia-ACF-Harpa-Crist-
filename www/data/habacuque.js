@@ -1,0 +1,68 @@
+// data/habacuque.js - Habacuque 1 a 3 - ACF
+var HABACUQUE = {
+  nome: "Habacuque",
+  capitulos: {
+    "1": { versos: [
+      "O peso que viu o profeta Habacuque.",
+      "Até quando, Senhor, clamarei eu, e tu não me escutarás? Gritar-te-ei: Violência! E não salvarás?",
+      "Por que razão me fazes ver a iniqüidade, e me fazes ver a opressão? Porque a destruição e a violência estão diante de mim, havendo também quem suscite a contenda e o litígio.",
+      "Por esta causa a lei se afrouxa, e o juízo nunca sai; porque o ímpio cerca o justo, e o juízo sai torcido.",
+      "Vede entre os gentios e olhai, e maravilhai-vos, e admirai-vos; porque realizarei em vossos dias uma obra que vós não crereis, quando for contada.",
+      "Porque eis que suscito os caldeus, nação amarga e impetuosa, que marcha sobre a largura da terra, para se apoderar de moradas que não são suas.",
+      "Ela é terrível e espantosa; dela mesma sairá o seu juízo e a sua dignidade.",
+      "E os seus cavalos são mais ligeiros do que os leopardos, e mais agudos do que os lobos à tarde; os seus cavaleiros espalham-se por toda a parte; os seus cavaleiros virão de longe; voarão como águias que se apressam a devorar.",
+      "Ela toda virá para a violência; o seu rosto buscará o vento leste, e reunirá os cativos como areia.",
+      "E escarnecerá dos reis, e dos príncipes fará zombaria; ela se rirá de todas as fortalezas, porque, amontoando terra, as tomará.",
+      "Então mudará o seu espírito, e passará, e se fará culpada, atribuindo este seu poder ao seu deus.",
+      "Não és tu desde a eternidade, ó Senhor meu Deus, meu Santo? Nós não morreremos. Ó Senhor, para juízo o puseste, e tu, ó Rocha, o fundaste para castigar.",
+      "Tu és tão puro de olhos, que não podes ver o mal, e a vexação não podes contemplar; por que, pois, olhas para os que procedem aleivosamente, e te calas quando o ímpio devora aquele que é mais justo do que ele?",
+      "E por que farias os homens como os peixes do mar, como os répteis, que não têm quem os governe?",
+      "Ele a todos levantará com o anzol, apanhá-los-á com a sua rede, e os ajuntará na sua rede de arrasto; por isso ele se alegrará e se regozijará.",
+      "Por isso sacrificará à sua rede, e queimará incenso à sua rede de arrasto; porque com elas se engordou a sua porção, e se engrossou a sua comida.",
+      "Por isso esvaziará a sua rede, e não perdoará de contínuo a matar as nações?"
+    ], cabecalhos: [] },
+    "2": { versos: [
+      "Sobre a minha guarda estarei, e sobre a fortaleza me apresentarei e vigiarei, para ver o que falará a mim, e o que eu responderei quando eu for arguido.",
+      "Então o Senhor me respondeu, e disse: Escreve a visão e torna-a bem legível sobre tábuas, para que a possa ler quem a ler passando.",
+      "Porque a visão é ainda para o tempo determinado, mas se apressa para o fim, e não enganará; se tardar, espera-o, porque certamente virá, não tardará.",
+      "Eis que a sua alma está orgulhosa, não é reta nele; mas o justo pela sua fé viverá.",
+      "Tanto mais que, por causa do vinho, é traidor; homem soberbo, que não permanecerá; que alarga como o inferno a sua alma; e é como a morte, que não se farta, e ajunta a si todas as nações, e congrega a si todos os povos.",
+      "Não levantarão, pois, todos estes contra ele uma parábola e um provérbio sarcástico contra ele? E se dirá: Ai daquele que multiplica o que não é seu! Até quando? E daquele que carrega sobre si dívidas!",
+      "Porventura não se levantarão de repente os teus credores, e não despertarão os que te farão tremer, e não lhes servirás tu de despojo?",
+      "Porquanto despojaste muitas nações, todos os demais povos te despojarão a ti, por causa do sangue dos homens, e da violência feita à terra, à cidade, e a todos os que nela habitam.",
+      "Ai daquele que, para a sua casa, ajunta cobiça má, para pôr o seu ninho no alto, a fim de se livrar do poder do mal!",
+      "Vergonha maquinaste para a tua casa; ao cortares a muitos povos, tu pecaste contra a tua alma.",
+      "Porque a pedra clamará da parede, e a trave lhe responderá do madeiramento.",
+      "Ai daquele que edifica a cidade com sangue, e que funda a cidade com iniqüidade!",
+      "Porventura não vem do Senhor dos Exércitos que os povos trabalhem para o fogo e as nações se cansem em vão?",
+      "Porque a terra se encherá do conhecimento da glória do Senhor, como as águas cobrem o mar.",
+      "Ai daquele que dá de beber ao seu companheiro! Ai de ti, que adicionas o teu furor, e o embebedas, para ver a sua nudez!",
+      "Serás farto de ignomínia em lugar de honra; bebe também tu, e sê como incircunciso; o cálice da mão direita do Senhor se voltará a ti, e ignomínia cairá sobre a tua glória.",
+      "Porque a violência cometida contra o Líbano te cobrirá, e a destruição das feras te amedrontará, por causa do sangue dos homens, e da violência feita à terra, à cidade, e a todos os que nela habitam.",
+      "Que aproveita a imagem de escultura, que esculpiu o seu artífice? A imagem de fundição, que ensina a mentira, para que o artífice confie na sua obra, fazendo ídolos mudos?",
+      "Ai daquele que diz ao pau: Acorda! e à pedra muda: Desperta! Pode isso ensinar? Eis que está coberto de ouro e de prata, mas dentro dele não há espírito algum.",
+      "Mas o Senhor está no seu santo templo; cale-se diante dele toda a terra."
+    ], cabecalhos: [] },
+    "3": { versos: [
+      "Oração do profeta Habacuque sobre Sigionote.",
+      "Ouvi, Senhor, a tua palavra, e temi; aviva, ó Senhor, a tua obra no meio dos anos, no meio dos anos a notifica; na ira lembra-te da misericórdia.",
+      "Deus veio de Temã, e do monte de Parã o Santo. (Selá.) A sua glória cobriu os céus, e a terra encheu-se do seu louvor.",
+      "E o resplendor foi como a luz, raios brilhantes saíam da sua mão, e ali estava o esconderijo da sua força.",
+      "Adiante dele ia a peste, e raios de fogo iam por seus pés.",
+      "Parou, e mediu a terra; olhou, e separou as nações; e os montes perpétuos foram esmiuçados; os outeiros eternos se abateram; as veredas eternas são suas.",
+      "Vi as tendas de Cusã em aflição; tremiam as cortinas da terra de Midiã.",
+      "Acaso é contra os rios, Senhor, que estás irado? É contra os ribeiros a tua ira, ou contra o mar o teu furor, visto que andas montado sobre os teus cavalos, e nos teus carros de salvação?",
+      "Descoberto se fez o teu arco; os juramentos feitos às tribos foram uma palavra segura. (Selá.) Tu dividiste a terra com rios.",
+      "Os montes te viram, e tremeram; a inundação das águas passou; o abismo deu a sua voz, levantou as suas mãos para o alto.",
+      "O sol e a lua pararam nas suas moradas; andaram à luz das tuas flechas, ao resplendor do relâmpago da tua lança.",
+      "Com indignação marchaste pela terra, com ira trilhaste os gentios.",
+      "Tu saíste para salvação do teu povo, para salvação do teu ungido; tu feriste a cabeça da casa do ímpio, descobrindo-a até ao fundamento. (Selá.)",
+      "Tu atravessaste com as suas hastes a cabeça dos seus guerreiros; eles vinham como um torvelinho para me espalhar; alegravam-se, como se estivessem para devorar o pobre em segredo.",
+      "Tu, com os teus cavalos, marchaste pelo mar, pela massa de grandes águas.",
+      "Ouvindo-o eu, o meu ventre se comoveu, à sua voz tremeram os meus lábios; entrou a podridão nos meus ossos, e estremeci dentro de mim; no dia da angústia descansarei, quando subir contra o povo que nos destruirá.",
+      "Porque ainda que a figueira não floresça, nem haja fruto na vide; ainda que decepcione o produto da oliveira, e os campos não produzam mantimento; ainda que as ovelhas da malhada sejam arrebatadas, e nos currais não haja gado;",
+      "Todavia eu me alegrarei no Senhor; exultarei no Deus da minha salvação.",
+      "O Senhor Deus é a minha força, e fará os meus pés como os das cervas, e me fará andar sobre as minhas alturas. (Para o cantor-mor sobre os meus instrumentos de música.)"
+    ], cabecalhos: [] }
+  }
+};
