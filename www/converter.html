@@ -3,15 +3,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Converter</title></head>
 <body style="font-family:Arial;padding:20px">
-<h2>Os 4 livros</h2>
+<h2>Mateus e Isaías</h2>
 <p id="estado">A carregar a ACF...</p>
 <div id="botoes"></div>
 <script>
 let livros=[
- {i:1,var:"MATEUS",nome:"Mateus",ficheiro:"mateus.js"},
- {i:2,var:"ISAIAS",nome:"Isaías",ficheiro:"isaias.js"},
- {i:3,var:"NUMEROS",nome:"Números",ficheiro:"numeros.js"},
- {i:4,var:"DEUTERONOMIO",nome:"Deuteronómio",ficheiro:"deuteronomio.js"}
+ {i:39,var:"MATEUS",nome:"Mateus",ficheiro:"mateus.js",
+  prefacio:"O Evangelho de Mateus apresenta Jesus como o Rei prometido, o Messias esperado por Israel. Escrito principalmente para os judeus, mostra como Jesus cumpriu as profecias do Antigo Testamento. Regista o Sermão do Monte, as parábolas do Reino, os milagres, a morte e a ressurreição de Cristo, terminando com a Grande Comissão: fazer discípulos de todas as nações.",
+  cab:{
+1:[["A genealogia de Jesus Cristo",17],["O nascimento de Jesus",25]],
+2:[["A visita dos magos",12],["A fuga para o Egito",15],["A matança dos inocentes",18],["O regresso a Nazaré",23]],
+3:[["João Batista prepara o caminho",12],["O batismo de Jesus",17]],
+4:[["A tentação de Jesus",11],["Jesus começa o Seu ministério",17],["Jesus chama os primeiros discípulos",22],["Jesus ensina e cura as multidões",25]],
+5:[["As bem-aventuranças",12],["O sal da terra e a luz do mundo",16],["Jesus e a Lei",20],["A ira",26],["O adultério",32],["Os juramentos",37],["Olho por olho",42],["O amor aos inimigos",48]],
+6:[["A esmola",4],["A oração",15],["O jejum",18],["Os tesouros no céu",24],["Não andeis ansiosos",34]],
+7:[["Não julgueis",6],["Pedi, buscai, batei",12],["A porta estreita",14],["Os falsos profetas",23],["Os dois fundamentos",29]],
+8:[["Jesus cura um leproso",4],["A fé do centurião",13],["Jesus cura muitos",17],["O custo de seguir Jesus",22],["Jesus acalma a tempestade",27],["Jesus liberta dois endemoninhados",34]],
+9:[["Jesus cura um paralítico",8],["Jesus chama Mateus",13],["A questão do jejum",17],["A filha de Jairo e a mulher doente",26],["Jesus cura dois cegos e um mudo",34],["A seara é grande",38]],
+10:[["Jesus envia os doze apóstolos",15],["Perseguições por causa de Jesus",23],["Não temais",33],["Jesus traz divisão",42]],
+11:[["João Batista e Jesus",19],["Ai das cidades impenitentes",24],["Vinde a mim",30]],
+12:[["Jesus é Senhor do sábado",14],["O servo escolhido de Deus",21],["Jesus e Belzebu",37],["O sinal de Jonas",45],["A família de Jesus",50]],
+13:[["A parábola do semeador",23],["A parábola do joio",30],["O grão de mostarda e o fermento",35],["A explicação do joio",43],["O tesouro e a pérola",52],["Jesus rejeitado em Nazaré",58]],
+14:[["A morte de João Batista",12],["Jesus alimenta cinco mil",21],["Jesus anda sobre o mar",36]],
+15:[["A tradição dos anciãos",20],["A fé da mulher cananeia",28],["Jesus cura muitos e alimenta quatro mil",39]],
+16:[["O sinal do céu",12],["Pedro confessa Jesus como Cristo",20],["Jesus anuncia a Sua morte",28]],
+17:[["A transfiguração",13],["Jesus cura um jovem endemoninhado",21],["Jesus anuncia outra vez a Sua morte",23],["O imposto do templo",27]],
+18:[["Quem é o maior no Reino",14],["A ovelha perdida",14],["Se o teu irmão pecar",20],["A parábola do servo impiedoso",35]],
+19:[["O casamento e o divórcio",12],["Jesus abençoa as crianças",15],["O jovem rico",30]],
+20:[["Os trabalhadores da vinha",16],["Jesus anuncia a Sua morte outra vez",19],["O pedido da mãe de Tiago e João",28],["Jesus cura dois cegos",34]],
+21:[["A entrada triunfal em Jerusalém",11],["Jesus purifica o templo",17],["A figueira seca",22],["A autoridade de Jesus",27],["A parábola dos dois filhos",32],["A parábola dos lavradores maus",46]],
+22:[["A parábola das bodas",14],["O tributo a César",22],["A ressurreição",33],["O grande mandamento",40],["De quem é filho o Cristo?",46]],
+23:[["Ai dos escribas e fariseus",36],["Jesus lamenta sobre Jerusalém",39]],
+24:[["Os sinais do fim",14],["A grande tribulação",28],["A vinda do Filho do Homem",35],["Vigiai",51]],
+25:[["A parábola das dez virgens",13],["A parábola dos talentos",30],["O juízo final",46]],
+26:[["O plano para matar Jesus",5],["Jesus ungido em Betânia",16],["A última ceia",30],["Jesus no Getsêmani",46],["Jesus é preso",56],["Jesus diante do Sinédrio",68],["Pedro nega Jesus",75]],
+27:[["Jesus entregue a Pilatos",10],["A morte de Judas",10],["Jesus diante de Pilatos",26],["Jesus é escarnecido",31],["A crucificação",44],["A morte de Jesus",56],["O sepultamento de Jesus",61],["A guarda do sepulcro",66]],
+28:[["A ressurreição de Jesus",10],["O suborno dos guardas",15],["A Grande Comissão",20]]
+}},
+ {i:22,var:"ISAIAS",nome:"Isaías",ficheiro:"isaias.js",
+  prefacio:"O livro de Isaías é um dos maiores livros proféticos da Bíblia. Isaías profetizou a Judá, chamando o povo ao arrependimento e anunciando juízo sobre a idolatria e a injustiça. Ao mesmo tempo, traz as mais claras profecias sobre o Messias: o Seu nascimento virginal, o Seu sofrimento como Servo do Senhor e a glória futura do Seu Reino. É chamado o Evangelho do Antigo Testamento.",
+  cab:{
+1:[["Judá rebelde contra Deus",20],["A cidade fiel tornou-se infiel",31]],
+2:[["A casa do Senhor será exaltada",5],["O dia do Senhor contra os orgulhosos",22]],
+3:[["Juízo sobre Judá e Jerusalém",15],["Contra as filhas de Sião",26]],
+4:[["O Renovo do Senhor",6]],
+5:[["A parábola da vinha",7],["Ai dos ímpios",30]],
+6:[["A chamada de Isaías",13]],
+7:[["O sinal de Emanuel",25]],
+8:[["A invasão da Assíria",22]],
+9:[["Um menino nos nasceu",7],["A ira de Deus contra Israel",21]],
+10:[["Ai dos que decretam leis injustas",4],["Juízo sobre a Assíria",19],["O remanescente de Israel",34]],
+11:[["O Renovo de Jessé",10],["O regresso do remanescente",16]],
+12:[["Cântico de louvor pela salvação",6]],
+13:[["Profecia contra Babilónia",22]],
+14:[["O regresso de Israel",4],["A queda do rei de Babilónia",23],["Profecia contra a Assíria e a Filístia",32]],
+15:[["Profecia contra Moabe",9]],
+16:[["O orgulho de Moabe",14]],
+17:[["Profecia contra Damasco",14]],
+18:[["Profecia contra a Etiópia",7]],
+19:[["Profecia contra o Egito",25]],
+20:[["Sinal contra o Egito e a Etiópia",6]],
+21:[["A queda de Babilónia",10],["Profecia contra Edom e a Arábia",17]],
+22:[["Profecia contra Jerusalém",14],["Contra Sebna",25]],
+23:[["Profecia contra Tiro",18]],
+24:[["O juízo sobre toda a terra",23]],
+25:[["Louvor a Deus pela Sua fidelidade",12]],
+26:[["Cântico de confiança em Deus",21]],
+27:[["A libertação de Israel",13]],
+28:[["Ai de Efraim",13],["A pedra angular em Sião",29]],
+29:[["Ai de Ariel",16],["Promessa de restauração",24]],
+30:[["Ai dos que confiam no Egito",17],["Deus terá misericórdia",33]],
+31:[["Ai dos que descem ao Egito",9]],
+32:[["O Rei justo",8],["As mulheres despreocupadas",20]],
+33:[["Ai do destruidor",24]],
+34:[["Juízo sobre as nações",17]],
+35:[["A alegria dos remidos",10]],
+36:[["Senaqueribe ameaça Jerusalém",22]],
+37:[["Ezequias busca ao Senhor",38]],
+38:[["A doença e a cura de Ezequias",22]],
+39:[["Os enviados de Babilónia",8]],
+40:[["Consolai o Meu povo",11],["A grandeza de Deus",31]],
+41:[["Deus ajuda Israel",20],["Os ídolos nada são",29]],
+42:[["O Servo do Senhor",9],["Cântico novo ao Senhor",17],["Israel cego e surdo",25]],
+43:[["Deus, o Redentor de Israel",28]],
+44:[["Deus derramará o Seu Espírito",5],["A loucura da idolatria",23],["Ciro, o ungido do Senhor",28]],
+45:[["Deus usa Ciro",13],["Só o Senhor é Deus",25]],
+46:[["Os ídolos de Babilónia caem",13]],
+47:[["A queda de Babilónia",15]],
+48:[["Israel purificado na fornalha",22]],
+49:[["O Servo, luz das nações",13],["Sião não será esquecida",26]],
+50:[["A obediência do Servo",11]],
+51:[["Consolo para Sião",23]],
+52:[["Desperta, Sião",12],["O Servo será exaltado",15]],
+53:[["O Servo sofredor",12]],
+54:[["A glória futura de Sião",17]],
+55:[["Convite aos sedentos",13]],
+56:[["Salvação para todos os povos",8],["Os líderes cegos",12]],
+57:[["Os justos perecem",13],["Paz para os que estão longe",21]],
+58:[["O verdadeiro jejum",14]],
+59:[["O pecado separa de Deus",15],["O Redentor virá a Sião",21]],
+60:[["A glória de Sião",22]],
+61:[["O ano aceitável do Senhor",11]],
+62:[["Sião será restaurada",12]],
+63:[["O dia da vingança do Senhor",6],["A misericórdia de Deus recordada",19]],
+64:[["Oração pedindo a presença de Deus",12]],
+65:[["Juízo e salvação",16],["Novos céus e nova terra",25]],
+66:[["O culto verdadeiro",6],["Juízo e glória final",24]]
+}}
 ];
 fetch("https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.json")
 .then(r=>r.json())
@@ -25,12 +123,16 @@ fetch("https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.j
    let caps=biblia[l.i].chapters;
    let t="const "+l.var+" = {\n";
    t+="nome: "+JSON.stringify(l.nome)+",\n";
-   t+="prefacio: \"\",\n";
+   t+="prefacio: "+JSON.stringify(l.prefacio)+",\n";
    t+="capitulos: {\n";
    caps.forEach((versos,n)=>{
     t+=(n+1)+": {\nversos: [\n";
     t+=versos.map(v=>JSON.stringify(v)).join(",\n");
-    t+="\n],\ncabecalhos: [\n]\n}";
+    t+="\n],\ncabecalhos: [\n";
+    let cab=l.cab[n+1]||[];
+    t+=cab.map(c=>"{titulo:"+JSON.stringify(c[0])+", ref:\"-\", ate:"+c[1]+"}").join(",\n");
+    if(cab.length)t+="\n";
+    t+="]\n}";
     t+=(n<caps.length-1?",\n":"\n");
    });
    t+="}\n};\n";
