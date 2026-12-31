@@ -769,7 +769,7 @@ QUIZ_BASE.push(
 function formatarNotas(notas){
   return notas.map(linha=>{
     let l=String(linha).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-    let m=l.match(/^\s*(v\d+:)\s*(.+?)\s*(?:→|->)\s*(.*)$/i);
+    let m=l.match(/^\s*(v\d+(?:\s*,\s*v?\d+)*:)\s*(.+?)\s*(?:→|->)\s*(.*)$/i);
     if(m)return `<div style="margin:6px 0"><span style="color:#ff0000;font-weight:bold">${m[1]}</span> <span style="color:#000;font-weight:bold">${m[2]}</span> <span style="color:#666">→ ${m[3]}</span></div>`;
     return `<div style="margin:6px 0;color:#666">${l}</div>`;
   }).join("");
