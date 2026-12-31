@@ -4,8 +4,8 @@ var MATEUS_SEH = {
   capitulos: {
     "1": {
       cabecalhos: [
-        {titulo:"Makolo a Yezu Krixtu", ref:"-", ate:17},
-        {titulo:"Kubalwa kwa Yezu", ref:"-", ate:25}
+        {verso 1: "Makolo a Yezu Krixtu"},
+        {verso 18: "Kubalwa kwa Yezu"}
       ],
       versos: [
         "Bukhu ya makolo a Yezu Krixtu, Mwana wa Davidi, mwana wa Abrahamu.",
@@ -43,8 +43,9 @@ var MATEUS_SEH = {
     },
     "2": {
       cabecalhos: [
-        {titulo:"Adziwisi a ku mabulukiro a dzuwa", ref:"-", ate:12},
-        {titulo:"Kuthawa mpaka ku Jipita", ref:"-", ate:16}
+        {verso 1: "Adziwisi a ku mabulukiro a dzuwa"},
+        {verso 13: "Kuthawa mpaka ku Jipita"},
+        {verso 19: "Kubwerera kubuluka ku Jipita"}
       ],
       versos: [
 "Pa kumala kubalwa Yezu, mu Belemu wa ku Yudeya, mu ndzizi wa mpfumu Herodi, abwera adziwisi* a ku mabulukiro a dzuwa, mpaka ku Yerusalema,",
@@ -62,7 +63,14 @@ var MATEUS_SEH = {
 "Pidabuluka iwo, adzabwera anju wa MBUYA kuli Zuze, mu ndota, mbati: “Lamuka, mbukwata khambwani* pabodzi na mai wace, mbauthawira ku Jipita, mbaupitiriza kweneko mpaka ine ndakupanga; thangwi Herodi anati am'sake khambwani* kuti amuphe.",
 "Iye mbalamuka, camatsiku, mbukwata kwata khambwani pabodzi na mai wace, mbayenda ku Jipita.",
 "Akhala kwekule mpaka kupfa Kwa Herodi, towera kukwaniriswa pidalonga mulongeri, kubuluka kwa MBUYA, kuti: “Ndacemera mwana wanga kubuluka ku Jipita.”",
-"Mphapo Herodi, na kuwona kuti anyengetwa na adziwisi, ayipirwa napyo kakamwe, mbaphesa akhambwani wonse-ene, ninga Mu ndzizi ukhadasanya iye adziwisi."
+"Mphapo Herodi, na kuwona kuti anyengetwa na adziwisi, ayipirwa napyo kakamwe, mbaphesa akhambwani wonse-ene, ninga mu ndzizi ukhadasanya iye adziwisi.",
+"Na tenepa, pyakwaniriswa pidalongwa na mulongeri Yeremiya, kuti:",
+"",
+"Pa kumala kupfa mphapo Herodi, anju wa MBUYA adza wonekera kuli Zuze, mu ndota, ku Jipita,",
+"Mbati: “Lamuka, kwata khambwani pabodzi na mai wace, mbauyenda ku dziko ya Izraeli; thangwi apfa ale akhasaka kuti aphe khambwani.",
+"Na tenepa, iye alamuka, mbakwata khambwani pabodzi na mai wace, mbayenda ku dziko ya Izraeli.",
+"Mbwenye na kubva kuti Arkelau akhatonga mu Yudeya, pa mbuto ya baba'ce, Herodi, agopa kuyendako; mbwenye na kudziwiswa na lutso ya Mulungu, mu ndota, ayenda khundu ya Galileya.",
+"Afika, mbakhala mu ndzinda ubodzi ukhacemerwa Nazareti, towera pikwaniriswe pikhadalongwa na alongeri: “Iye anadza cemerwa 'muNazareti'”."
 ],
 notas: [
 "v1: Adziwisi → awa akhapfunza pya nyenyezi na pidzindikiro pya kudzulu",
