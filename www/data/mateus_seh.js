@@ -4,8 +4,8 @@ var MATEUS_SEH = {
   capitulos: {
     "1": {
       cabecalhos: [
-        {verso 1: "Makolo a Yezu Krixtu"},
-        {verso 18: "Kubalwa kwa Yezu"}
+        {verso: 1, titulo: "Makolo a Yezu Krixtu"},
+        {verso: 18, tutulo: "Kubalwa kwa Yezu"}
       ],
       versos: [
         "Bukhu ya makolo a Yezu Krixtu, Mwana wa Davidi, mwana wa Abrahamu.",
@@ -43,9 +43,9 @@ var MATEUS_SEH = {
     },
     "2": {
       cabecalhos: [
-        {verso 1: "Adziwisi a ku mabulukiro a dzuwa"},
-        {verso 13: "Kuthawa mpaka ku Jipita"},
-        {verso 19: "Kubwerera kubuluka ku Jipita"}
+        {verso: 1, titulo:  "Adziwisi a ku mabulukiro a dzuwa"},
+        {verso: 13, titulo: "Kuthawa mpaka ku Jipita"},
+        {verso: 19, titulo: "Kubwerera kubuluka ku Jipita"}
       ],
       versos: [
 "Pa kumala kubalwa Yezu, mu Belemu wa ku Yudeya, mu ndzizi wa mpfumu Herodi, abwera adziwisi* a ku mabulukiro a dzuwa, mpaka ku Yerusalema,",
